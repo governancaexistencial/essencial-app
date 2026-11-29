@@ -80,7 +80,7 @@ select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:6px
 .act.done{opacity:.6}.act.done b{text-decoration:line-through}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:1px}
 .t-ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
-.t-pend{background:color-mix(in srgb,var(--cut) 14%,transparent);color:var(--cut)}
+.t-pend{background:#fff1d6;color:#a66a00}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .proof{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
 .proof b.n{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;color:var(--ok)}
@@ -230,12 +230,14 @@ html[data-mode=familia] .ico-ind{display:none}html:not([data-mode=familia]) .ico
 .tgo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;color:var(--soft)}.tgo:last-child{border:0}.tgo b{display:block;color:var(--ink);font-size:14.5px}.tgr{text-align:right;color:var(--ink);font-weight:700}.tpk{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gold-d,#a07f32)}
 .ttag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;margin-top:4px}.ttag.g{background:#e2efe4;color:#2f6b3a}.ttag.y{background:#f6ead0;color:#8a6420}.ttag.n{background:var(--line);color:var(--ink)}
 .tgo>.ttag{align-self:start;justify-self:end}.tdel{border:0;background:none;font-size:16px;margin-left:6px;min-width:32px;min-height:32px}
-.tpl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}.tpl button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:12px;padding:0 2px}.tpl button.on{background:var(--navy,#14213d);color:#f6f1e7}
+.tseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.tseg button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px}.tseg button.on{background:var(--navy,#14213d);color:#f6f1e7;border-color:transparent}.tch button.on{background:var(--gold);color:#14213d}.tpl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}.tpl button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:12px;padding:0 2px}.tpl button.on{background:var(--navy,#14213d);color:#f6f1e7}
 .tch{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tch button{min-height:36px;padding:0 12px;border-radius:999px;border:0;background:var(--line);color:var(--ink);font-weight:600;font-size:13.5px}
 .tin{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--card);color:var(--ink);margin-top:6px}.trow{display:flex;gap:8px}.trow>*{flex:1}
 .tcopy{font-size:12px;color:var(--soft);line-height:1.4;margin:8px 0 0}.tverse{font-size:18px;font-weight:700;line-height:1.4;margin:6px 0 2px}.tlock p{margin:6px 0 12px;line-height:1.4}
 .gonebox{border:1.5px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:12px}.gk{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold-d,#a07f32)}.stillbox{background:var(--navy,#14213d);color:#f6f1e7;border-radius:12px;padding:12px;margin-bottom:12px}.stillbox p{margin:4px 0 10px;font-size:14px}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#14213d;z-index:60;pointer-events:none}
+.prog{display:none!important}.topbar .steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:2px}.stp{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;border:0;background:none;color:#f6f1e799;padding:2px 0 0;font:600 11px/1.1 inherit;font-family:inherit;white-space:nowrap}.stp i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#ffffff26;font-size:10.5px}.stp span{max-width:100%;overflow:hidden;text-overflow:ellipsis}.stp.on{color:var(--gold)}.stp.on i{background:var(--gold);color:var(--navy)}.stp.ok{color:#f6f1e7;cursor:pointer}.stp.ok i{background:#3f8f5a;color:#fff}.stp:disabled{cursor:default}.mhowl{margin:6px 0 0;padding-left:20px;font-size:14px}.mhowl li{margin:4px 0}[data-s="1"] h2{overflow-wrap:anywhere}[data-s="1"] h2 .famonly:not([hidden]){display:block;font-size:.75em;margin-top:2px}.ekick{margin:0 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.panel .ekick{margin:0 0 8px}.hero .howto{display:none!important}.mhow{margin:0 0 10px;border:1px solid #0000001a;border-radius:12px;padding:10px 12px;background:#fffdf7}.mhow summary{font-weight:700;cursor:pointer}.mhow ol{margin:8px 0 0;padding-left:20px}.mhow li{margin:4px 0}
+.dbar{display:flex;height:14px;border-radius:8px;overflow:hidden;background:#ece4d2;margin:10px 0 0}.dbar i{display:block;height:100%}.dleg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:10px;font-size:13px}.dleg span{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}.dleg b{margin-left:auto;font-weight:600}.dleg .dt{width:10px;height:10px;border-radius:3px;flex:none}.dfree{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin-top:12px;background:#fff7e3;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:inherit;text-align:left;cursor:pointer}.dfree em{font-style:normal;color:#a8862f;font-weight:700;white-space:nowrap}.dsn{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px dashed #e0d6bf;padding:12px 0;font:inherit;color:inherit;cursor:pointer}.dsn:first-child{border-top:0;padding-top:2px}.dsn .dpl{display:block;font-size:11px;letter-spacing:.1em;font-weight:700;text-transform:uppercase}.dsn .drt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dsn .drt b{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dsn .drt strong{font-size:14px;white-space:nowrap}.dsn .dpb{height:6px;background:#ece4d2;border-radius:4px;margin:6px 0 2px;overflow:hidden}.dsn .dpb i{display:block;height:100%}.dsn .dsu{display:block;font-size:12.5px;color:#6b6f7b}.dsn .dsu.y{color:#a66a00}.drules{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.drules p{margin:0;background:#fffdf7;border:1px solid #e7dfcc;border-radius:10px;padding:8px 10px;font-size:13px}.drules b{display:block;color:#a8862f;font-size:12px}.dhint{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:10px 0;background:#fff7e3;border:1px solid var(--gold);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:inherit;text-align:left;cursor:pointer}.dhint em{font-style:normal;color:#a8862f;font-weight:700;white-space:nowrap}#trackPanel.solo .trtabs{display:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14213d"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Essencial">
@@ -248,7 +250,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   <button type="button" class="tb-back" id="back" aria-label="Voltar">‹</button>
   <div class="tb-mid"><div class="prog"><i id="prog"></i></div><div class="stick" id="stick"><span><small>Gasto/mês R$</small><b id="sTot">0,00</b></span><span><small>Gasto/ano R$</small><b id="sAno">0,00</b></span><span class="eco"><small>Economia<span class="ya">/ano</span> R$</small><b id="sBig">0,00</b></span></div></div>
   <div class="tb-r"><button type="button" class="tb-home" id="homeB" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button><button type="button" class="tb-more" id="more">Mais</button></div>
-</header>
+<div class="steps" id="steps"></div></header>
 
 <main>
 <section class="scr on" data-s="0"><div class="wrap hero">
@@ -271,8 +273,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 
 <section class="scr" data-s="1"><div class="wrap">
   <div class="whobar" id="whobar" hidden><div class="whos" id="whos"></div></div>
-  <h2>Seus documentos<span class="famonly" hidden> · <span data-who>você</span></span></h2>
-  <p class="lead small">Pode ser PDF, CSV ou OFX. Envie quantos quiser; cada um aparece com ✓ quando é lido.</p>
+  <p class="ekick">Etapa 1 de 4 · Documentos</p><h2>Envie seus documentos ou marque à mão<span class="famonly" hidden> · <span data-who>você</span></span></h2>
   <div class="slots">
     <label class="slot" id="slotCard"><span class="sico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="stx"><b>Fatura do cartão</b><small id="sCard">Assinaturas, apps, jogos, anuidade</small></span><span class="sact">Enviar</span><input type="file" id="f1" multiple aria-label="Enviar fatura do cartão"></label>
     <label class="slot" id="slotOp"><span class="sico"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M11 17h2"/></svg></span><span class="stx"><b>Conta da operadora</b><small id="sOp">Celular, internet e TV · Vivo, Claro, TIM</small></span><span class="sact">Enviar</span><input type="file" id="fOp" multiple aria-label="Enviar conta da operadora"></label>
@@ -284,25 +285,22 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   <div class="status" id="st1"></div>
   <div class="opbox" id="opbox" hidden></div>
   <div class="files" id="files"></div>
-  <div class="cta"><button type="button" class="btn gold xl" id="goRev" data-go="2" disabled>Ver resultado</button></div>
+  <div class="cta"><button type="button" class="btn gold xl" id="goRev" data-go="2" disabled>Avançar para Conferir ›</button></div>
 </div></section>
 
-<section class="scr" data-s="2"><div class="wrap">
-  <p class="lead small" id="rvWho"></p>
+<section class="scr" data-s="2"><div class="wrap"> <p class="ekick">Etapa 2 de 4 · Conferir</p><p class="lead small" id="rvWho"></p>
   <div class="reveal"><span>Você paga por mês</span><b id="rvTot">R$ 0</b><span id="rvCnt"></span></div>
   <div class="bars" id="bars"></div>
   <div class="invest" id="rvPos"></div>
-  <div class="cta"><button type="button" class="btn gold xl" data-go="3">Vamos economizar</button><button type="button" class="btn ghost wide" data-svc="1">Ver meus serviços, um a um</button></div>
+  <div class="cta"><button type="button" class="btn gold xl" data-go="3" id="goQs">Avançar para Perguntas ›</button><button type="button" class="btn ghost wide" data-svc="1">Ver meus serviços, um a um</button></div>
 </div></section>
 
 <section class="scr" data-s="3"><div class="wrap">
-  <h2>Perguntas rápidas</h2>
-  <p class="lead small">Uma de cada vez. A economia no topo sobe a cada resposta.</p>
+  <p class="ekick">Etapa 3 de 4 · Perguntas</p><h2>Perguntas rápidas</h2>
   <div class="qs" id="qs"></div>
 </div></section>
 
-<section class="scr" data-s="4"><div class="wrap">
-  <h2>Seu plano</h2>
+<section class="scr" data-s="4"><div class="wrap"> <p class="ekick">Etapa 4 de 4 · Plano</p><h2>Seu plano</h2><button type="button" class="dhint" id="dHint" hidden><span>Dê destino à economia</span><em>Meus sonhos ›</em></button>
   <div id="offWrap"><p class="lead small">Marque <b>Vou trocar</b> no que fizer sentido. A economia se ajusta sozinha.</p><h3 class="oh">Combos e trocas mais baratos</h3><p class="lead small">Com o que você já assina e com a sua operadora. Preços públicos de nov/2026, sem parceria.</p><div class="perks" id="perks"></div><div class="offers" id="offers"></div></div>
   <h3 class="oh">Sua economia</h3>
   <div class="invest" id="invPlan"></div>
@@ -316,8 +314,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   <div class="cta"><button type="button" class="btn gold xl" data-go="5">Concluir</button></div>
 </div></section>
 
-<section class="scr" data-s="5"><div class="wrap">
-  <div class="slab">
+<section class="scr" data-s="5"><div class="wrap"> <p class="ekick">Etapa 4 de 4 · Plano</p><div class="slab">
     <div class="k">Seus gastos, antes e depois</div>
     <div class="cmpb" id="cmpBox"></div>
     <div class="k sub" id="pct"></div>
@@ -377,15 +374,15 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 <div class="demobar" id="demoBar" hidden><span><b>Exemplo</b> · dados fictícios</span><button type="button" class="btn gold" id="demoExit">Usar minha fatura</button></div>
 <div class="errbar" id="errBar" hidden><span>Algo não saiu como esperado.</span><a class="btn gold" id="errSend" target="_blank" rel="noopener" href="#">Avisar (WhatsApp)</a><button type="button" id="errX" aria-label="Fechar">×</button></div>
 <div class="panel" id="revPanel" hidden role="dialog" aria-modal="true" aria-labelledby="rvTitle">
-  <div class="vbar"><button class="btn ghost sm" type="button" id="revBack">‹ Adicionar mais</button><b id="rvTitle">Confira seus serviços</b></div>
-  <div class="pbody"><p class="lead small">Ajuste o valor se você paga diferente. Toque na lixeira para tirar um serviço.</p><div id="revList" class="pedwrap"></div><div class="revtot" id="revTot"></div><button type="button" class="btn gold xl" id="revGo">Continuar</button></div>
+  <div class="vbar"><button class="btn ghost sm" type="button" id="revBack">‹ Voltar para Documentos</button><b id="rvTitle">Confira seus serviços</b></div>
+  <div class="pbody"><p class="ekick">Etapa 2 de 4 · Conferir</p><p class="lead small">Ajuste o valor se você paga diferente. Toque na lixeira para tirar um serviço.</p><div id="revList" class="pedwrap"></div><div class="revtot" id="revTot"></div><button type="button" class="btn gold xl" id="revGo">Ver o total ›</button></div>
 </div>
-<div class="panel" id="trackPanel" hidden role="dialog" aria-modal="true" aria-labelledby="trTitle"><div class="vbar"><b id="trTitle">Meu acompanhamento</b><button class="btn" type="button" id="trClose">Fechar</button></div><div class="trtabs" id="trTabs"></div><div class="pbody" id="trBody"></div></div>
+<div class="panel" id="trackPanel" hidden role="dialog" aria-modal="true" aria-labelledby="trTitle"><div class="vbar"><b id="trTitle">Meu mês</b><button class="btn" type="button" id="trClose">Fechar</button></div><div class="trtabs" id="trTabs"></div><div class="pbody" id="trBody"></div></div>
 <div class="panel" id="morePanel" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="vbar"><b id="mTitle">Mais opções</b><button class="btn" type="button" id="moreClose">Fechar</button></div>
   <div class="pbody">
-    <div class="plancard" id="planCard"></div>
-    <button class="btn gold wide" type="button" id="trOpen" style="margin-bottom:10px">Meu acompanhamento</button>
+    <div class="plancard" id="planCard"></div><details class="mhow"><summary>Como funciona</summary><ol><li><b>Envie</b> a fatura do cartão, a conta do celular e, se quiser, o extrato do banco dos últimos 30 dias. Sem documento, marque à mão.</li><li><b>Confira</b> tudo o que você paga, num número só.</li><li><b>Responda</b> poucas perguntas e receba o seu plano de economia.</li><li><b>Comprove</b> na fatura seguinte e dê um destino à economia em Meus sonhos.</li></ol></details>
+    <button class="btn gold wide" type="button" id="trOpen" style="margin-bottom:10px">Meu mês</button><button class="btn wide" type="button" id="dsOpen" style="margin-bottom:10px">Meus sonhos</button>
     <button class="btn wide" type="button" data-svc="1" style="margin-bottom:10px">Meus serviços e valores</button>
     <a class="btn wide fbm" id="fbBtn2" target="_blank" rel="noopener" href="#" hidden style="margin-bottom:10px">Contar o que achei (WhatsApp)</a>
     <button class="btn wide" type="button" id="fundBtn" hidden>Conhecer o Completo</button><p class="lead small" id="fundOk" hidden></p>
@@ -526,7 +523,7 @@ const USE=[["pend","Ainda não respondi"],["alto","Uso"],["medio","Uso pouco"],[
 const CONF=[["conf","Conferir: é cobrança mesmo?"],["nao","Confirmado: quero cortar ou negociar"],["ok","Confirmado: vou manter"],["erro","Não é cobrança: ignorar"]];
 const NEEDS=new Set(["banco","oculta"]);
 const QS=[["combo","Seu plano de celular ou internet inclui streaming ou IA?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]],["linhas","Quantas linhas de celular tem na casa?",[["1","1"],["2","2"],["3","3 ou mais"]]],["kids","Tem criança que joga no celular, tablet ou console?",[["sim","Sim"],["nao","Não"]]],["aprova","As compras nos jogos precisam da sua aprovação?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]]];
-const KEY="raiox-pro-v1";const VERSAO="28/11/2026 12:03";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
+const KEY="raiox-pro-v1";const VERSAO="28/11/2026 20:53";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
 const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
 const num=s=>{if(typeof s==="number")return s;s=String(s).trim();const v=parseFloat(s.includes(",")?s.replace(/\./g,"").replace(",","."):s);return isNaN(v)?0:v};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1167,7 +1164,7 @@ function renderResult(){
    $("cmpBox").innerHTML=row("Gastos por mês",1)+row("Gastos por ano",12)}
   const prs=PK().map(p=>st.people[p].proof).filter(Boolean);const pr=prs.length?{ok:prs.reduce((a,x)=>a+x.ok,0),res:Object.assign({},...prs.map(x=>x.res)),at:prs[prs.length-1].at,mo:prs[prs.length-1].mo}:null;
   const actH=a=>{const pf=pr&&pr.res[a.id];const mm=/(^|\|)m:/.test(a.id);const tv=/(^|\|)c:op_tv$/.test(a.id);let cutv="";if(tv){const pp=a.id.includes("|")?a.id[0]:P;const it=(FAM?st.people[pp]:st).items.op_tv;cutv=it&&it.cut?Number(it.cut).toFixed(2).replace(".",","):""}let npv="";if(mm){const [pp,iid]=a.id.includes("|")?[a.id[0],a.id.split(":")[1]]:[P,a.id.split(":")[1]];const it=(FAM?st.people[pp]:st).items[iid];npv=it&&it.np?Number(it.np).toFixed(2).replace(".",","):""}
-    return`<label class="act${st.done[a.id]?" done":""}"><span class="jfw"><input type="checkbox" data-a="${a.id}"${st.done[a.id]?" checked":""}><small>Já fiz</small></span><b>${esc(a.t)}${pf?`<span class="tag ${pf==="ok"?"t-ok":"t-pend"}">${pf==="ok"?"comprovado":"ainda na fatura"}</span>`:""}</b><span class="v">${a.v?(a.upto?"até ":"")+brl(a.v*12)+"/ano":""}</span><p>${esc(a.p)}</p>${(()=>{const mv=a.id.match(/^t:venc(\d+)$/);return mv?`<button type="button" class="btn sm" data-venc="${mv[1]}">🔔 Lembrete mensal no calendário</button>`:""})()}${(()=>{const m=a.id.match(/^t:promo(\d+)$/);const pr2=m&&st.op&&(st.op.promosAll||st.op.promos||[])[+m[1]];if(!pr2||!pr2.end||new Date(pr2.end)-Date.now()<8*864e5)return"";return PAID()?`<button type="button" class="btn sm" data-ics="${m[1]}">🔔 Me avisar (30 e 7 dias antes)</button>`:`<button type="button" class="btn sm" data-fund="1">🔔 Me avisar · no Completo</button>`})()}${(()=>{if(!mm)return"";const pp=a.id.includes("|")?a.id[0]:P;const iid=a.id.split("|").pop().slice(2);const it=(FAM?st.people[pp]:st).items[iid];return it?tierMore(smallerTier(iid,num(it.price))):""})()}${(()=>{const L=actLink(a,r);return L?`<span class="golinks">${L.map(l=>`<a class="golink" href="${l[0]}" target="_blank" rel="noopener">${l[1]}</a>`).join("")}</span>`:""})()}${tv?`<span class="np">Valor que a operadora informou (R$ por mês): <input inputmode="decimal" data-cut="${a.id}" value="${cutv}" placeholder="ex.: 70,00" aria-label="Quanto a conta cai sem a TV"></span>`:""}${mm?`<span class="np">Novo valor por mês: R$ <input inputmode="decimal" data-np="${a.id}" value="${npv}" placeholder="0,00" aria-label="Novo valor do plano"></span>`:""}</label>`};
+    return`<label class="act${st.done[a.id]?" done":""}"><span class="jfw"><input type="checkbox" data-a="${a.id}"${st.done[a.id]?" checked":""}><small>Já fiz</small></span><b>${esc(a.t)}${pf?`<span class="tag ${pf==="ok"?"t-ok":"t-pend"}">${pf==="ok"?"Confirmado na fatura nova ✓":"Ainda aparece na fatura · confira"}</span>`:""}</b><span class="v">${a.v?(a.upto?"até ":"")+brl(a.v*12)+"/ano":""}</span><p>${esc(a.p)}</p>${(()=>{const mv=a.id.match(/^t:venc(\d+)$/);return mv?`<button type="button" class="btn sm" data-venc="${mv[1]}">🔔 Lembrete mensal no calendário</button>`:""})()}${(()=>{const m=a.id.match(/^t:promo(\d+)$/);const pr2=m&&st.op&&(st.op.promosAll||st.op.promos||[])[+m[1]];if(!pr2||!pr2.end||new Date(pr2.end)-Date.now()<8*864e5)return"";return PAID()?`<button type="button" class="btn sm" data-ics="${m[1]}">🔔 Me avisar (30 e 7 dias antes)</button>`:`<button type="button" class="btn sm" data-fund="1">🔔 Me avisar · no Completo</button>`})()}${(()=>{if(!mm)return"";const pp=a.id.includes("|")?a.id[0]:P;const iid=a.id.split("|").pop().slice(2);const it=(FAM?st.people[pp]:st).items[iid];return it?tierMore(smallerTier(iid,num(it.price))):""})()}${(()=>{const L=actLink(a,r);return L?`<span class="golinks">${L.map(l=>`<a class="golink" href="${l[0]}" target="_blank" rel="noopener">${l[1]}</a>`).join("")}</span>`:""})()}${tv?`<span class="np">Valor que a operadora informou (R$ por mês): <input inputmode="decimal" data-cut="${a.id}" value="${cutv}" placeholder="ex.: 70,00" aria-label="Quanto a conta cai sem a TV"></span>`:""}${mm?`<span class="np">Novo valor por mês: R$ <input inputmode="decimal" data-np="${a.id}" value="${npv}" placeholder="0,00" aria-label="Novo valor do plano"></span>`:""}</label>`};
   const isCh=a=>/(^|\|)c:primech_/.test(a.id);const chA=r.A.filter(isCh);let html="",grp=false;
   for(const a of r.A){if(isCh(a)){if(grp)continue;grp=true;const chI=r.its.filter(i=>/^primech_/.test(i.base||i.id));const t=chI.reduce((x,i)=>x+i.price,0);
       html+=`<div class="grp"><div class="gh"><b>Canais do Prime Video</b><span>${chI.length} ligados · ${brl(t)}/mês · ${chA.length} para cancelar</span><p>Cada canal é cancelado em Prime Video › Conta e configurações › Canais. Os nomes "prováveis" vêm do preço: confira lá.</p></div>${chA.map(actH).join("")}</div>`;continue}
@@ -1383,11 +1380,14 @@ $("diag").addEventListener("click",async()=>{const t=diagText();const ta=$("txt"
 /* ---------- jornada ---------- */
 let SCR=0;
 function go(n){n=Math.max(0,Math.min(5,n));if(n===4)TK("plano");if(n===3&&typeof SCR!=="undefined"&&SCR===2&&!PK().some(k=>{const kp=P;P=k;const c=qQueue().length;P=kp;return c})){n=4}if(n>=2&&!LAST&&!(analyzeAll().total>0.5)){n=1;setTimeout(()=>{say("st1","Não reconheci assinaturas nem cobranças recorrentes nos arquivos. Confira se é o PDF da fatura do cartão baixado do app do banco, ou toque abaixo nos serviços que você paga.");const d=document.getElementById("manD");if(d)d.open=true},0)}if(n>0&&typeof LAST!=="undefined"&&LAST){LAST=null;const bb=document.getElementById("backBox");if(bb)bb.hidden=true}if(n>=2&&PEND){PEND=null}$("toast").classList.remove("on");SCR=n;document.querySelectorAll(".scr").forEach(x=>x.classList.toggle("on",+x.dataset.s===n));
-  if(n===0)setTimeout(renderBack,0);$("topbar").hidden=n===0;document.body.classList.toggle("hasbar",n>0);$("prog").style.width=(n/5*100)+"%";window.scrollTo(0,0);renderAll();save()}
+  if(n===0)setTimeout(renderBack,0);$("topbar").hidden=n===0;document.body.classList.toggle("hasbar",n>0);$("prog").style.width=(n/5*100)+"%";try{renderSteps(n)}catch(e){}window.scrollTo(0,0);renderAll();save()}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g&&!g.disabled){go(+g.dataset.go);return}const o=e.target.closest("[data-open]");if(o){openMore(o.dataset.open)}});
 try{history.replaceState({ess:0},"");history.pushState({ess:1},"")}catch(e){}
 window.addEventListener("popstate",()=>{let used=false;if(!$("revPanel").hidden){revClose();used=true}else if(!$("viewer").hidden){closeViewer();used=true}else if(!$("morePanel").hidden){$("morePanel").hidden=true;document.body.style.overflow="";renderAll();used=true}else if(SCR>0){go(SCR-1);used=true}if(used){try{history.pushState({ess:1},"")}catch(e){}}});
 $("back").addEventListener("click",()=>{go(SCR-1)});
+const STEPN=["Documentos","Conferir","Perguntas","Plano"];
+function renderSteps(n){const el=$("steps");if(!el)return;const cur=n>=4?4:n;el.innerHTML=STEPN.map((t,i)=>{const k=i+1;const c=k<cur?"ok":k===cur?"on":"";return`<button type="button" class="stp ${c}"${k<cur?` data-go="${k}" aria-label="Voltar para ${t}"`:" disabled"}${k===cur?' aria-current="step"':""}><i>${k<cur?"✓":k}</i><span>${t}</span></button>`}).join("");const pv=n>=5?"Plano":n>=2?STEPN[n-2]:"o início";$("back").setAttribute("aria-label","Voltar para "+pv);requestAnimationFrame(()=>{const tb=$("topbar"),mn=document.querySelector("main");if(tb&&mn)mn.style.paddingTop=n>0?Math.ceil(tb.getBoundingClientRect().bottom+14)+"px":""});$("back").title="Voltar para "+pv;const dh=$("dHint");if(dh){let show=false;try{show=PAID()&&Object.values(st.done||{}).some(Boolean)&&!localStorage.getItem("essencial_dhint")}catch(e){}dh.hidden=!show}}
+document.addEventListener("change",e=>{if(e.target&&e.target.matches&&e.target.matches("input[data-a]"))setTimeout(()=>{try{renderSteps(SCR)}catch(_){}},0)});
 function openMore(sec){try{fundUI()}catch(e){}$("morePanel").hidden=false;document.body.style.overflow="hidden";if(sec==="list")$("dList").open=true}
 $("more").addEventListener("click",()=>openMore());
 document.addEventListener("click",e=>{const pe=e.target.closest("[data-ped]");if(pe){pedOpen(pe.dataset.ped);return}const po=e.target.closest("[data-pedok]");if(po){pedSave(po.dataset.pedok);return}const sp=e.target.closest("[data-still]");if(sp){const id=sp.dataset.still;st.still=st.still||{};st.still[id]=1;save();renderAll();revOpen();const w=$("revList");w.insertAdjacentHTML("afterbegin",`<div class="stillbox"><b>Envie a fatura onde ${esc(BY[id].name)} aparece agora</b><p>Pode ser outro cartão ou a conta da operadora. Assim o controle fica completo.</p><button type="button" class="btn gold wide" data-stillup="1">Enviar essa fatura</button></div>`);$("revPanel").querySelector(".pbody").scrollTop=0;return}const su=e.target.closest("[data-stillup]");if(su){revClose();go(1);say("st1","Envie a fatura onde a cobrança aparece agora.");return}const pd=e.target.closest("[data-peddel]");if(pd){const id=pd.dataset.peddel;if(st.items[id]&&st.items[id].src==="manual"){delete st.items[id];save();renderAll();say("st1",`${BY[id].name} saiu da lista.`);if(Object.keys(st.items).length)revOpen();else revClose()}}});
@@ -1403,7 +1403,7 @@ function renderSlots(){const fl=st.files||[];const card=fl.filter(x=>!x.op&&!x.e
   set("slotCard","sCard",card.length>0,`${card.length} fatura(s) lida(s) · ${card.reduce((a,x)=>a+Object.keys(x.found).length,0)} itens`,"Última fatura fechada · assinaturas e apps");
   set("slotOp","sOp",op.length>0,op.length?((st.ops||[]).length>1?st.ops.map(g=>`${g.op} ${g.nAcct>1?g.nAcct+" contas":g.lines>1?g.lines+" linhas":"1 conta"}`).join(" + ")+` · ${brl(st.ops.reduce((a,g)=>a+g.sum,0))}${st.ops.every(g=>g.ok)?" ✓ confere":" ⚠ confira"}`:st.op&&st.op.nAcct>1?`${st.op.nAcct} contas ${st.op.op} · ${brl(st.op.sum)}${st.op.ok?" ✓ confere":" ⚠ confira"}`:`Conta ${op[op.length-1].op.op}${op[op.length-1].op.lines>1?` · ${op[op.length-1].op.lines} linhas`:""} · ${brl(op[op.length-1].op.sum)}${op[op.length-1].op.ok?" ✓ confere":" ⚠ confira"}`):"","Celular, internet e TV · Vivo, Claro, TIM");
   set("slotExt","sExt",ex.length>0,`${ex.length} extrato(s) · ${ex.reduce((a,x)=>a+Object.keys(x.found).length+Object.keys(x.ext||{}).length,0)} itens (em teste)`,"Opcional · últimos 30 dias, em PDF");
-  const anyItems=FAM?PK().some(p=>Object.keys(st.people[p].items).length):Object.keys(st.items).length>0;$("goRev").disabled=!(anyItems&&analyzeAll().total>0.5);$("goRev").textContent=hasManual()?"Avançar":"Ver resultado"}
+  const anyItems=FAM?PK().some(p=>Object.keys(st.people[p].items).length):Object.keys(st.items).length>0;$("goRev").disabled=!(anyItems&&analyzeAll().total>0.5);$("goRev").textContent="Avançar para Conferir ›"}
 const CATN={video:"Streaming e música",musica:"Streaming e música",ia:"IA e nuvem",nuvem:"IA e nuvem",tel:"Celular, internet e TV",clubes:"Clubes e academia",jogos:"Jogos",banco:"Banco e cobranças",oculta:"Banco e cobranças",juros:"Juros do cheque especial",outros:"Outros"};
 const CDI_A=0.1365,CDI_M=Math.pow(1+CDI_A,1/12)-1;const FV60=(Math.pow(1+CDI_M,60)-1)/CDI_M;const RTXT="100% do CDI (13,65% ao ano em nov/2026, fonte: Banco Central), antes de impostos";
 function investHTML(yr,title,note,big=true){const m=yr/12;return`<div class="ik">${title}</div>${big?`<b class="ib">${brl(yr)} <small>por ano</small></b>`:""}<div class="ir"><span>Em 5 anos, guardando</span><b>${brl(yr*5)}</b></div><div class="ir hl"><span>Em 5 anos, investindo ${brl(m)} por mês</span><b>${brl(m*FV60)}</b></div><small>Simulação com rendimento de ${RTXT}. ${note}</small>`}
@@ -1516,16 +1516,16 @@ const TMODE=document.documentElement.dataset.mode==="familia"?"fam":"ind";
 const MKEY="essencial_metas_"+TMODE,PGKEY="essencial_pagos_"+TMODE;
 function lsGet(k,d){try{return JSON.parse(localStorage.getItem(k)||"null")??d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-const PILAR=["Deus","Saúde","Família","Trabalho","Conquistas"];
+const PILAR=["Deus","Saúde","Família","Trabalho","Conquistas"];const PCOR=["#c8a24f","#3f8f5a","#4a6fa5","#b5653a","#7d8597"];
 const IDEIAS=[["Doar","Dízimo","Ajudar alguém","Retiro ou curso"],["Academia","Personal","Exames","Livros"],["Aniversário","Viagem","Estudo dos filhos","Casa"],["Curso","Mentoria","Livros","Certificação"],["Carro","Imóvel","Reforma","Outro bem"]];
 const DICAS=[["Deus","1 Crônicas 29:12","Davi, em oração","A riqueza e a honra vêm de ti; tu dominas sobre todas as coisas.","comece o mês agradecendo e separe primeiro o que é para Deus e para ajudar alguém."],
  ["Saúde","Provérbios 17:22","Salomão, filho de Davi","O coração bem-disposto é remédio eficiente, mas o espírito oprimido resseca os ossos.","caminhe 20 minutos hoje e durma no horário."],
- ["Família","Salmos 127:1","Salomão, filho de Davi","Se o SENHOR não for o construtor da casa, inútil será o trabalho dos construtores.","combine com a família um objetivo para a economia do mês."],
+ ["Família","Salmos 127:1","Salomão, filho de Davi","Se o SENHOR não for o construtor da casa, inútil será o trabalho dos construtores.","combine com a família um sonho para a economia do mês."],
  ["Trabalho","Provérbios 22:29","Salomão, filho de Davi","Você já observou alguém habilidoso em seu trabalho? Ele se apresentará diante de reis e não se apresentará diante de gente desconhecida.","reserve 30 minutos para aprender algo do seu trabalho."],
  ["Trabalho","Provérbios 16:3","Salomão, filho de Davi","Entregue ao SENHOR tudo o que você faz, e os seus planos serão estabelecidos.","escreva o seu plano da semana e comece pelo mais importante."],
  ["Prosperidade","Provérbios 27:23","Salomão, filho de Davi","Esforce-se para saber bem como as suas ovelhas estão; dê cuidadosa atenção aos seus rebanhos.","abra a fatura e confira cada assinatura."],
- ["Prosperidade","Provérbios 21:20","Salomão, filho de Davi","Na casa do sábio há tesouros valiosos e azeite, mas o tolo devora tudo o que pode.","separe hoje a economia do mês para um objetivo."],
- ["Prosperidade","Mateus 6:33","Jesus, Filho de Davi","Busquem, pois, em primeiro lugar o reino de Deus e a sua justiça, e todas essas coisas serão acrescentadas a vocês.","revise seus objetivos: Deus, Saúde, Família e Trabalho vêm antes das conquistas."]];
+ ["Prosperidade","Provérbios 21:20","Salomão, filho de Davi","Na casa do sábio há tesouros valiosos e azeite, mas o tolo devora tudo o que pode.","separe hoje a economia do mês para um sonho."],
+ ["Prosperidade","Mateus 6:33","Jesus, Filho de Davi","Busquem, pois, em primeiro lugar o reino de Deus e a sua justiça, e todas essas coisas serão acrescentadas a vocês.","revise seus sonhos: Deus, Saúde, Família e Trabalho vêm antes das conquistas."]];
 const NVI="Bíblia Sagrada, Nova Versão Internacional®, NVI® Copyright © 1993, 2000, 2011 by Biblica, Inc.® Usado com permissão. Todos os direitos reservados.";
 const LIVROS=[["Essencialismo","Greg McKeown","fazer menos, e melhor"],["O Homem Mais Rico da Babilônia","George S. Clason","guardar uma parte de tudo o que ganha"],["Hábitos Atômicos","James Clear","pequenas melhorias todos os dias"],["Do Mil ao Milhão","Thiago Nigro","gastar bem antes de cortar tudo"]];
 let TTAB="res",TMO=null;
@@ -1544,16 +1544,18 @@ function monthEvents(ym){const ev=[];const PG=lsGet(PGKEY,{});const first=allF()
     ev.push({key,d:dd,t:`${g.lab} · vence ${dd}/${ym.slice(5)}`,s:auto?"Paga · vista na fatura seguinte":man?"Paga · você marcou":(g.auto?"Débito automático":"Lembrete 2 dias antes"),v:g.v,done:auto||man,kind:"pay",lock:auto})}
   if(ym===trNow()){const r=analyzeAll();for(const a of r.A.filter(a=>a.v>0))ev.push({key:"a:"+a.id,d:"",t:a.t,s:"Ação do seu plano",v:-a.v,done:!!st.done[a.id],kind:"act",aid:a.id})}
   for(const g of(st.ops||[]))for(const p of(g.promos||[]))if(p.end&&p.end.slice(0,7)===ym)ev.push({key:"p:"+g.op+p.end,d:p.end.slice(8,10),t:`Fim do desconto ${g.op}${p.tail?" (linha final "+p.tail+")":""} · ${p.end.slice(8,10)}/${p.end.slice(5,7)}`,s:"Ligue antes para renegociar",v:p.disc,done:false,kind:"info"});
-  const mx=maxMo(st);if(mx&&ymAdd(mx,1)===ym){const h=histOf().some(x=>x.mo===ym);ev.push({key:"up:"+ym,d:"10",t:`Enviar a fatura de ${TRMESES[+ym.slice(5)-1]}`,s:"A partir do dia 10",done:h,kind:"up",lock:h})}
+  {const PG2=lsGet(PGKEY,{});lsGet(MKEY,[]).forEach((g,i)=>{if(g.rec&&ym>=(g.from||trNow())){const key=ym+"|g"+i+"|"+g.t;ev.push({key,d:"",t:`Separar ${brl(g.v)} · ${g.t}`,s:`Sonho do mês · ${PILAR[g.pl]}`,done:!!PG2[key],kind:"goal"})}})}
+  const NB=nextBill();if(NB&&NB.ym===ym){const h=histOf().some(x=>x.mo===NB.dueYm);ev.push({key:"up:"+NB.dueYm,d:NB.avTxt.slice(0,2),t:`Enviar a fatura que vence em ${NB.dueTxt}`,s:`Fica pronta por volta de ${NB.avTxt}`,done:h,kind:"up",lock:h})}else if(!NB){const mx=maxMo(st);if(mx&&ymAdd(mx,1)===ym){const h=histOf().some(x=>x.mo===ym);ev.push({key:"up:"+ym,d:"10",t:`Enviar a fatura de ${TRMESES[+ym.slice(5)-1]}`,s:"Quando ela chegar",done:h,kind:"up",lock:h})}}
   return ev.sort((a,b)=>(a.d||"99")<(b.d||"99")?-1:1)}
+function nextBill(){const C=allF().filter(f=>!f.op&&f.kind!=="extrato"&&f.venc&&f.venc.d).map(f=>f.venc.d).sort();if(!C.length)return null;const[y,m,d]=C[C.length-1].split("-").map(Number);const due=new Date(y,m,Math.min(d,28));const av=new Date(due);av.setDate(av.getDate()-7);const two=n=>String(n).padStart(2,"0");return{due,av,dueTxt:two(due.getDate())+"/"+two(due.getMonth()+1),avTxt:two(av.getDate())+"/"+two(av.getMonth()+1),ym:av.getFullYear()+"-"+two(av.getMonth()+1),dueYm:due.getFullYear()+"-"+two(due.getMonth()+1)}}
 function goalsCalc(){const G=lsGet(MKEY,[]);const r=analyzeAll();let left=+(r.save||0);const now=trNow();
-  return{eco:+(r.save||0),list:G.map((g,i)=>({...g,i})).sort((a,b)=>(a.pl-b.pl)||((a.dt||"9")<(b.dt||"9")?-1:1)).map(g=>{if(g.pl===4&&G.some(x=>x.pl<4)&&left<=0.005)return{...g,need:g.dt?+(g.v/Math.max(1,ymDiff(now,g.dt)+1)).toFixed(2):null,st:"fila"};const n=g.dt?Math.max(1,ymDiff(now,g.dt)+1):12;const need=+(g.v/n).toFixed(2);const cov=Math.min(need,Math.max(0,left));left=+(left-cov).toFixed(2);return{...g,need,st:cov>=need-0.005?"ok":cov>0?"parte":"falta",falta:+(need-cov).toFixed(2)}})}}
+  return{eco:+(r.save||0),list:G.map((g,i)=>({...g,i})).sort((a,b)=>(a.pl-b.pl)||((a.dt||"9")<(b.dt||"9")?-1:1)).map(g=>{if(g.pl===4&&G.some(x=>x.pl<4)&&left<=0.005)return{...g,need:g.dt?+(g.v/Math.max(1,ymDiff(now,g.dt)+1)).toFixed(2):null,st:"fila"};const n=g.rec?1:g.dt?Math.max(1,ymDiff(now,g.dt)+1):12;const need=g.rec?+(+g.v).toFixed(2):+(g.v/n).toFixed(2);const cov=Math.min(need,Math.max(0,left));left=+(left-cov).toFixed(2);return{...g,need,st:cov>=need-0.005?"ok":cov>0?"parte":"falta",falta:+(need-cov).toFixed(2)}})}}
 function tLock(txt){return`<div class="tcard tlock"><div class="tk">No Completo</div><p>${txt}</p><button type="button" class="btn gold wide" data-fund="1">Conhecer o Completo</button></div>`}
-function tRes(){const r=analyzeAll();const H=histOf();const tot=H.reduce((a,h)=>a+h.ok,0);const mx=maxMo(st);const nx=mx?ymAdd(mx,1):null;const mxv=Math.max(r.save||0,...H.map(h=>h.ok),1);
+function tRes(){const r=analyzeAll();const NB=nextBill();const H=histOf();const tot=H.reduce((a,h)=>a+h.ok,0);const mx=maxMo(st);const nx=mx?ymAdd(mx,1):null;const mxv=Math.max(r.save||0,...H.map(h=>h.ok),1);
   const bars=H.slice(-5).map(h=>`<div class="tbar"><i style="height:${Math.max(4,Math.round(h.ok/mxv*96))}px"></i><b>${nf2(h.ok)}</b>${ymShort(h.mo).slice(0,3)}</div>`).join("")+(r.save>0.5?`<div class="tbar"><i class="p" style="height:${Math.round(r.save/mxv*96)}px"></i><b>meta</b>${nf2(r.save)}</div>`:"");
   const seq=(()=>{let n=0;for(let i=H.length-1;i>=0;i--){if(i===H.length-1||ymDiff(H[i].mo,H[i+1].mo)===1)n++;else break}return n})();
   return`<div class="tcard"><div class="tk">Economia comprovada</div><div class="tbig">${brl(tot)}</div><p class="tmut">${H.length?`confirmada em ${H.length} ${H.length===1?"fatura nova":"faturas novas"}`:"Ainda não comprovada: envie a fatura do próximo mês."}</p>${H.length?`<div class="tbars">${bars}</div><p class="tmut">Barras: economia de cada mês. Tracejado: a meta do plano.</p>`:(r.save>0.5?`<div class="tmeta"><span>Meta do seu plano</span><b>${brl(r.save)}/mês</b></div>`:"")}</div>
-  <div class="tcard"><div class="tk">Próximo passo</div><p class="tp"><b>${nx?`Envie a fatura de ${TRMESES[+nx.slice(5)-1]} a partir de 10/${nx.slice(5)}.`:"Envie a fatura do próximo mês."}</b> A gente compara e mostra o que já saiu.</p><button type="button" class="btn gold wide" data-tup="1">Enviar fatura nova</button>${nx?`<button type="button" class="btn wide" data-tics="up" style="margin-top:8px">📅 Colocar no calendário</button>`:""}</div>
+  <div class="tcard"><div class="tk">Próximo passo</div><p class="tp">${NB?`<b>Envie a fatura do cartão que vence em ${NB.dueTxt}.</b> Ela fica pronta por volta de ${NB.avTxt}. A gente compara e mostra o que já saiu.`:`<b>${nx?`Envie a fatura de ${TRMESES[+nx.slice(5)-1]} quando ela chegar.`:"Envie a fatura do próximo mês."}</b> A gente compara e mostra o que já saiu.`}</p><button type="button" class="btn gold wide" data-tup="1">Enviar fatura nova</button>${NB||nx?`<button type="button" class="btn wide" data-tics="up" style="margin-top:8px">📅 Colocar no calendário</button>`:""}</div>
   <div class="tcard"><div class="tk">Constância</div><p class="tp">${seq?`<b>${seq} ${seq===1?"mês":"meses"} seguidos no controle</b>${seq<12?` · faltam ${12-seq} para fechar o ano`:""}`:"<b>Comece no próximo mês:</b> envie a fatura nova e marque o primeiro mês no controle."}</p><div class="tseq">${Array.from({length:6},(_,i)=>`<i class="${i<Math.min(seq,6)?"on":""}"></i>`).join("")}</div></div>`}
 function tCal(){const ym=TMO||trNow();const ev=monthEvents(ym);const f=TCF||"all";const L=ev.filter(e=>f==="all"||(f==="open"?!e.done:e.done));const nO=ev.filter(e=>!e.done).length;
   return`<div class="tmo"><button type="button" data-tmo="-1" aria-label="Mês anterior">‹</button><b>${ymLong(ym)}</b><button type="button" data-tmo="1" aria-label="Próximo mês">›</button></div>
@@ -1567,26 +1569,32 @@ function tOf(){const r=analyzeAll();const rec=[],ava=[];const W=/fidelidade|car�
   const card=(x,k)=>`<div class="tcard${k?" tava":""}"><div class="tk ${k?"y":"g"}">${k?"Para avaliar · não entra na economia":"Recomendado"}</div><div class="tof"><p><b>${esc(x.t)}</b>${esc(String(x.p).slice(0,140))}</p><em>${k?"":"−"}${brl(x.v)}/mês</em></div>${x.src?`<a class="srcl" href="${x.src}" target="_blank" rel="noopener">Fonte: ${esc(host(x.src))} ↗</a>`:""}</div>`;
   return`<p class="tmut">Só o que você já tem e pode pagar menos, da maior economia para a menor.</p>${rec.map(x=>card(x,0)).join("")}${ava.map(x=>card(x,1)).join("")}${!rec.length&&!ava.length?`<div class="tcard tdark"><div class="tk">Nada novo</div><p>Não achamos oferta boa para o que você tem agora. Sem empurrar troca.</p></div>`:""}`}
 let TGF=null,TCF="all";
-function tGoals(){const C=goalsCalc();const tag=g=>g.st==="ok"?`<span class="ttag g">Coberto</span>`:g.st==="fila"?`<span class="ttag n">Na fila</span>`:`<span class="ttag y">Faltam ${brl(g.falta)}</span>`;
+function tGoals(){const C=goalsCalc();const eco=C.eco;const by=[0,0,0,0,0];C.list.forEach(g=>{if(g.st!=="fila")by[g.pl]+=Math.max(0,(g.need||0)-(g.falta||0))});const used=by.reduce((x,y)=>x+y,0);const free=Math.max(0,+(eco-used).toFixed(2));
   const form=TGF?`<div class="tcard"><div class="tk">1. Qual pilar?</div><div class="tpl">${PILAR.map((p,i)=>`<button type="button" data-tgp="${i}" class="${TGF.pl===i?"on":""}">${p}</button>`).join("")}</div>
    <div class="tk" style="margin-top:12px">2. Ideias para ${PILAR[TGF.pl]}</div><div class="tch">${IDEIAS[TGF.pl].map(x=>`<button type="button" data-tgi="${esc(x)}">${esc(x)}</button>`).join("")}</div>
-   <div class="tk" style="margin-top:12px">3. Escreva do seu jeito</div><input class="tin" id="tgT" maxlength="60" placeholder="Ex.: aniversário da minha filha" value="${esc(TGF.t||"")}">
-   <div class="tk" style="margin-top:12px">4. Quanto e quando</div><div class="trow"><input class="tin" id="tgV" inputmode="decimal" placeholder="R$ 0,00" value="${TGF.v?TGF.v.toFixed(2).replace(".",","):""}"><input class="tin" id="tgD" type="month" min="${trNow()}" value="${TGF.dt||""}"></div>
-   <p class="tmut" id="tgN"></p><div class="trow"><button type="button" class="btn" data-tgx="1">Cancelar</button><button type="button" class="btn gold" data-tgs="1">Salvar objetivo</button></div></div>`:"";
-  return`<div class="tcard"><div class="tk">Sua economia</div><div class="tbig sm">${brl(C.eco)}/mês</div><p class="tmut">Vai para os objetivos na ordem do método: Deus, Saúde, Família, Trabalho e, depois, conquistas.</p></div>
-  ${C.list.length?`<div class="tcard">${C.list.map(g=>`<div class="tgo"><span><span class="tpk">${g.pl<4?(g.pl+1)+" · ":""}${PILAR[g.pl]}</span><b>${esc(g.t)}</b>${brl(g.v)}${g.dt?" até "+ymShort(g.dt):""}</span><span class="tgr">${g.need!=null?brl(g.need)+"/mês":""}<br>${tag(g)}<button type="button" class="tdel" data-tgd="${g.i}" aria-label="Tirar ${esc(g.t)}">🗑</button></span></div>`).join("")}</div>`:`<p class="tmut">Nenhum objetivo ainda. Comece por um pilar.</p>`}
-  ${form||`<button type="button" class="btn gold wide" data-tgn="1">+ Novo objetivo</button>`}`}
+   <div class="tk" style="margin-top:12px">3. Escreva do seu jeito</div><input class="tin" id="tgT" maxlength="60" placeholder="Ex.: viagem em família" value="${esc(TGF.t||"")}">
+   <div class="tk" style="margin-top:12px">4. Quanto e quando</div><div class="tseg"><button type="button" data-tgr="0" class="${TGF.rec?"":"on"}">Uma vez</button><button type="button" data-tgr="1" class="${TGF.rec?"on":""}">Todo mês</button></div>
+   <input class="tin" id="tgV" inputmode="decimal" placeholder="Valor: R$ 0,00" value="${TGF.v?TGF.v.toFixed(2).replace(".",","):""}">
+   ${TGF.rec?`<p class="tmut">Vamos lembrar todo mês no Calendário.</p>`:`<div class="tch">${[3,6,12,24].map(n=>`<button type="button" data-tgm="${n}" class="${TGF.n===n?"on":""}">${n<12?n+" meses":n===12?"1 ano":"2 anos"}</button>`).join("")}</div>`}
+   <p class="tmut" id="tgN"></p><div class="trow"><button type="button" class="btn" data-tgx="1">Cancelar</button><button type="button" class="btn gold" data-tgs="1">Salvar sonho</button></div>${TGF.i!=null?`<button type="button" class="linkbtn" data-tgd="${TGF.i}" style="margin-top:10px">Apagar este sonho</button>`:""}</div>`:"";
+  const seg=eco>0.005?by.map((v,i)=>v>0.005?`<i style="width:${(v/eco*100).toFixed(2)}%;background:${PCOR[i]}"></i>`:"").join(""):"";
+  const leg=[0,1,2,3].concat(by[4]>0.005?[4]:[]).map(i=>`<span><i class="dt" style="background:${PCOR[i]}"></i>${PILAR[i]}<b>${brl(by[i])}</b></span>`).join("");
+  const stt=g=>g.st==="fila"?`<span class="dsu">Na fila · entra quando sobrar economia</span>`:g.st==="ok"?`<span class="dsu">${g.rec?"Coberto todo mês ✓":"Coberto este mês ✓"+(g.dt?" · pronto em "+ymShort(g.dt):"")}</span>`:`<span class="dpb"><i style="width:${Math.round(Math.max(0,g.need-g.falta)/g.need*100)}%;background:${PCOR[g.pl]}"></i></span><span class="dsu y">Faltam ${brl(g.falta)} este mês${g.dt?" · prazo "+ymShort(g.dt):""}</span>`;
+  return`<div class="tcard"><div class="tk">Para onde vai sua economia</div><div class="tbig sm">${brl(eco)}/mês</div>${eco>0.005?`<div class="dbar">${seg}</div><div class="dleg">${leg}</div>${free>0.005?`<button type="button" class="dfree" data-tgn="1"><span>Sem destino: <b>${brl(free)}</b></span><em>Dar destino ›</em></button>`:""}`:`<p class="tmut">Sua economia aparece aqui depois do plano.</p>`}</div>
+  ${form?form:C.list.length?`<div class="tcard">${C.list.map(g=>`<button type="button" class="dsn" data-tge="${g.i}"><span class="dpl" style="color:${PCOR[g.pl]}">${g.pl<4?(g.pl+1)+" · ":""}${PILAR[g.pl]}</span><span class="drt"><b>${esc(g.t)}</b><strong>${g.need!=null?brl(g.need)+"/mês":""}</strong></span>${stt(g)}</button>`).join("")}</div><p class="tmut" style="text-align:center">Para mudar ou apagar, toque no sonho.</p>`:`<p class="tmut">Nenhum sonho ainda. Comece por um pilar: Deus, Saúde, Família ou Trabalho.</p>`}
+  ${form?"":`<button type="button" class="btn gold wide" data-tgn="1">+ Novo sonho</button>`}`}
 function tLearn(){const w=Math.floor(Date.now()/(7*864e5))%DICAS.length;const d=DICAS[w];
   return`<div class="tcard"><div class="tk">Para pensar esta semana · ${esc(d[0])}</div><p class="tverse">“${esc(d[3])}”</p><p class="tmut"><b>${esc(d[1])}</b> · ${esc(d[2])} · NVI</p><p class="tp"><b>Ação:</b> ${esc(d[4])}</p><p class="tcopy">Na linha da família de Davi: Davi, Salomão e Jesus, o Filho de Davi.</p></div>
+  <div class="tcard"><div class="tk">As 4 regras do Essencial</div><div class="drules"><p><b>1</b>Descubra o que escapa</p><p><b>2</b>Corte o que não vale</p><p><b>3</b>Comprove na fatura</p><p><b>4</b>Dê destino a cada real</p></div><button type="button" class="btn wide" data-tmet="1" style="margin-top:12px">Conhecer o método · 4 pilares ›</button></div>
   ${PAID()?`<div class="tcard"><div class="tk">Livros para evoluir</div>${LIVROS.map(l=>`<div class="tgo"><span><b>${esc(l[0])}</b>${esc(l[1])} · ${esc(l[2])}</span></div>`).join("")}<div class="tgo"><span><b>O Tratado da Governança Existencial</b>o livro do método</span><span class="ttag y">Em breve</span></div></div><p class="tmut">Resumos escritos por nós, sem trechos dos livros.</p>`:tLock("Livros para evoluir, com resumos do que cada um ensina.")}
   <p class="tcopy">${NVI}</p>`}
-function renderTrack(){const P0=PAID();const T=[["res","Resumo"],["cal","Calendário"],["of","Ofertas"],["obj","Objetivos"],["apr","Aprender"]];
+function renderTrack(){const P0=PAID();const T=[["res","Resumo"],["cal","Calendário"],["of","Ofertas"]];const solo=TTAB==="obj"||TTAB==="apr";$("trackPanel").classList.toggle("solo",solo);$("trTitle").textContent=TTAB==="obj"?"Meus sonhos":TTAB==="apr"?"Aprender":"Meu mês";
   $("trTabs").innerHTML=T.map(([k,l])=>`<button type="button" data-ttab="${k}" class="${TTAB===k?"on":""}">${l}</button>`).join("");try{const on=$("trTabs").querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}
-  const L={res:"O gráfico da economia mês a mês e o próximo passo com data.",cal:"O calendário do mês: vencimentos, ações do plano e fins de desconto.",of:"As ofertas do mês para o que você já tem.",obj:"Seus objetivos pelos 4 pilares, com quanto por mês cada um precisa."};
+  const L={res:"O gráfico da economia mês a mês e o próximo passo com data.",cal:"O calendário do mês: vencimentos, ações do plano e fins de desconto.",of:"As ofertas do mês para o que você já tem.",obj:"Meus sonhos pelos 4 pilares: para onde vai cada real da sua economia."};
   $("trBody").innerHTML=TTAB==="apr"?tLearn():!P0?tLock(L[TTAB]):TTAB==="res"?tRes():TTAB==="cal"?tCal():TTAB==="of"?tOf():tGoals();
   if(TTAB==="obj"&&TGF)tgNeed()}
-function tgNeed(){const v=num(($("tgV")||{}).value||"0"),dt=($("tgD")||{}).value;const n=$("tgN");if(!n)return;if(!(v>0)||!dt){n.textContent="";return}const m=Math.max(1,ymDiff(trNow(),dt)+1);const need=+(v/m).toFixed(2);n.innerHTML=`<b>Precisa de ${brl(need)} por mês</b> durante ${m} ${m===1?"mês":"meses"}.`}
-function openTrack(tab){if(tab)TTAB=tab;else if(!PAID())TTAB="apr";TMO=trNow();TGF=null;renderTrack();$("trackPanel").hidden=false;document.body.style.overflow="hidden";try{TK("acompanhamento")}catch(e){}}
+function tgNeed(){const v=num(($("tgV")||{}).value||"0");const n=$("tgN");if(!n||!TGF)return;if(!(v>0)){n.textContent="";return}if(TGF.rec){n.innerHTML=`<b>${brl(v)} todo mês.</b>`;return}const m=TGF.n||12;const need=+(v/m).toFixed(2);n.innerHTML=`<b>Precisa de ${brl(need)} por mês</b> até ${ymShort(ymAdd(trNow(),m-1))}.`}
+function openTrack(tab){TTAB=tab||(["obj","apr"].includes(TTAB)?"res":TTAB||"res");TMO=trNow();TGF=null;renderTrack();$("trackPanel").hidden=false;document.body.style.overflow="hidden";try{TK("acompanhamento")}catch(e){}}
 window.openTrack=openTrack;window.dicaSemana=()=>{const w=Math.floor(Date.now()/(7*864e5))%DICAS.length;return DICAS[w]};
 $("trClose").addEventListener("click",()=>{$("trackPanel").hidden=true;document.body.style.overflow=""});
 function dlICS(txt,name){const b=new Blob([txt],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
@@ -1598,17 +1606,22 @@ document.addEventListener("click",e=>{const p=$("trackPanel");if(!p||p.hidden||!
   if(b=e.target.closest("[data-tcf]")){TCF=b.dataset.tcf;renderTrack();return}
   if(b=e.target.closest("[data-tck]")){const k=b.dataset.tck;if(k.startsWith("a:")){const id=k.slice(2);st.done[id]=!st.done[id];save();try{renderAll()}catch(_){}}else if(/^\d{4}-\d{2}\|/.test(k)){const PG=lsGet(PGKEY,{});if(PG[k])delete PG[k];else PG[k]=1;lsSet(PGKEY,PG)}renderTrack();return}
   if(b=e.target.closest("[data-tup]")){p.hidden=true;document.body.style.overflow="";go(4);setTimeout(()=>{const d=$("f2");if(d){const det=d.closest("details");if(det)det.open=true;d.closest("details").scrollIntoView({block:"center"})}},200);return}
-  if(b=e.target.closest("[data-tics]")){const ym=TMO||trNow();let ev=[];if(b.dataset.tics==="up"){const nx=ymAdd(maxMo(st)||trNow(),1);const[y,m]=nx.split("-").map(Number);ev=icsEv(new Date(y,m-1,10),`Enviar a fatura de ${TRMESES[m-1]} no Essencial`,"Envie a fatura nova para comprovar a economia.")}else{for(const x of monthEvents(ym)){if(x.kind==="act"||!x.d)continue;const[y,m]=ym.split("-").map(Number);const dt=new Date(y,m-1,+x.d);if(x.kind==="pay"){ev.push(...icsEv(dt,"Vence: "+x.t.split(" · ")[0],"Lembrete do Essencial. Pagar em dia evita multa e juros.","RRULE:FREQ=MONTHLY;BYMONTHDAY="+(+x.d)))}else ev.push(...icsEv(dt,x.t,x.s))}}
+  if(b=e.target.closest("[data-tics]")){const ym=TMO||trNow();let ev=[];if(b.dataset.tics==="up"){const NB=nextBill();if(NB)ev=icsEv(NB.av,`Enviar no Essencial a fatura que vence em ${NB.dueTxt}`,"Envie a fatura nova para comprovar a economia.");else{const nx=ymAdd(maxMo(st)||trNow(),1);const[y,m]=nx.split("-").map(Number);ev=icsEv(new Date(y,m-1,10),`Enviar a fatura de ${TRMESES[m-1]} no Essencial`,"Envie a fatura nova para comprovar a economia.")}}else{for(const x of monthEvents(ym)){if(x.kind==="act"||!x.d)continue;const[y,m]=ym.split("-").map(Number);const dt=new Date(y,m-1,+x.d);if(x.kind==="pay"){ev.push(...icsEv(dt,"Vence: "+x.t.split(" · ")[0],"Lembrete do Essencial. Pagar em dia evita multa e juros.","RRULE:FREQ=MONTHLY;BYMONTHDAY="+(+x.d)))}else ev.push(...icsEv(dt,x.t,x.s))}}
     if(ev.length){dlICS(icsWrap(ev),"essencial-calendario.ics");say("st1","Abra o arquivo para colocar no calendário do celular.")}return}
-  if(b=e.target.closest("[data-tgn]")){TGF={pl:0,t:"",v:0,dt:""};renderTrack();return}
+  if(b=e.target.closest("[data-tgn]")){TGF={pl:0,t:"",v:0,dt:"",rec:false,n:12};renderTrack();p.querySelector(".pbody").scrollTop=0;return}
+  if(b=e.target.closest("[data-tge]")){const G=lsGet(MKEY,[]);const i=+b.dataset.tge;const g=G[i];if(!g)return;const n=g.dt?Math.max(1,ymDiff(trNow(),g.dt)+1):12;TGF={pl:g.pl,t:g.t,v:+g.v,dt:g.dt||"",rec:!!g.rec,n:[3,6,12,24].includes(n)?n:n,i};renderTrack();p.querySelector(".pbody").scrollTop=0;return}
+  if(b=e.target.closest("[data-tmet]")){p.hidden=true;document.body.style.overflow="";if(window.metodoOpen)window.metodoOpen();return}
   if(b=e.target.closest("[data-tgx]")){TGF=null;renderTrack();return}
-  if(b=e.target.closest("[data-tgp]")){TGF.t=$("tgT").value;TGF.v=num($("tgV").value||"0");TGF.dt=$("tgD").value;TGF.pl=+b.dataset.tgp;renderTrack();return}
+  if(b=e.target.closest("[data-tgp]")){TGF.t=$("tgT").value;TGF.v=num($("tgV").value||"0");TGF.pl=+b.dataset.tgp;renderTrack();return}
+  if(b=e.target.closest("[data-tgr]")){TGF.t=$("tgT").value;TGF.v=num($("tgV").value||"0");TGF.rec=b.dataset.tgr==="1";renderTrack();return}
+  if(b=e.target.closest("[data-tgm]")){TGF.t=$("tgT").value;TGF.v=num($("tgV").value||"0");TGF.n=+b.dataset.tgm;renderTrack();return}
   if(b=e.target.closest("[data-tgi]")){$("tgT").value=b.dataset.tgi;$("tgT").focus();return}
-  if(b=e.target.closest("[data-tgs]")){const t=$("tgT").value.trim(),v=num($("tgV").value||"0"),dt=$("tgD").value;if(!t||!(v>0)){$("tgN").innerHTML="<b>Escreva o objetivo e o valor.</b>";return}const G=lsGet(MKEY,[]);G.push({pl:TGF.pl,t:t.slice(0,60),v:+v.toFixed(2),dt:dt||""});lsSet(MKEY,G);TGF=null;renderTrack();return}
+  if(b=e.target.closest("[data-tgs]")){const t=$("tgT").value.trim(),v=num($("tgV").value||"0");if(!t||!(v>0)){$("tgN").innerHTML="<b>Escreva o sonho e o valor.</b>";return}const G=lsGet(MKEY,[]);const old=TGF.i!=null?G[TGF.i]:null;const nw=TGF.rec?{pl:TGF.pl,t:t.slice(0,60),v:+v.toFixed(2),dt:"",rec:1,from:(old&&old.rec&&old.from)||trNow()}:{pl:TGF.pl,t:t.slice(0,60),v:+v.toFixed(2),dt:(old&&!old.rec&&old.dt&&TGF.keep)?old.dt:ymAdd(trNow(),(TGF.n||12)-1)};if(old)G[TGF.i]=nw;else G.push(nw);lsSet(MKEY,G);TGF=null;renderTrack();return}
   if(b=e.target.closest("[data-tgd]")){const G=lsGet(MKEY,[]);G.splice(+b.dataset.tgd,1);lsSet(MKEY,G);renderTrack();return}
 });
-document.addEventListener("input",e=>{if(e.target&&(e.target.id==="tgV"||e.target.id==="tgD"))tgNeed()});
-$("trOpen").addEventListener("click",()=>{$("morePanel").hidden=true;openTrack()});
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="tgV")tgNeed()});
+$("trOpen").addEventListener("click",()=>{$("morePanel").hidden=true;openTrack("res")});$("dsOpen").addEventListener("click",()=>{$("morePanel").hidden=true;openTrack("obj")});
+$("dHint").addEventListener("click",()=>{try{localStorage.setItem("essencial_dhint","1")}catch(e){}$("dHint").hidden=true;openTrack("obj")});
 
 }
 </script>
@@ -1664,13 +1677,14 @@ $("trOpen").addEventListener("click",()=>{$("morePanel").hidden=true;openTrack()
 .hverse .hgo{display:block;margin-top:12px;font-weight:800;color:var(--gold);font-size:15px}
 .priv{all:unset;display:block;text-align:center;margin:16px 0 4px;font-size:14px;color:var(--soft)}
 .priv b{font-weight:600}
+.hgrid .hcard:not(.hwide) b{white-space:nowrap;font-size:clamp(19px,5.8vw,24px)}
 </style><script>(function(){
 "use strict";
 var $=function(i){return document.getElementById(i)};
 function brlH(v){return "R$ "+(Math.round(v*100)/100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
 /* 1. Início em cards para quem volta */
 function verso(){try{var d=window.dicaSemana&&window.dicaSemana();if(!d)return"";var e=function(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-  return '<button type="button" class="hverse" id="hVerse"><span class="hk">Para pensar esta semana · '+e(d[0])+'</span><span class="hvt">“'+e(d[3])+'”</span><small>'+e(d[1])+' · '+e(d[2])+' · NVI</small><span class="hgo">Ver a ação da semana ›</span></button>'}catch(x){return""}}
+  return '<button type="button" class="hverse" id="hVerse"><span class="hk">Aprender · esta semana · '+e(d[0])+'</span><span class="hvt">“'+e(d[3])+'”</span><small>'+e(d[1])+' · '+e(d[2])+' · NVI</small><span class="hgo">Ver a ação e o método ›</span></button>'}catch(x){return""}}
 function vlink(root){var v=root.querySelector("#hVerse");if(v)v.onclick=function(){if(window.openTrack)window.openTrack("apr")}}
 
 function hubHome(){
@@ -1679,22 +1693,23 @@ function hubHome(){
   var pv=s0.querySelector(".priv");if(pv&&!pv.dataset.c){pv.dataset.c=1;pv.innerHTML='<b>🔒 Seus documentos ficam só no seu celular.</b>'}
   var h=$("hubHome"),f=$("hubFirst");
   if(!ret){if(h)h.remove();if(!f){var d=$("demoBtn");if(!d)return;f=document.createElement("div");f.id="hubFirst";f.className="hub";
-    f.innerHTML='<div class="hgrid"><button type="button" class="hcard" id="hubAcc1"><span class="hk">Agenda</span><span><b>Meu mês</b><small>Calendário e objetivos</small></span><span class="hgo">Abrir ›</span></button>'
-     +'<button type="button" class="hcard" id="hubMet1"><span class="hk">O Método</span><span><b>Os 4 pilares</b><small>Deus, Saúde, Família e Trabalho</small></span><span class="hgo">Conhecer ›</span></button></div>'+verso();
-    d.parentNode.insertBefore(f,d.nextSibling);$("hubMet1").onclick=metodo;$("hubAcc1").onclick=function(){if(window.openTrack)window.openTrack()};vlink(f)}return}
+    f.innerHTML='<div class="hgrid"><button type="button" class="hcard" id="hubAcc1"><span class="hk">Acompanhar</span><span><b>Meu mês</b><small>Calendário e faturas</small></span><span class="hgo">Abrir ›</span></button>'
+     +'<button type="button" class="hcard" id="hubSon1"><span class="hk">Realizar</span><span><b>Meus sonhos</b><small>Metas pelos 4 pilares</small></span><span class="hgo">Abrir ›</span></button></div>'+verso();
+    d.parentNode.insertBefore(f,d.nextSibling);$("hubSon1").onclick=function(){if(window.openTrack)window.openTrack("obj")};$("hubAcc1").onclick=function(){if(window.openTrack)window.openTrack("res")};vlink(f)}return}
   if(f)f.remove();
   if(h)return;
   h=document.createElement("div");h.id="hubHome";h.className="hub";
   h.innerHTML='<h3>Que bom te ver de novo</h3><p class="hsub">Escolha por onde seguir.</p><div class="hgrid">'
-   +'<button type="button" class="hcard main hwide" id="hubNew"><span class="hk">Dinheiro</span><span><b>Nova simulação</b><small>Descubra o que escapa todo mês</small></span><span class="hgo">Começar ›</span></button>'
-   +'<button type="button" class="hcard" id="hubAcc"><span class="hk">Agenda</span><span><b>Meu mês</b><small>Calendário e objetivos</small></span><span class="hgo">Abrir ›</span></button>'
-   +'<button type="button" class="hcard" id="hubMet"><span class="hk">O Método</span><span><b>Os 4 pilares</b><small>Deus, Saúde, Família e Trabalho</small></span><span class="hgo">Conhecer ›</span></button>'
+   +'<button type="button" class="hcard main hwide" id="hubNew"><span class="hk">Descobrir</span><span><b>Meu diagnóstico</b><small>Quanto você paga e o que fazer</small></span><span class="hgo">Nova simulação ›</span></button>'
+   +'<button type="button" class="hcard" id="hubAcc"><span class="hk">Acompanhar</span><span><b>Meu mês</b><small>Calendário e faturas</small></span><span class="hgo">Abrir ›</span></button>'
+   +'<button type="button" class="hcard" id="hubSon"><span class="hk">Realizar</span><span><b>Meus sonhos</b><small>Metas pelos 4 pilares</small></span><span class="hgo">Abrir ›</span></button>'
    +'</div>'+verso();
   bb.parentNode.insertBefore(h,bb);vlink(h);
   $("hubNew").onclick=function(){var n=bb.querySelector('[data-back="new"]');if(n)n.click()};
-  $("hubMet").onclick=metodo;
-  $("hubAcc").onclick=function(){if(window.openTrack)window.openTrack()};
+  $("hubSon").onclick=function(){if(window.openTrack)window.openTrack("obj")};
+  $("hubAcc").onclick=function(){if(window.openTrack)window.openTrack("res")};
 }
+window.metodoOpen=function(){metodo()};
 /* 2. O Método (sem cards vazios: os pilares aparecem como caminho, a ferramenta ativa em destaque) */
 function metodo(){
   var m=document.createElement("div");m.className="metodo";
@@ -1712,10 +1727,10 @@ function metodo(){
 }
 /* 3. Como funciona, antes do envio */
 function comoFunc(){
-  var w=document.querySelector('[data-s="1"] .slots');if(!w||$("comoF"))return;
-  var d=document.createElement("div");d.id="comoF";d.className="comofunc";
-  d.innerHTML='<b>Como funciona</b><ul><li><strong>Lemos</strong> só as cobranças que se repetem: assinaturas, anuidades e a conta da operadora.</li><li><strong>Não guardamos</strong> os arquivos: a leitura é feita aqui no celular.</li><li><strong>PDF com senha</strong> também funciona: o app pede a senha na hora.</li></ul>';
-  w.parentNode.insertBefore(d,w);
+  var w=document.querySelector('#morePanel .mhow');if(!w||$("comoF"))return;
+  var d=document.createElement("ul");d.id="comoF";d.className="mhowl";
+  d.innerHTML='<li><strong>Lemos</strong> só as cobranças que se repetem: assinaturas, anuidades e a conta da operadora.</li><li><strong>Não guardamos</strong> os arquivos: a leitura é feita aqui no celular.</li><li><strong>PDF com senha</strong> também funciona: o app pede a senha na hora.</li>';
+  w.appendChild(d);
 }
 /* 4. Olhinho na senha do PDF */
 function pwEye(node){
