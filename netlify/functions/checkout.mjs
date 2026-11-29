@@ -1,5 +1,6 @@
 // Cria o pagamento no Mercado Pago (Checkout Pro). Preço e produto ficam fixos aqui, no servidor.
 const PRICE = 39.9, ITEM = "essencial-completo-1ano", TITLE = "Essencial Completo · 1º ano";
+import { inc } from "../lib/count.mjs";
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
 export default async (req) => {
@@ -15,6 +16,7 @@ export default async (req) => {
     statement_descriptor: "ESSENCIAL",
     payment_methods: { installments: 1 }
   };
+  await inc("clique_compra", new URL(req.url).searchParams.get("v") === "fam");
   try {
     const r = await fetch("https://api.mercadopago.com/checkout/preferences", {
       method: "POST",

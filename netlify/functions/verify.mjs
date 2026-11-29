@@ -1,5 +1,6 @@
 // Confere no Mercado Pago se um pagamento do Essencial Completo foi aprovado.
 // Aceita ?payment_id=... (volta do checkout) ou ?email=... (recuperar a compra em outro aparelho).
+import { inc, rememberPayment, idsFor } from "../lib/count.mjs";
 const MIN = 39.9, ITEM = "essencial-completo-1ano";
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
@@ -42,6 +43,9 @@ export default async (req) => {
       const p = await r.json();
       if (!ours(p)) return json({ ok: false, status: p.status || "desconhecido" });
       const email = String((p.payer && p.payer.email) || "").toLowerCase() || null;
+      const fam = q.get("v") === "fam";
+      const novo = await rememberPayment(p, [email, p.metadata && p.metadata.email, p.additional_info && p.additional_info.payer && p.additional_info.payer.email]);
+      if (novo) await inc("compra", fam);
       let list = [p];
       if (email) { try { const all = await byEmail(email, H); if (all.length) list = all.some((x) => String(x.id) === String(p.id)) ? all : [...all, p]; } catch (e) {} }
       const exp = chain(list);
@@ -50,7 +54,12 @@ export default async (req) => {
     }
     const email = String(q.get("email") || "").trim().toLowerCase();
     if (/^\S+@\S+\.\S+$/.test(email)) {
-      const list = await byEmail(email, H);
+      let list = [];
+      try { list = await byEmail(email, H); } catch (e) {}
+      for (const id of await idsFor(email)) {
+        if (list.some((x) => String(x.id) === String(id))) continue;
+        try { const r = await fetch("https://api.mercadopago.com/v1/payments/" + id, H); if (r.ok) { const p = await r.json(); if (ours(p)) list.push(p); } } catch (e) {}
+      }
       if (!list.length) return json({ ok: false, status: "nao_encontrado" });
       const exp = chain(list);
       if (exp <= Date.now()) return json({ ok: false, status: "expirado", ate: iso(exp) });
