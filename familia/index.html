@@ -256,7 +256,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14213d"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Família">
-<style>.apoio,#apix{display:none!important}.scr{padding-bottom:130px!important}.pbody,.vbody{padding-bottom:110px!important}.toast{bottom:auto!important}.errbar{bottom:72px!important}</style>
+<style>.apoio,#apix{display:none!important}.scr{padding-bottom:130px!important}.pbody,.vbody{padding-bottom:110px!important}.toast{top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom))!important}.errbar{bottom:72px!important}</style>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 
 </head>
@@ -289,7 +289,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 <section class="scr" data-s="1"><div class="wrap">
   <div class="whobar" id="whobar" hidden><div class="whos" id="whos"></div></div>
   <p class="ekick">Etapa 1 de 4 · Documentos</p><h2>Marque o que você paga ou envie seus documentos<span class="famonly" hidden> · <span data-who>você</span></span></h2>
-  <details class="manual" id="manD" open><summary class="mansum"><span class="manico" aria-hidden="true">＋</span><span class="mantx"><b>Comece rápido: marque o que você paga</b><small>Toque nos serviços que você assina. Não precisa enviar arquivo.</small></span><span class="manchev" aria-hidden="true">›</span></summary><p class="lead small">Usamos o preço de tabela. Depois, se quiser, envie a fatura abaixo para achar o que você esqueceu.</p><div class="chips" id="chips2"></div><div id="pedL"></div></details>
+  <details class="manual" id="manD"><summary class="mansum"><span class="manico" aria-hidden="true">＋</span><span class="mantx"><b>Comece rápido: marque o que você paga</b><small>Toque nos serviços que você assina. Não precisa enviar arquivo.</small></span><span class="manchev" aria-hidden="true">›</span></summary><p class="lead small">Usamos o preço de tabela. Depois, se quiser, envie a fatura abaixo para achar o que você esqueceu.</p><div class="chips" id="chips2"></div><div id="pedL"></div></details>
   <p class="lead small orup">Ou envie a fatura do cartão e a conta do celular para achar tudo:</p>
   <div class="slots">
     <label class="slot" id="slotCard"><span class="sico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="stx"><b>Fatura do cartão</b><small id="sCard">Assinaturas, apps, jogos, anuidade</small></span><span class="sact">Enviar</span><input type="file" id="f1" multiple aria-label="Enviar fatura do cartão"></label>
@@ -541,7 +541,7 @@ const CONF=[["conf","Conferir: é cobrança mesmo?"],["nao","Confirmado: quero c
 const CONFSEG=[["conf","Conferir: que seguro é esse?"],["segbem","Seguro do carro, da casa ou de vida (fora da análise)"],["ok","Proteção do cartão ou celular: vou manter"],["nao","Proteção: quero rever com o banco"],["erro","Não é seguro: ignorar"]];
 const NEEDS=new Set(["banco","oculta"]);
 const QS=[["combo","Seu plano de celular ou internet inclui streaming ou IA?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]],["linhas","Quantas linhas de celular tem na casa?",[["1","1"],["2","2"],["3","3 ou mais"]]],["kids","Tem criança que joga no celular, tablet ou console?",[["sim","Sim"],["nao","Não"]]],["aprova","As compras nos jogos precisam da sua aprovação?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]]];
-const KEY="raiox-pro-v1";const VERSAO="30/11/2026 20:46";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
+const KEY="raiox-pro-v1";const VERSAO="30/11/2026 20:58";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
 const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
 const num=s=>{if(typeof s==="number")return s;s=String(s).trim();const v=parseFloat(s.includes(",")?s.replace(/\./g,"").replace(",","."):s);return isNaN(v)?0:v};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1229,7 +1229,7 @@ $("qs").addEventListener("click",e=>{const sw=e.target.closest("[data-swap]");if
   save();renderAll();const next=qQueue();if(!next.length)say("st1","Pronto!")});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const id=b.dataset.c;{const v0=st.items[id];if(v0&&v0.src!=="manual"){say("st1",`${BY[id].name} veio dos seus documentos e fica na lista. Se não for sua, responda "Não é cobrança" nas perguntas.`);return}}const lk=opLink(id);if(lk&&!st.items[id]){const row=document.querySelector(`#list .it[data-id="${lk}"]`);say("st1",`${BY[id].name} já está na lista: veio da conta da operadora.`);if(row){row.classList.add("flash");row.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>row.classList.remove("flash"),2200)}return}const had=!!st.items[id];if(had)delete st.items[id];else{st.items[id]={price:BY[id].price,use:"pend",src:"manual",n:1};try{delete qSkip[id];QAUTO.delete(id)}catch(x){}}save();renderChips();renderList();renderResult();
   if(had){say("st1",`${BY[id].name} saiu da lista.`);return}
-  say("st1",`${BY[id].name} entrou na lista. Confira o valor: ${brl(BY[id].price)} é só uma referência.`);
+  say("st1",`✓ ${BY[id].name}: ${brl(BY[id].price)}/mês (preço de tabela, ajuste depois)`);
   const row=document.querySelector(`#list .it[data-id="${id}"]`);if(row){row.classList.add("flash");row.scrollIntoView({behavior:"smooth",block:"center"});const inp=row.querySelector("input");setTimeout(()=>{try{inp.focus({preventScroll:true});inp.select()}catch(err){}},500);setTimeout(()=>row.classList.remove("flash"),2200)}});
 $("list").addEventListener("input",e=>{if(e.target.tagName!=="INPUT")return;st.items[e.target.closest(".it").dataset.id].price=num(e.target.value);save();renderResult()});
 $("list").addEventListener("change",e=>{if(e.target.tagName!=="SELECT")return;const it=st.items[e.target.closest(".it").dataset.id];if(e.target.value==="segbem"){it.use="erro";it.segBem=1}else{it.use=e.target.value;delete it.segBem}it.manualUse=1;save();renderResult()});
