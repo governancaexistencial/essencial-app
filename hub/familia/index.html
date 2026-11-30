@@ -113,7 +113,7 @@ body.hasbar main{padding-top:84px}
 .tb-mid{display:grid;gap:4px;overflow:hidden}.topbar .stick span,.topbar .stick b{min-width:0}.topbar .stick span{display:flex;flex-direction:column;line-height:1.15;min-width:0;flex:1 1 0;overflow:hidden}.topbar .stick span+span{text-align:center;align-items:center}.topbar .stick span.eco{text-align:right;align-items:flex-end}.topbar .stick span.eco b{color:var(--gold)}.topbar .stick small{white-space:normal;line-height:1.1}.topbar .stick b{white-space:nowrap}.topbar .stick small{font-size:11px;opacity:.8;font-weight:600}.topbar .stick b{font-size:14px;letter-spacing:-.01em}@media(max-width:370px){.topbar .stick b{font-size:12.5px}#more{font-size:14px!important;padding:0 4px!important}}.topbar .stick{gap:6px!important}.topbar{gap:6px!important;padding:6px 8px!important}.topbar .stick small{font-size:10.5px!important}.prog{height:4px;border-radius:2px;background:#ffffff26;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
 .topbar .stick{position:static!important;display:flex;justify-content:space-between;gap:8px;background:transparent;border:0;box-shadow:none;padding:0;font:600 13px Manrope,sans-serif;color:#f6f1e7}.stick b{color:var(--gold);font-size:15px}
 .hero{padding-top:6vh}.big2{font-size:19px;color:var(--ink)}.howto{margin:22px 0;padding-left:22px;display:grid;gap:10px;font-size:16px}.btn.xl{min-height:56px;font-size:17px;padding:0 26px;width:100%;max-width:420px}
-.slots{display:grid;gap:10px;margin-top:16px}.slot{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:92px;box-sizing:border-box;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}
+.slots{display:grid;gap:10px;margin-top:8px}.orup{margin:18px 0 0}.slot{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:92px;box-sizing:border-box;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}
 .slot input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:100px}.slot .sico{font-size:24px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 22%,var(--card))}
 .slot .sico svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}:root[data-theme=dark] .slot .sico svg{stroke:var(--gold)}.slot .stx b{display:block;font-size:16px}.slot .stx em{font-style:normal;color:var(--soft);font-weight:600}.slot .stx small{color:var(--soft);font-size:13px}.slot .sact{font-weight:800;color:var(--navy);font-size:14px}:root[data-theme=dark] .slot .sact{color:var(--gold)}
 .slot .sact{min-width:72px;text-align:right;white-space:nowrap}.slot .stx small{display:block;line-height:1.35}.slot.done{border-color:var(--ok)}.slot.done .sact{color:var(--ok)}
@@ -276,7 +276,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   <div class="names famonly" hidden><span class="nq">Quem participa? (opcional)</span><div class="nlist" id="nameList"></div><button type="button" class="addp" id="addP">+ Adicionar pessoa (filho, filha, mãe…)</button><small class="nrule">Para planos família, todos precisam morar na mesma casa.</small></div>
   <div class="backbox" id="backBox" hidden></div>
   <button type="button" class="btn gold xl" data-go="1">Começar</button>
-  <p class="lead small five">Leva uns 5 minutos.</p>
+  <p class="lead small five">Leva 1 minuto. Não precisa enviar arquivo.</p>
   <button type="button" class="btn wide demob" id="demoBtn">Ver um exemplo antes (sem enviar nada)</button>
   <div class="inst" id="inst" hidden><button type="button" class="instgo" id="instBtn">📲 Instalar o app no celular <span aria-hidden="true">›</span></button><span id="instTxt" hidden></span></div>
   <button type="button" class="linkbtn homemais" id="homeMais">Meu plano, código de cortesia e ajuda ›</button>
@@ -288,13 +288,14 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 
 <section class="scr" data-s="1"><div class="wrap">
   <div class="whobar" id="whobar" hidden><div class="whos" id="whos"></div></div>
-  <p class="ekick">Etapa 1 de 4 · Documentos</p><h2>Envie seus documentos ou marque à mão<span class="famonly" hidden> · <span data-who>você</span></span></h2>
+  <p class="ekick">Etapa 1 de 4 · Documentos</p><h2>Marque o que você paga ou envie seus documentos<span class="famonly" hidden> · <span data-who>você</span></span></h2>
+  <details class="manual" id="manD" open><summary class="mansum"><span class="manico" aria-hidden="true">＋</span><span class="mantx"><b>Comece rápido: marque o que você paga</b><small>Toque nos serviços que você assina. Não precisa enviar arquivo.</small></span><span class="manchev" aria-hidden="true">›</span></summary><p class="lead small">Usamos o preço de tabela. Depois, se quiser, envie a fatura abaixo para achar o que você esqueceu.</p><div class="chips" id="chips2"></div><div id="pedL"></div></details>
+  <p class="lead small orup">Ou envie a fatura do cartão e a conta do celular para achar tudo:</p>
   <div class="slots">
     <label class="slot" id="slotCard"><span class="sico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="stx"><b>Fatura do cartão</b><small id="sCard">Assinaturas, apps, jogos, anuidade</small></span><span class="sact">Enviar</span><input type="file" id="f1" multiple aria-label="Enviar fatura do cartão"></label>
     <label class="slot" id="slotOp"><span class="sico"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M11 17h2"/></svg></span><span class="stx"><b>Conta da operadora</b><small id="sOp">Celular, internet e TV · Vivo, Claro, TIM</small></span><span class="sact">Enviar</span><input type="file" id="fOp" multiple aria-label="Enviar conta da operadora"></label>
     <label class="slot" id="slotExt"><span class="sico"><svg viewBox="0 0 24 24"><path d="M4 10l8-5 8 5M6 10v7M10 10v7M14 10v7M18 10v7M4 19h16"/></svg></span><span class="stx"><b>Extrato do banco</b><small id="sExt">Opcional · últimos 30 dias, em PDF</small></span><span class="sact">Enviar</span><input type="file" id="fExt" multiple aria-label="Enviar extrato do banco"></label>
   </div>
-  <details class="manual" id="manD"><summary class="mansum"><span class="manico" aria-hidden="true">＋</span><span class="mantx"><b>Marcar à mão o que você paga</b><small>Sem fatura? Toque aqui e escolha os serviços</small></span><span class="manchev" aria-hidden="true">›</span></summary><p class="lead small">Usamos o preço de tabela. Depois, se quiser, envie a fatura para achar o que você esqueceu.</p><div class="chips" id="chips2"></div><div id="pedL"></div></details>
   
   <div class="match" id="matchBox" hidden></div>
   <div class="status" id="st1"></div>
@@ -540,7 +541,7 @@ const CONF=[["conf","Conferir: é cobrança mesmo?"],["nao","Confirmado: quero c
 const CONFSEG=[["conf","Conferir: que seguro é esse?"],["segbem","Seguro do carro, da casa ou de vida (fora da análise)"],["ok","Proteção do cartão ou celular: vou manter"],["nao","Proteção: quero rever com o banco"],["erro","Não é seguro: ignorar"]];
 const NEEDS=new Set(["banco","oculta"]);
 const QS=[["combo","Seu plano de celular ou internet inclui streaming ou IA?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]],["linhas","Quantas linhas de celular tem na casa?",[["1","1"],["2","2"],["3","3 ou mais"]]],["kids","Tem criança que joga no celular, tablet ou console?",[["sim","Sim"],["nao","Não"]]],["aprova","As compras nos jogos precisam da sua aprovação?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]]];
-const KEY="raiox-pro-v1";const VERSAO="29/11/2026 16:06";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
+const KEY="raiox-pro-v1";const VERSAO="30/11/2026 20:46";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
 const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
 const num=s=>{if(typeof s==="number")return s;s=String(s).trim();const v=parseFloat(s.includes(",")?s.replace(/\./g,"").replace(",","."):s);return isNaN(v)?0:v};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
