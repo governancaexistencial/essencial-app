@@ -61,7 +61,7 @@ section{padding:84px 0}
 .sp i{font-style:normal;font-family:"Cormorant Garamond",serif;font-size:1.9rem;color:var(--gold);font-weight:700}
 .priv{display:flex;gap:14px;align-items:flex-start;background:rgba(230,207,152,.08);border:1px solid rgba(230,207,152,.25);border-radius:16px;padding:18px 20px;margin:0 0 30px}
 .priv svg{flex:none;margin-top:2px}.priv p{margin:0;color:#e5e1d6}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:54px}@media(max-width:1000px){.gal{grid-template-columns:repeat(2,1fr);max-width:620px;margin-left:auto;margin-right:auto}}
 .ph{margin:0;text-align:center}
 .ph .fr{border-radius:34px;padding:10px;background:#0b1428;box-shadow:0 24px 50px rgba(0,0,0,.35);border:1px solid rgba(230,207,152,.25)}
 .ph img{display:block;width:100%;border-radius:26px;aspect-ratio:390/600;object-fit:cover;object-position:top}
@@ -102,21 +102,35 @@ footer a{color:var(--gold2);text-decoration:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media (max-width:860px){.jr{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.gal{grid-template-columns:1fr;max-width:320px;margin-left:auto;margin-right:auto}}
 @media (max-width:520px){.jr{grid-template-columns:1fr}section{padding:64px 0}.hero{padding-top:104px}.cta .btn{flex:1 1 100%}}
-.plans{grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.plans{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}.pl{min-width:0}.pl li{overflow-wrap:anywhere}html,body{overflow-x:hidden}</style>
+.plans{grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.plans{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}.pl{min-width:0}.pl li{overflow-wrap:anywhere}html,body{overflow-x:hidden}.pil{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center}
+.pc i{display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 12px}
+.pc h3{margin:0 0 6px;font-size:1.15rem}.pc p{margin:0;color:var(--soft);font-size:.95rem;line-height:1.45}
+.pcons{text-align:center;margin:22px auto 0;max-width:36rem;color:var(--ink);font-weight:600}
+.mvv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.mv{background:var(--navy);color:var(--cream);border-radius:18px;padding:24px 22px}.mv .kick{color:var(--gold2)}.mv p{margin:8px 0 0;font-size:1.05rem;line-height:1.5}
+.vh{margin:30px 0 4px}.vh p{margin:6px 0 0;color:var(--soft)}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.vl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.vl b{display:block;font-size:1rem}.vl span{color:var(--soft);font-size:.9rem;line-height:1.4}
+@media(max-width:760px){.pil{grid-template-columns:1fr 1fr}.mvv{grid-template-columns:1fr}.vals{grid-template-columns:1fr 1fr}}
+.stk{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:var(--cream);border:1px solid rgba(201,162,78,.5);border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:600 .95rem Inter,sans-serif}
+.stk.on{display:flex}.stk a{background:var(--gold);color:var(--navy);text-decoration:none;border-radius:12px;padding:10px 14px;font-weight:700;white-space:nowrap}
+@media(min-width:900px){.stk{display:none!important}}
+</style>
 <style id="netlify-badge-space">body{padding-bottom:72px}</style></head>
 <body>
 <nav><div class="w"><a class="brand" href="#"><span class="gesel" aria-hidden="true">GE</span>Governança Existencial</a><a class="lk" href="#planos">Planos</a></div></nav>
 
 <header class="hero">
   <div class="w">
-    <div class="kick">Governança Existencial</div>
+    <div class="kick">App Essencial · diagnóstico grátis</div>
     <h1>Governe a própria vida com <em>clareza</em>.</h1>
-    <p class="sub">Um método em quatro etapas para construir, proteger e deixar legado. E ferramentas simples para começar hoje, a partir do seu dinheiro.</p>
+    <p class="sub">Comece pelo dinheiro: em poucos minutos, o app Essencial mostra quanto da sua fatura escapa sem você ver. Grátis, sem cadastro, e a fatura não sai do seu celular.</p>
     <div class="cta">
       <a class="btn bg" href="/">Fazer meu diagnóstico grátis</a>
-      <a class="btn bo" href="#jornada">Conhecer a jornada</a>
+      <a class="btn bo" href="/?exemplo=1">Ver um exemplo antes</a>
     </div>
-    <div class="motto">Para frente e para cima.</div>
+    <div class="motto">Depois, o método cuida do resto: <a href="#pilares" style="color:inherit;text-decoration:underline">Deus, Saúde, Família e Trabalho</a>.</div>
   </div>
   <svg class="mtn" id="mtn" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
@@ -140,23 +154,11 @@ footer a{color:var(--gold2);text-decoration:none}
   </svg>
 </header>
 
-<section id="jornada">
-  <div class="w">
-    <div class="sh rv"><div class="kick">O método</div><h2>Uma jornada em quatro etapas</h2><p>Cada etapa constrói um degrau. Você pode começar por onde mais precisa hoje.</p></div>
-    <div class="jr">
-      <div class="st rv"><div class="n">1</div><h3>Fundação</h3><p>Quem você é antes do cargo que ocupa. Valores, família e propósito como base de todas as decisões.</p></div>
-      <div class="st rv"><div class="n">2</div><h3>Construção</h3><p>Disciplina transforma potencial em realização. Responsabilidade pela própria jornada.</p></div>
-      <div class="st on rv"><div class="n">3</div><h3>Blindagem</h3><p>Equilíbrio para crescer sem perder a essência: tempo, saúde, família e dinheiro protegidos.</p><span class="badge">Comece por aqui · Essencial</span></div>
-      <div class="st rv"><div class="n">4</div><h3>Legado</h3><p>Tudo ganha sentido quando serve a outras pessoas. O que fica além de você.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="ess" id="essencial">
   <div class="w">
-    <div class="sh rv"><div class="essbadge"><img src="img/essencial-icon.png" alt="">Essencial</div><div class="kick">A primeira ferramenta · Blindagem</div><h2>Descubra quanto você paga sem perceber.</h2><p>Assinaturas esquecidas, planos maiores do que você usa, combos que já vêm na sua operadora. O Essencial encontra tudo isso em poucos minutos.</p></div>
+    <div class="sh rv"><div class="essbadge"><img src="img/essencial-icon.png" alt="">Essencial</div><div class="kick">A primeira ferramenta · diagnóstico grátis</div><h2>Descubra quanto você paga sem perceber.</h2><p>Assinaturas esquecidas, planos maiores do que você usa, combos que já vêm na sua operadora. O Essencial encontra tudo isso em poucos minutos.</p></div>
     <div class="steps">
-      <div class="sp rv"><i>1</i><b>Envie a fatura</b><span>Do cartão e, se quiser, a conta do celular ou o extrato do banco. Sem senha de banco.</span></div>
+      <div class="sp rv"><i>1</i><b>Marque o que você paga</b><span>Toque nos serviços que você assina, sem enviar nada. Se quiser, envie a fatura do cartão para achar o que esqueceu. Sem senha de banco.</span></div>
       <div class="sp rv"><i>2</i><b>Responda o que usa</b><span>Um toque por item: uso, pago mais do que uso, ou não uso.</span></div>
       <div class="sp rv"><i>3</i><b>Receba o plano</b><span>O que cancelar, o que trocar e quanto sobra por mês e por ano, com link para resolver.</span></div>
     </div>
@@ -167,10 +169,36 @@ footer a{color:var(--gold2);text-decoration:none}
     <div class="cta rv"><a class="btn bg" href="/">Fazer meu diagnóstico grátis</a><a class="btn bo" href="/?exemplo=1">Ver um exemplo antes</a></div>
     <div class="gal">
       <figure class="ph rv"><div class="fr"><img src="img/diagnostico.jpg" alt="Tela do diagnóstico com o total pago por mês" loading="lazy"></div><figcaption><b>O diagnóstico</b>Quanto você paga e quanto dá para economizar. Grátis.</figcaption></figure>
-      <figure class="ph rv"><div class="fr"><img src="img/plano.jpg" alt="Tela do plano com combos e trocas recomendadas" loading="lazy"></div><figcaption><b>O plano completo</b>Combos, trocas e cancelamentos, da maior economia para a menor.</figcaption></figure>
+      <figure class="ph rv"><div class="fr"><img src="img/plano.jpg" alt="Tela do plano com a recomendação em destaque" loading="lazy"></div><figcaption><b>O plano completo</b>A recomendação em destaque e o que fazer, da maior economia para a menor.</figcaption></figure>
       <figure class="ph rv"><div class="fr"><img src="img/comprovado.jpg" alt="Tela com a economia comprovada na fatura seguinte" loading="lazy"></div><figcaption><b>A economia comprovada</b>Na fatura seguinte, o app confere o que já saiu de verdade.</figcaption></figure>
+      <figure class="ph rv"><div class="fr"><img src="img/metas.jpg" alt="Tela de Minhas metas com as metas pelos pilares, acompanhadas mês a mês" loading="lazy"></div><figcaption><b>Minhas metas</b>Dê destino à economia: metas pelos 4 pilares, acompanhadas mês a mês.</figcaption></figure>
     </div>
     <p style="text-align:center;color:#8f98aa;font-size:.82rem;margin-top:22px">Telas com dados fictícios.</p>
+  </div>
+</section>
+
+<section id="pilares">
+  <div class="w">
+    <div class="sh rv"><div class="kick">A base</div><h2>Quatro pilares</h2><p>Tudo começa por eles, nesta ordem.</p></div>
+    <div class="pil">
+      <div class="pc rv"><i style="background:#c9a24e"></i><h3>Deus</h3><p>A base de tudo. Fé que orienta as decisões, inclusive as difíceis.</p></div>
+      <div class="pc rv"><i style="background:#2e6b46"></i><h3>Saúde</h3><p>Corpo e mente em ordem para ir longe.</p></div>
+      <div class="pc rv"><i style="background:#3b5b9a"></i><h3>Família</h3><p>Presença de verdade com quem sente o seu tempo.</p></div>
+      <div class="pc rv"><i style="background:#b5683a"></i><h3>Trabalho</h3><p>Servir com excelência e formar quem vem depois.</p></div>
+    </div>
+    <p class="pcons rv">Dinheiro e conquistas são consequência. Com a base em ordem, a prosperidade vem.</p>
+  </div>
+</section>
+
+<section id="jornada">
+  <div class="w">
+    <div class="sh rv"><div class="kick">O método</div><h2>Uma jornada em quatro etapas</h2><p>Cada etapa constrói um degrau. Você pode começar por onde mais precisa hoje.</p></div>
+    <div class="jr">
+      <div class="st rv"><div class="n">1</div><h3>Fundação</h3><p>Quem você é, além do que você faz. Valores, família e propósito como base de todas as decisões.</p></div>
+      <div class="st rv"><div class="n">2</div><h3>Construção</h3><p>Disciplina transforma potencial em realização. Responsabilidade pela própria jornada.</p></div>
+      <div class="st on rv"><div class="n">3</div><h3>Blindagem</h3><p>Equilíbrio para crescer sem perder a essência: tempo, saúde, família e dinheiro protegidos.</p><span class="badge">Comece por aqui · Essencial</span></div>
+      <div class="st rv"><div class="n">4</div><h3>Legado</h3><p>Tudo ganha sentido quando serve a outras pessoas. O que fica além de você.</p></div>
+    </div>
   </div>
 </section>
 
@@ -180,7 +208,7 @@ footer a{color:var(--gold2);text-decoration:none}
     <div class="plans">
       <div class="pl rv">
         <h3>Grátis</h3><div class="pr">R$ 0</div><p class="note">Para descobrir quanto você pode economizar.</p>
-        <ul><li>Diagnóstico: quanto você paga e quanto dá para economizar</li><li>As 3 maiores ações para começar</li><li>Compartilhar o resultado</li><li>Versículo e ação da semana</li><li class="off">Plano completo e PDF</li><li class="off">Meu mês e Minhas metas</li><li class="off">Comparação com a fatura seguinte</li><li class="off">Versão Família</li></ul>
+        <ul><li>Diagnóstico: quanto você paga e quanto dá para economizar</li><li>As 3 maiores ações para começar</li><li>Indicar o app pelo WhatsApp</li><li>Para hoje: versículo e um clássico</li><li class="off">Plano completo e PDF</li><li class="off">Meu mês e Minhas metas</li><li class="off">Comparação com a fatura seguinte</li><li class="off">Versão Família</li></ul>
         <a class="btn bl" href="/">Fazer meu diagnóstico</a>
       </div>
       <div class="pl hi rv">
@@ -207,6 +235,25 @@ footer a{color:var(--gold2);text-decoration:none}
   </div>
 </section>
 
+<section id="quem-somos" style="padding-top:0">
+  <div class="w">
+    <div class="sh rv"><div class="kick">Quem somos</div><h2>Visão, missão e valores</h2></div>
+    <div class="mvv">
+      <div class="mv rv"><div class="kick">Visão</div><p>Ser referência para quem quer evoluir até o topo sem quebrar a base.</p></div>
+      <div class="mv rv"><div class="kick">Missão</div><p>Ajudar pessoas a prosperar de forma integral, em qualquer fase da vida, com fé, saúde, família e trabalho em ordem.</p></div>
+    </div>
+    <div class="vh rv"><div class="kick">Valores</div><p>Os princípios que orientam cada decisão.</p></div>
+    <div class="vals">
+      <div class="vl rv"><b>Sabedoria</b><span>Decidir com prudência e coração ensinável.</span></div>
+      <div class="vl rv"><b>Servir</b><span>Liderar a serviço dos outros.</span></div>
+      <div class="vl rv"><b>Fé</b><span>Confiar em Deus em todas as fases.</span></div>
+      <div class="vl rv"><b>Coragem</b><span>Fazer o certo, mesmo quando custa.</span></div>
+      <div class="vl rv"><b>Amor</b><span>Cuidar de quem está perto.</span></div>
+      <div class="vl rv"><b>Fidelidade no pequeno</b><span>Ser fiel no pouco para ser confiado no muito.</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="soon">
   <div class="w rv"><div class="kick">Em breve</div><h2>A Governança Existencial vai além do dinheiro.</h2><p>Novas ferramentas e o método completo chegam em breve. Comece pela Blindagem: cuide do que você já construiu.</p></div>
 </section>
@@ -218,6 +265,8 @@ footer a{color:var(--gold2);text-decoration:none}
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();
 </script>
-<script>(function(){function tk(e){try{var d=new Date(Date.now()-108e5).toISOString().slice(0,10),k="ge-t-"+e;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);var u="/.netlify/functions/track?e="+e;if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{method:"POST",mode:"no-cors",keepalive:true})}catch(x){}}if(/governancaexistencial\.com\.br$/.test(location.hostname))tk("site");document.addEventListener("click",function(e){var a=e.target.closest("a[href*='essencial.governancaexistencial']");if(a)tk("site_app")},true)})();</script>
+<script>(function(){function tk(e){try{var d=new Date(Date.now()-108e5).toISOString().slice(0,10),k="ge-t-"+e;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);var u="/.netlify/functions/track?e="+e;if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{method:"POST",mode:"no-cors",keepalive:true})}catch(x){}}if(/governancaexistencial\.com\.br$/.test(location.hostname)){var sv=function(){return document.visibilityState==="visible"&&!document.prerendering},go=function(){if(sv()){tk("site");document.removeEventListener("visibilitychange",go);document.removeEventListener("prerenderingchange",go)}};if(sv())tk("site");else{document.addEventListener("visibilitychange",go);document.addEventListener("prerenderingchange",go)}}document.addEventListener("click",function(e){var a=e.target.closest("a[href*='essencial.governancaexistencial']");if(a)tk("site_app")},true)})();</script>
+<div class="stk" id="stk"><span>Quanto escapa da sua fatura?</span><a href="/">Diagnóstico grátis ›</a></div>
+<script>(function(){var b=document.getElementById("stk");if(!b)return;function u(){var y=scrollY,h=innerHeight,d=document.body.scrollHeight;var near=[].some.call(document.querySelectorAll("#essencial .btn,#planos .btn"),function(x){var r=x.getBoundingClientRect();return r.top<h&&r.bottom>0});b.classList.toggle("on",y>500&&!near&&y+h<d-200)}addEventListener("scroll",u,{passive:true});u()})();</script>
 </body>
 </html>
