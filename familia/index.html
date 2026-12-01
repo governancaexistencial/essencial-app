@@ -260,7 +260,25 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14213d"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Família">
-<style>.apoio,#apix{display:none!important}.scr{padding-bottom:130px!important}.pbody,.vbody{padding-bottom:110px!important}.toast{top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom))!important}.errbar{bottom:72px!important}</style>
+<style>.apoio,#apix{display:none!important}.scr{padding-bottom:130px!important}.pbody,.vbody{padding-bottom:110px!important}.toast{top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom))!important}.errbar{bottom:72px!important}
+/* 01/12/2026 · topo mais compacto: título em 1 linha, mais espaço para as ações */
+.hero{padding-top:env(safe-area-inset-top,0px)!important}
+.scr[data-s="0"]{padding-top:14px}
+.hero .brand{gap:10px;margin-bottom:6px}
+.hero .appico{width:42px;height:42px;border-radius:11px}
+.hero .brand h1{margin:0;white-space:nowrap;font-size:clamp(25px,7vw,44px);line-height:1.1}
+.hero .big2{font-size:16.5px;line-height:1.45}
+.hero .names{margin:12px 0 16px;gap:8px}
+.hero .nlist{grid-template-columns:1fr 1fr;gap:8px}
+.hero .names label{min-width:0}
+.hero .names input{flex:1;min-width:0;width:auto}
+.geby{font-size:14px}.geby>span:last-child{min-width:0}.geby b{white-space:nowrap}
+@media(max-width:360px){.geby{font-size:13px;gap:10px;padding:10px 12px}}
+.scr h2:has(>.famonly){display:block}.scr h2>.famonly:not([hidden]){font-size:.62em;color:var(--gold);margin-top:4px}
+body.hasbar .scr{padding-top:6px}
+body.demo.hasbar{padding-top:0}body.demo.hasbar .scr{margin-top:0}
+.whobar{margin-bottom:12px}.whos .addp{grid-column:1/-1;min-height:38px;padding:6px 12px;text-align:center}
+</style>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 
 </head>
@@ -286,13 +304,13 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   <button type="button" class="linkbtn homemais" id="homeMais">Meu plano, código de cortesia e ajuda ›</button>
   
   <div class="priv"><b>Seus dados ficam com você</b><span>Os documentos são lidos aqui no seu celular. Nada é enviado para a internet nem guardado fora dele, e você pode apagar tudo em Mais (Recomeçar do zero, inclusive as metas, e Simulações guardadas).</span></div>
-  <a class="geby" href="https://governancaexistencial.com.br" target="_blank" rel="noopener"><span class="gesel" aria-hidden="true">GE</span><span>Uma ferramenta da <b>Governança Existencial</b><small>Conheça o método completo ›</small></span></a>
+  <a class="geby" href="https://governancaexistencial.com.br" target="_blank" rel="noopener"><span class="gesel" aria-hidden="true">GE</span><span><b>Governança Existencial</b><small>Conheça o método completo ›</small></span></a>
   <p class="ver" data-ver></p>
 </div></section>
 
 <section class="scr" data-s="1"><div class="wrap">
   <div class="whobar" id="whobar" hidden><div class="whos" id="whos"></div></div>
-  <p class="ekick">Etapa 1 de 4 · Documentos</p><h2>Marque o que você paga ou envie seus documentos<span class="famonly" hidden> · <span data-who>você</span></span></h2>
+  <p class="ekick">Etapa 1 de 4 · Documentos</p><h2>Marque o que você paga ou envie seus documentos<span class="famonly" hidden>👤 <span data-who>você</span></span></h2>
   <details class="manual" id="manD"><summary class="mansum"><span class="manico" aria-hidden="true">＋</span><span class="mantx"><b>Comece rápido: marque o que você paga</b><small>Toque nos serviços que você assina. Não precisa enviar arquivo.</small></span><span class="manchev" aria-hidden="true">›</span></summary><p class="lead small">Usamos o preço de tabela. Depois, se quiser, envie a fatura abaixo para achar o que você esqueceu.</p><div class="chips" id="chips2"></div><div id="pedL"></div></details>
   <p class="lead small orup">Ou envie a fatura do cartão e a conta do celular para achar tudo:</p>
   <div class="slots">
@@ -548,7 +566,7 @@ const CONF=[["conf","Conferir: é cobrança mesmo?"],["nao","Confirmado: quero c
 const CONFSEG=[["conf","Conferir: que seguro é esse?"],["segbem","Seguro do carro, da casa ou de vida (fora da análise)"],["ok","Proteção do cartão ou celular: vou manter"],["nao","Proteção: quero rever com o banco"],["erro","Não é seguro: ignorar"]];
 const NEEDS=new Set(["banco","oculta"]);
 const QS=[["combo","Seu plano de celular ou internet inclui streaming ou IA?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]],["linhas","Quantas linhas de celular tem na casa?",[["1","1"],["2","2"],["3","3 ou mais"]]],["kids","Tem criança que joga no celular, tablet ou console?",[["sim","Sim"],["nao","Não"]]],["aprova","As compras nos jogos precisam da sua aprovação?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]]];
-const KEY="raiox-pro-v1";const VERSAO="01/12/2026 14:44";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
+const KEY="raiox-pro-v1";const VERSAO="01/12/2026 21:10";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
 const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
 const num=s=>{if(typeof s==="number")return s;s=String(s).trim();const v=parseFloat(s.includes(",")?s.replace(/\./g,"").replace(",","."):s);return isNaN(v)?0:v};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
