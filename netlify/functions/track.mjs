@@ -1,12 +1,25 @@
 // Contador anônimo do Essencial: só números por dia e por evento.
 // Não guarda IP, nome, e-mail, aparelho nem nada da fatura.
 import { getStore } from "@netlify/blobs";
-const OK = new Set(["open", "demo", "doc", "manual", "plano", "clique_compra", "compra", "convite", "site", "site_app"]);
+const OK = new Set(["open", "demo", "doc", "manual", "plano", "clique_compra", "compra", "convite", "site", "site_app", "util_sim", "util_nao"]);
 const H = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
 export default async (req) => {
   const u = new URL(req.url);
   const e = u.searchParams.get("e") || "";
   const v = u.searchParams.get("v") === "fam" ? "_fam" : "";
+  if (e === "fb" && req.method === "POST") {
+    // Comentário opcional e anônimo (até 200 letras), sem IP nem aparelho.
+    try {
+      let t = ((await req.text()) || "").trim().slice(0, 200).replace(/\d[\d .\-\/]{3,}\d/g, "•••");
+      if (t) {
+        const dia = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
+        const s = getStore({ name: "feedback", consistency: "strong" });
+        const cur = (await s.get(dia, { type: "json" })) || [];
+        if (cur.length < 300) { cur.push({ h: new Date(Date.now() - 3 * 36e5).toISOString().slice(11, 16), v: v ? "fam" : "ind", t }); await s.setJSON(dia, cur); }
+      }
+    } catch (x) {}
+    return new Response(null, { status: 204, headers: H });
+  }
   if (!OK.has(e)) return new Response(null, { status: 204, headers: H });
   try {
     const dia = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10); // horário de Brasília
