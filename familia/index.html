@@ -545,7 +545,7 @@ const CONF=[["conf","Conferir: é cobrança mesmo?"],["nao","Confirmado: quero c
 const CONFSEG=[["conf","Conferir: que seguro é esse?"],["segbem","Seguro do carro, da casa ou de vida (fora da análise)"],["ok","Proteção do cartão ou celular: vou manter"],["nao","Proteção: quero rever com o banco"],["erro","Não é seguro: ignorar"]];
 const NEEDS=new Set(["banco","oculta"]);
 const QS=[["combo","Seu plano de celular ou internet inclui streaming ou IA?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]],["linhas","Quantas linhas de celular tem na casa?",[["1","1"],["2","2"],["3","3 ou mais"]]],["kids","Tem criança que joga no celular, tablet ou console?",[["sim","Sim"],["nao","Não"]]],["aprova","As compras nos jogos precisam da sua aprovação?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]]];
-const KEY="raiox-pro-v1";const VERSAO="30/11/2026 22:00";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
+const KEY="raiox-pro-v1";const VERSAO="30/11/2026 22:31";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
 const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
 const num=s=>{if(typeof s==="number")return s;s=String(s).trim();const v=parseFloat(s.includes(",")?s.replace(/\./g,"").replace(",","."):s);return isNaN(v)?0:v};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1917,7 +1917,7 @@ function hubHome(){
 }
 window.metodoOpen=function(){metodo()};
 function actInfo(h,bb){try{var t=bb.querySelector('.simrow .simt'),v=bb.querySelector('.simrow .simv'),a=h.querySelector('#hubAct');if(!a||!t)return;
-  var mo=(t.childNodes[0]&&t.childNodes[0].textContent||"").trim(),m=mo.match(/^(\S+) de (\d{4})/),lab=m?m[1].slice(0,3).replace(/^./,function(c){return c.toUpperCase()})+"/"+m[2]:mo;
+  var mo=(t.childNodes[0]&&t.childNodes[0].textContent||"").replace(/\s*·\s*$/,"").trim(),m=mo.match(/^(\S+) de (\d{4})/),lab=m?m[1].slice(0,3).replace(/^./,function(c){return c.toUpperCase()})+"/"+m[2]:mo;
   var vt=(v&&v.textContent||"").replace(/^Economia de (.*) por ano$/,"economia de $1/ano");a.textContent=lab+(vt?" · "+vt.replace(/^./,function(c){return c.toLowerCase()}):"")}catch(x){}}
 /* 2. O Método (sem cards vazios: os pilares aparecem como caminho, a ferramenta ativa em destaque) */
 function metodo(){
@@ -1966,7 +1966,7 @@ function hoje(){
 function boot(){
   comoFunc();hubHome();hoje();
   new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(nd){if(nd.nodeType===1&&nd.classList&&nd.classList.contains("pwbox"))pwEye(nd)})})}).observe(document.body,{childList:true});
-  new MutationObserver(function(){hubHome()}).observe($("backBox"),{attributes:true,attributeFilter:["hidden"]});
+  new MutationObserver(function(){hubHome()}).observe($("backBox"),{attributes:true,attributeFilter:["hidden"],childList:true});
   document.querySelectorAll(".scr").forEach(function(sc){new MutationObserver(function(){if(sc.classList.contains("on")){if(sc.dataset.s==="0")hubHome();if(sc.dataset.s==="4")hoje()}}).observe(sc,{attributes:true,attributeFilter:["class"]})});
   var ch=$("chal");if(ch)new MutationObserver(function(){hoje()}).observe(ch,{childList:true});
 }
