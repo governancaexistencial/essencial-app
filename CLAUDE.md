@@ -1,0 +1,16 @@
+# Regras para quem mexe neste repositório (app Essencial)
+
+1. O `main` do GitHub é a versão oficial. Antes de editar ou publicar: `git pull`.
+2. Nunca copie um `index.html` de outra pasta (ex.: saída de `build.sh` / `pwa`) por cima deste repositório sem antes trazer para as fontes as mudanças que já estão no `main`. Compare com `git log` / `git diff` antes.
+3. Os 4 arquivos do app são iguais e mudam juntos: `index.html`, `familia/index.html`, `hub/index.html`, `hub/familia/index.html`. Atualize também `VERSAO="DD/MM/AAAA HH:MM"`.
+4. Toda mudança feita direto aqui (fora do build) entra no registro abaixo, para quem usa o build portar para as fontes.
+5. Netlify cobra crédito por publicação: commits só de documentação levam `[skip netlify]` na mensagem.
+
+## Registro de mudanças feitas direto no main
+
+- 30/11/2026 · 780e1be e 496382b (pedido do André, chat de desempenho):
+  - Etapa 1: o bloco `<details class="manual" id="manD">` passou para ANTES de `<div class="slots">` (continua fechado, sem `open`). Resumo: **"Comece rápido: marque o que você paga"** / "Toque nos serviços que você assina. Não precisa enviar arquivo." Texto interno: "…envie a fatura abaixo para achar o que você esqueceu."
+  - Entre o bloco e os slots: `<p class="lead small orup">Ou envie a fatura do cartão e a conta do celular para achar tudo:</p>`; CSS `.slots{…margin-top:8px}.orup{margin:18px 0 0}`.
+  - Título da etapa 1: "Marque o que você paga ou envie seus documentos". Tela inicial: "Leva 1 minuto. Não precisa enviar arquivo."
+  - Aviso (toast) agora embaixo da tela: `.toast{top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom))!important}` (antes `.toast{bottom:auto!important}`).
+  - Mensagem ao marcar serviço: `` say("st1",`✓ ${BY[id].name}: ${brl(BY[id].price)}/mês (preço de tabela, ajuste depois)`) `` (antes "…entrou na lista. Confira o valor: … é só uma referência.").
