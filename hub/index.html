@@ -285,7 +285,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   <div class="inst" id="inst" hidden><button type="button" class="instgo" id="instBtn">📲 Instalar o app no celular <span aria-hidden="true">›</span></button><span id="instTxt" hidden></span></div>
   <button type="button" class="linkbtn homemais" id="homeMais">Meu plano, código de cortesia e ajuda ›</button>
   
-  <div class="priv"><b>Seus dados ficam com você</b><span>Os documentos são lidos aqui no seu celular. Nada é enviado para a internet nem guardado fora dele, e você pode apagar tudo em Mais (Recomeçar do zero, inclusive as metas, e Simulações guardadas).</span></div>
+  <div class="priv"><b>Seus dados ficam com você</b><span>Os documentos são lidos aqui no seu celular. Eles nunca são enviados nem guardados fora dele. Para melhorar o app, usamos o Microsoft Clarity de forma anônima e com todo o texto e os valores escondidos. Você pode apagar tudo em Mais (Recomeçar do zero, inclusive as metas, e Simulações guardadas).</span></div>
   <a class="geby" href="https://governancaexistencial.com.br" target="_blank" rel="noopener"><span class="gesel" aria-hidden="true">GE</span><span>Uma ferramenta da <b>Governança Existencial</b><small>Conheça o método completo ›</small></span></a>
   <p class="ver" data-ver></p>
 </div></section>
@@ -548,7 +548,7 @@ const CONF=[["conf","Conferir: é cobrança mesmo?"],["nao","Confirmado: quero c
 const CONFSEG=[["conf","Conferir: que seguro é esse?"],["segbem","Seguro do carro, da casa ou de vida (fora da análise)"],["ok","Proteção do cartão ou celular: vou manter"],["nao","Proteção: quero rever com o banco"],["erro","Não é seguro: ignorar"]];
 const NEEDS=new Set(["banco","oculta"]);
 const QS=[["combo","Seu plano de celular ou internet inclui streaming ou IA?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]],["linhas","Quantas linhas de celular tem na casa?",[["1","1"],["2","2"],["3","3 ou mais"]]],["kids","Tem criança que joga no celular, tablet ou console?",[["sim","Sim"],["nao","Não"]]],["aprova","As compras nos jogos precisam da sua aprovação?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]]];
-const KEY="raiox-pro-v1";const VERSAO="02/12/2026 07:09";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
+const KEY="raiox-pro-v1";const VERSAO="02/12/2026 07:18";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
 const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
 const num=s=>{if(typeof s==="number")return s;s=String(s).trim();const v=parseFloat(s.includes(",")?s.replace(/\./g,"").replace(",","."):s);return isNaN(v)?0:v};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1860,6 +1860,10 @@ document.querySelectorAll(".panel,[role=dialog]").forEach(pn=>{try{new MutationO
 <script>
 (function(){try{const c=document.getElementById("chips2");if(c)c.addEventListener("click",e=>{if(e.target.closest("button"))try{TK("p_chip")}catch(x){}},true);
 const rp=document.getElementById("revPanel");if(rp)new MutationObserver(()=>{if(!rp.hidden)try{TK("p_rev")}catch(x){}}).observe(rp,{attributes:true,attributeFilter:["hidden"]})}catch(e){}})();
+</script>
+<script>
+(function(){try{if(location.hostname!=="essencial.governancaexistencial.com.br")return;document.body.setAttribute("data-clarity-mask","true");
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zmq07uxtlu")}catch(e){}})();
 </script>
 <script>try{TK("open");document.addEventListener("click",e=>{if(e.target.closest("#chips2 [data-add],#chips2 button"))TK("manual")},true)}catch(x){}</script>
 <style>/* camada HUB (versão teste) — só visual/estrutura, não altera cálculos */
