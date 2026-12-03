@@ -292,8 +292,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 
 <section class="scr" data-s="1"><div class="wrap">
   <div class="whobar" id="whobar" hidden><div class="whos" id="whos"></div></div>
-  <p class="ekick">Etapa 1 de 4 · Seus serviços</p><h2>Quais destes você paga?<span class="famonly" hidden> · <span data-who>você</span></span></h2>
-  <div class="quick" id="quick"><p class="lead small qsub">Toque para marcar. O total aparece na hora.</p><div class="qgrid" id="qgrid"></div><div class="qtot" id="qtot" hidden></div><button type="button" class="qmore" id="qmore">Ver mais serviços ›</button></div>
+  <p class="ekick">Etapa 1 de 4 · Seus serviços</p><h2>Quanto você paga de assinaturas por mês?<span class="famonly" hidden> · <span data-who>você</span></span></h2>
+  <div class="quick" id="quick"><p class="lead small qsub">Toque no que você assina e veja o total na hora. Nada sai do seu celular.</p><div class="qgrid" id="qgrid"></div><div class="qtot" id="qtot" hidden></div><button type="button" class="qmore" id="qedit" hidden>Paga outro valor? Alterar valores ›</button><button type="button" class="qmore" id="qmore">Ver mais serviços ›</button></div>
   <details class="manual" id="manD"><summary class="mansum"><span class="manico" aria-hidden="true">＋</span><span class="mantx"><b>Comece rápido: marque o que você paga</b><small>Toque nos serviços que você assina. Não precisa enviar arquivo.</small></span><span class="manchev" aria-hidden="true">›</span></summary><p class="lead small">Usamos o preço de tabela. Depois, se quiser, envie a fatura abaixo para achar o que você esqueceu.</p><div class="chips" id="chips2"></div><div id="pedL"></div></details>
   <p class="lead small orup">Ou envie a fatura do cartão e a conta do celular para achar tudo:</p>
   <div class="slots">
@@ -549,7 +549,7 @@ const CONF=[["conf","Conferir: é cobrança mesmo?"],["nao","Confirmado: quero c
 const CONFSEG=[["conf","Conferir: que seguro é esse?"],["segbem","Seguro do carro, da casa ou de vida (fora da análise)"],["ok","Proteção do cartão ou celular: vou manter"],["nao","Proteção: quero rever com o banco"],["erro","Não é seguro: ignorar"]];
 const NEEDS=new Set(["banco","oculta"]);
 const QS=[["combo","Seu plano de celular ou internet inclui streaming ou IA?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]],["linhas","Quantas linhas de celular tem na casa?",[["1","1"],["2","2"],["3","3 ou mais"]]],["kids","Tem criança que joga no celular, tablet ou console?",[["sim","Sim"],["nao","Não"]]],["aprova","As compras nos jogos precisam da sua aprovação?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]]];
-const KEY="raiox-pro-v1";const VERSAO="02/12/2026 16:00";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
+const KEY="raiox-pro-v1";const VERSAO="03/12/2026 00:02";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
 const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
 const num=s=>{if(typeof s==="number")return s;s=String(s).trim();const v=parseFloat(s.includes(",")?s.replace(/\./g,"").replace(",","."):s);return isNaN(v)?0:v};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1151,7 +1151,7 @@ function renderQs(){let Q=qQueue();if(QFOCUS){const fi=Q.findIndex(q=>q.k===QFOC
 const opLink=id=>id==="tv"?Object.keys(st.items).find(k=>k.startsWith("op_tv")):id==="cel"?Object.keys(st.items).find(k=>k.startsWith("op_cel")||k.startsWith("op_fibra")):null;
 const QIDS=["netflix","prime","spotify","disney","max","globo","ytp","cel"];
 function renderQuick(){const g=$("qgrid");if(!g)return;g.innerHTML=QIDS.filter(id=>BY[id]).map(id=>{const on=!!st.items[id]||!!opLink(id);return`<button type="button" class="qt" data-q="${id}" aria-pressed="${on}"><b>${esc(BY[id].name.replace(/ \/ Prime Video$/,""))}</b><small>${brl(BY[id].price)}/mês</small></button>`}).join("");
-let t=0;Object.keys(st.items||{}).forEach(id=>{const v=st.items[id];if(!BY[id]||!v||v.use==="cancelar")return;const p=+((v.price!=null)?v.price:BY[id].price)||0;t+=p});const q=$("qtot");if(q){q.hidden=!t;q.innerHTML=t?`Você paga <b>${brl(t)} por mês</b>${brl(t*12)} por ano<small class="qtip">Responda poucas perguntas e veja onde dá para cortar.</small>`:""}const sb=document.querySelector("#stk1 button");if(sb)sb.textContent="Ver onde economizar ›"}
+let t=0;Object.keys(st.items||{}).forEach(id=>{const v=st.items[id];if(!BY[id]||!v||v.use==="cancelar")return;const p=+((v.price!=null)?v.price:BY[id].price)||0;t+=p});const q=$("qtot");const qe=$("qedit");if(qe)qe.hidden=!t;if(q){q.hidden=!t;q.innerHTML=t?`Você paga <b>${brl(t)} por mês</b>${brl(t*12)} por ano<small class="qtip">Responda poucas perguntas e veja onde dá para cortar.</small>`:""}const sb=document.querySelector("#stk1 button");if(sb)sb.textContent="Ver onde economizar ›"}
 function renderChips(){const h=C.filter(c=>!NOCHIP.has(c.id)).map(c=>{const v=st.items[c.id];const doc=(v&&v.src!=="manual")||(!v&&!!opLink(c.id));return`<button type="button" class="chip${doc?" chdoc":""}" data-c="${c.id}" aria-pressed="${!!v||!!opLink(c.id)}"${doc?" aria-disabled=\"true\"":""}>${esc(c.name)}${doc?" <small>· na fatura</small>":""}</button>`}).join("");$("chips").innerHTML=h;$("chips2").innerHTML=h;try{renderQuick()}catch(x){}const pl=$("pedL");if(pl)pl.innerHTML=Object.keys(st.items||{}).some(id=>BY[id]&&st.items[id].src==="manual"&&docOf(id)<0)?`<small class="pedh">No próximo passo você confere e ajusta os valores.</small>`:""}
 function renderList(){
   const ids=Object.keys(st.items).filter(id=>BY[id]);
@@ -1849,14 +1849,14 @@ if(t&&/governancaexistencial\.com\.br$/.test(location.hostname)){try{fetch("/.ne
 </script>
 <script>
 (function(){try{const q=new URLSearchParams(location.search),ad=q.has("fbclid")||q.has("utm_source")||/Instagram|FBAN|FBAV/.test(navigator.userAgent||"");
-if(!ad||sessionStorage.getItem("ess-ad"))return;sessionStorage.setItem("ess-ad","1");
+if(sessionStorage.getItem("ess-ad")||(navigator.webdriver&&!ad))return;sessionStorage.setItem("ess-ad","1");
 setTimeout(()=>{const bb=document.getElementById("backBox");if(bb&&!bb.hidden)return;const on=document.querySelector("section.scr.on");if(on&&on.dataset.s!=="0")return;
-try{TK("anuncio")}catch(x){}go(1);setTimeout(()=>window.scrollTo(0,0),150)},400)}catch(e){}})();
+if(ad)try{TK("anuncio")}catch(x){}go(1);setTimeout(()=>window.scrollTo(0,0),150)},400)}catch(e){}})();
 </script>
 <div id="stk1" hidden><button type="button" class="btn gold xl">Ver onde economizar ›</button></div>
 <script>
 (function(){const g=document.getElementById("qgrid"),m=document.getElementById("qmore");if(g)g.addEventListener("click",e=>{const t=e.target.closest("[data-q]");if(!t)return;const c=document.querySelector('#chips2 [data-c="'+t.dataset.q+'"]');if(c)c.click()});
-if(m)m.onclick=()=>{const d=document.getElementById("manD");if(d){d.open=true;d.scrollIntoView({block:"start",behavior:"smooth"})}}})();
+const qe=document.getElementById("qedit");if(qe)qe.onclick=()=>{try{revOpen()}catch(x){}};if(m)m.onclick=()=>{const d=document.getElementById("manD");if(d){d.open=true;d.scrollIntoView({block:"start",behavior:"smooth"})}}})();
 </script>
 <script>
 (function(){const bar=document.getElementById("stk1"),go=document.getElementById("goRev");if(!bar||!go)return;let vis=false;
