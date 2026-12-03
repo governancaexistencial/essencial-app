@@ -429,7 +429,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 </div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vtitle"><div class="vbar"><b id="vtitle"></b><button class="btn gold sm" type="button" id="vshare" hidden style="white-space:nowrap">Salvar ou enviar</button><button class="btn" type="button" id="vclose">Fechar</button></div><div class="vbody" id="vbody"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>function lday(ms){const d=new Date(ms==null?Date.now():ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}</script>
+<script>function whenSeen(f){var v=function(){return document.visibilityState==="visible"&&!document.prerendering},g=function(){if(v()){document.removeEventListener("visibilitychange",g);document.removeEventListener("prerenderingchange",g);try{f()}catch(x){}}};if(v())g();else{document.addEventListener("visibilitychange",g);document.addEventListener("prerenderingchange",g)}}
+function lday(ms){const d=new Date(ms==null?Date.now():ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}</script>
 <script type="text/plain" id="lib-pdf">/**
  * @licstart The following is the entire license notice for the
  * JavaScript code in this page
@@ -549,7 +550,7 @@ const CONF=[["conf","Conferir: é cobrança mesmo?"],["nao","Confirmado: quero c
 const CONFSEG=[["conf","Conferir: que seguro é esse?"],["segbem","Seguro do carro, da casa ou de vida (fora da análise)"],["ok","Proteção do cartão ou celular: vou manter"],["nao","Proteção: quero rever com o banco"],["erro","Não é seguro: ignorar"]];
 const NEEDS=new Set(["banco","oculta"]);
 const QS=[["combo","Seu plano de celular ou internet inclui streaming ou IA?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]],["linhas","Quantas linhas de celular tem na casa?",[["1","1"],["2","2"],["3","3 ou mais"]]],["kids","Tem criança que joga no celular, tablet ou console?",[["sim","Sim"],["nao","Não"]]],["aprova","As compras nos jogos precisam da sua aprovação?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]]];
-const KEY="raiox-pro-v1";const VERSAO="03/12/2026 00:02";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
+const KEY="raiox-pro-v1";const VERSAO="03/12/2026 07:46";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
 const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
 const num=s=>{if(typeof s==="number")return s;s=String(s).trim();const v=parseFloat(s.includes(",")?s.replace(/\./g,"").replace(",","."):s);return isNaN(v)?0:v};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1851,7 +1852,7 @@ if(t&&/governancaexistencial\.com\.br$/.test(location.hostname)){try{fetch("/.ne
 (function(){try{const q=new URLSearchParams(location.search),ad=q.has("fbclid")||q.has("utm_source")||/Instagram|FBAN|FBAV/.test(navigator.userAgent||"");
 if(sessionStorage.getItem("ess-ad")||(navigator.webdriver&&!ad))return;sessionStorage.setItem("ess-ad","1");
 setTimeout(()=>{const bb=document.getElementById("backBox");if(bb&&!bb.hidden)return;const on=document.querySelector("section.scr.on");if(on&&on.dataset.s!=="0")return;
-if(ad)try{TK("anuncio")}catch(x){}go(1);setTimeout(()=>window.scrollTo(0,0),150)},400)}catch(e){}})();
+if(ad)try{whenSeen(function(){TK("anuncio")})}catch(x){}go(1);setTimeout(()=>window.scrollTo(0,0),150)},400)}catch(e){}})();
 </script>
 <div id="stk1" hidden><button type="button" class="btn gold xl">Ver onde economizar ›</button></div>
 <script>
@@ -1874,7 +1875,7 @@ const rp=document.getElementById("revPanel");if(rp)new MutationObserver(()=>{if(
 (function(){try{if(location.hostname!=="essencial.governancaexistencial.com.br")return;document.body.setAttribute("data-clarity-mask","true");
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zmq07uxtlu")}catch(e){}})();
 </script>
-<script>try{TK("open");document.addEventListener("click",e=>{if(e.target.closest("#chips2 [data-add],#chips2 button"))TK("manual")},true)}catch(x){}</script>
+<script>try{whenSeen(function(){TK("open")});document.addEventListener("click",e=>{if(e.target.closest("#chips2 [data-add],#chips2 button"))TK("manual")},true)}catch(x){}</script>
 <style>/* camada HUB (versão teste) — só visual/estrutura, não altera cálculos */
 .hubtag{display:inline-block;margin:0 auto 10px;padding:3px 10px;border-radius:99px;background:var(--gold);color:#14213d;font:700 11px/1.4 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .hub{margin:8px 0 16px;text-align:left}
