@@ -550,7 +550,7 @@ const CONF=[["conf","Conferir: é cobrança mesmo?"],["nao","Confirmado: quero c
 const CONFSEG=[["conf","Conferir: que seguro é esse?"],["segbem","Seguro do carro, da casa ou de vida (fora da análise)"],["ok","Proteção do cartão ou celular: vou manter"],["nao","Proteção: quero rever com o banco"],["erro","Não é seguro: ignorar"]];
 const NEEDS=new Set(["banco","oculta"]);
 const QS=[["combo","Seu plano de celular ou internet inclui streaming ou IA?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]],["linhas","Quantas linhas de celular tem na casa?",[["1","1"],["2","2"],["3","3 ou mais"]]],["kids","Tem criança que joga no celular, tablet ou console?",[["sim","Sim"],["nao","Não"]]],["aprova","As compras nos jogos precisam da sua aprovação?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]]];
-const KEY="raiox-pro-v1";const VERSAO="03/12/2026 07:46";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
+const KEY="raiox-pro-v1";const VERSAO="03/12/2026 08:58";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
 const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
 const num=s=>{if(typeof s==="number")return s;s=String(s).trim();const v=parseFloat(s.includes(",")?s.replace(/\./g,"").replace(",","."):s);return isNaN(v)?0:v};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1385,7 +1385,7 @@ const FB_WA="5511999709664";
 /* Fundador: link de pagamento e verificação do código pessoal */
 const MP_LINK="https://mpago.li/2Ls1jcn";
 const licOf=e=>{e=String(e||"").trim().toLowerCase();const h=t=>{let x=2166136261;for(const c of t){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return x};const f=n=>n.toString(36).toUpperCase().padStart(7,"0").slice(-4);return f(h(e+"|ess26"))+"-"+f(h("ess26|"+e))};
-const CONVITES={AMIGOS:"2026-12"};
+const CONVITES={AMIGOS:"2026-12",PILOTO27:"2027-01"};
 const ymNow=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
 const vipOf=ym=>"VIP-"+licOf("vip|"+ym).slice(0,4);
 function conviteOk(c){c=String(c||"").trim().toUpperCase().replace(/\s/g,"");if(!c)return null;const ym=ymNow();if(c===vipOf(ym))return{c,ok:true};if(/^VIP-/.test(c)){const d=new Date();for(let k=1;k<=12;k++){const t=new Date(d.getFullYear(),d.getMonth()-k,1);const y=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");if(c===vipOf(y))return{c,ok:false,lim:y}}}const lim=CONVITES[c];if(!lim)return null;return{c,ok:ym<=lim,lim}}
