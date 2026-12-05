@@ -551,7 +551,7 @@ const CONF=[["conf","Conferir: é cobrança mesmo?"],["nao","Confirmado: quero c
 const CONFSEG=[["conf","Conferir: que seguro é esse?"],["segbem","Seguro do carro, da casa ou de vida (fora da análise)"],["ok","Proteção do cartão ou celular: vou manter"],["nao","Proteção: quero rever com o banco"],["erro","Não é seguro: ignorar"]];
 const NEEDS=new Set(["banco","oculta"]);
 const QS=[["combo","Seu plano de celular ou internet inclui streaming ou IA?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]],["linhas","Quantas linhas de celular tem na casa?",[["1","1"],["2","2"],["3","3 ou mais"]]],["kids","Tem criança que joga no celular, tablet ou console?",[["sim","Sim"],["nao","Não"]]],["aprova","As compras nos jogos precisam da sua aprovação?",[["sim","Sim"],["nao","Não"],["ns","Não sei"]]]];
-const KEY="raiox-pro-v1";const VERSAO="05/12/2026 08:39";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
+const KEY="raiox-pro-v1";const VERSAO="05/12/2026 10:46";const COPY="© 2026 Essencial · Uso pessoal. Proibida a cópia, alteração ou revenda.";
 const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
 const num=s=>{if(typeof s==="number")return s;s=String(s).trim();const v=parseFloat(s.includes(",")?s.replace(/\./g,"").replace(",","."):s);return isNaN(v)?0:v};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1242,8 +1242,8 @@ $("qs").addEventListener("click",e=>{const sw=e.target.closest("[data-swap]");if
   {const gm=k.match(/^q:gid_[^_]+_(.+)$/)||(v==="outro"&&k.match(/^i:(.+)$/));if(gm&&v==="outro"){const id=gm[1],cur=st.items[id];if(cur){const g=st.items.gother;st.items.gother={...(g||{}),price:+((g?num(g.price):0)+num(cur.price)).toFixed(2),use:"pend",src:cur.src||"fatura",n:((g&&g.n)||0)+1,s:((g&&g.s)?g.s+" · ":"")+(cur.s||"").replace(/ · identificado pelo valor/,"")};delete st.items[id]}}}
   save();renderAll();const next=qQueue();if(!next.length)say("st1","Pronto!")});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const id=b.dataset.c;{const v0=st.items[id];if(v0&&v0.src!=="manual"){say("st1",`${BY[id].name} veio dos seus documentos e fica na lista. Se não for sua, responda "Não é cobrança" nas perguntas.`);return}}const lk=opLink(id);if(lk&&!st.items[id]){const row=document.querySelector(`#list .it[data-id="${lk}"]`);say("st1",`${BY[id].name} já está na lista: veio da conta da operadora.`);if(row){row.classList.add("flash");row.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>row.classList.remove("flash"),2200)}return}const had=!!st.items[id];if(had)delete st.items[id];else{st.items[id]={price:BY[id].price,use:"pend",src:"manual",n:1};try{delete qSkip[id];QAUTO.delete(id)}catch(x){}}save();renderChips();renderList();renderResult();
-  if(had){say("st1",`${BY[id].name} saiu da lista.`);return}
-  say("st1",`✓ ${BY[id].name}: ${brl(BY[id].price)}/mês (preço de tabela, ajuste depois)`);
+  if(had){if(!window.__QK)say("st1",`${BY[id].name} saiu da lista.`);return}
+  if(!window.__QK)say("st1",`✓ ${BY[id].name}: ${brl(BY[id].price)}/mês (preço de tabela, ajuste depois)`);
   const row=document.querySelector(`#list .it[data-id="${id}"]`);if(row){row.classList.add("flash");row.scrollIntoView({behavior:"smooth",block:"center"});const inp=row.querySelector("input");setTimeout(()=>{try{inp.focus({preventScroll:true});inp.select()}catch(err){}},500);setTimeout(()=>row.classList.remove("flash"),2200)}});
 $("list").addEventListener("input",e=>{if(e.target.tagName!=="INPUT")return;st.items[e.target.closest(".it").dataset.id].price=num(e.target.value);save();renderResult()});
 $("list").addEventListener("change",e=>{if(e.target.tagName!=="SELECT")return;const it=st.items[e.target.closest(".it").dataset.id];if(e.target.value==="segbem"){it.use="erro";it.segBem=1}else{it.use=e.target.value;delete it.segBem}it.manualUse=1;save();renderResult()});
@@ -1857,7 +1857,7 @@ if(ad)try{whenSeen(function(){TK("anuncio")})}catch(x){}go(1);setTimeout(()=>win
 </script>
 <div id="stk1" hidden><button type="button" class="btn gold xl">Ver onde economizar ›</button></div>
 <script>
-(function(){const g=document.getElementById("qgrid"),m=document.getElementById("qmore");if(g)g.addEventListener("click",e=>{const t=e.target.closest("[data-q]");if(!t)return;const c=document.querySelector('#chips2 [data-c="'+t.dataset.q+'"]');if(c)c.click()});
+(function(){const g=document.getElementById("qgrid"),m=document.getElementById("qmore");if(g)g.addEventListener("click",e=>{const t=e.target.closest("[data-q]");if(!t)return;const c=document.querySelector('#chips2 [data-c="'+t.dataset.q+'"]');if(c){window.__QK=1;try{c.click()}finally{window.__QK=0}}});
 const qe=document.getElementById("qedit");if(qe)qe.onclick=()=>{try{revOpen()}catch(x){}};if(m)m.onclick=()=>{const d=document.getElementById("manD");if(d){d.open=true;d.scrollIntoView({block:"start",behavior:"smooth"})}}})();
 </script>
 <script>
