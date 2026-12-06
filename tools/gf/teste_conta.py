@@ -49,9 +49,22 @@ with sync_playwright() as p:
         t(f"{w} colchão salvo", ls(pg).get("colchao") == 5000)
         # PDF do ano
         html = pg.evaluate("gfTeste.relatorio()")
-        for x in ("Saldo em conta (fim do período)", "Juros (limite da conta ou atraso)", "Aplicado nos investimentos", "Resgatado dos investimentos", "valor bruto", "imposto de renda não foi descontado"):
+        for x in ("Saldo em conta (fim do período)", "Juros (limite da conta ou atraso)", "Aplicado (guardar)", "Resgatado dos investimentos", "bruto", "imposto de renda não foi descontado"):
             t(f"{w} PDF tem: {x}", x in html)
         t(f"{w} PDF sem IR estimado", "IR se sacar" not in html and "depois do IR" not in html)
+        t(f"{w} PDF com 4 anos nas colunas (2027 a 2030)", all(f">{y}</th>" in html for y in (2027, 2028, 2029, 2030)))
+        # botão PDF do ano em Mais
+        pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(200)
+        pg.click("#bAno"); pg.wait_for_selector("#anoOk")
+        t(f"{w} PDF do ano: explica como salvar", "Salvar como PDF" in pg.inner_text(".sheet"))
+        pg.click("#anoOk"); pg.wait_for_timeout(800)
+        t(f"{w} PDF do ano: abre para imprimir", pg.locator("#gfPrint").count() == 1 and "mês a mês" in pg.evaluate("document.getElementById('gfPrint').contentDocument.body.innerText"))
+        # usuário sem investimentos: nada inventado (sem patrimônio nem página 2) e nomes como cadastrados
+        s2 = dict(S); s2["bens"] = []; s2["itens"] = S["itens"] + [{"id": "ipva", "nome": "IPVA 2027", "tipo": "saida", "grupo": "transporte", "valor": 100, "dia": "10", "inicio": "2027-01", "fim": "2027-01"}]
+        pg.evaluate("s=>localStorage.setItem('essencial2',JSON.stringify(s))", s2); pg.reload(); pg.wait_for_timeout(500)
+        h2 = pg.evaluate("gfTeste.relatorio()")
+        t(f"{w} sem investimentos: sem patrimônio inventado nem página 2", "Patrimônio total" not in h2 and 'class="pb"' not in h2)
+        t(f"{w} nome como cadastrado (IPVA 2027)", "IPVA 2027" in h2 and "anos seguintes" not in h2)
         ctx.close()
     t("sem erros de JS", not erros, erros)
     b.close()
