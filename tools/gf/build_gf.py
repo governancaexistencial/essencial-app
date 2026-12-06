@@ -58,15 +58,15 @@ troca("A Governança Financeira é o app da Governança Existencial", "O Essenci
 troca("const fn='Governanca Financeira Resumo '", "const fn='Essencial Resumo '") if "const fn='Governanca Financeira Resumo '" in h else None
 h = h.replace("blob(),fn='Governanca Financeira Resumo '", "blob(),fn='Essencial Resumo '")
 
-# ---------- casa compartilhada: fica para a fase com login ----------
-troca('<span>·</span><button data-start="casa">Entrar na casa da família</button>', "")
-troca('h+=`<div class="sec">Casa compartilhada</div>', 'if(db)h+=`<div class="sec">Casa compartilhada</div>')
+# ---------- casa compartilhada: na web, cifrada de ponta a ponta (netlify/functions/casa.mjs; código cw* na fonte) ----------
+troca('<button data-start="casa">Entrar na casa da família</button>', '<button data-start="casa">Entrar com um link da família</button>')
 
 # ---------- privacidade (honesta para a versão web) ----------
 troca("Sem senha de banco. Seus dados ficam numa área só sua.", "Grátis. Sem conta e sem senha de banco. Seus dados ficam no seu celular.")
 troca("<li>Seus dados ficam numa área só sua, na sua conta. Nem quem criou o app consegue ver.</li><li>Na casa compartilhada, só quem tem o código e acesso de Editor vê as contas da casa.</li><li>Faturas e extratos são lidos para sugerir as contas e não ficam guardados: só o que você confirma entra no app.</li>",
       "<li>Não tem conta nem cadastro. Suas contas ficam só neste celular, neste navegador: nem quem criou o app consegue ver.</li>"
       "<li>Faturas e extratos vão para o nosso servidor só para a leitura por inteligência artificial (Claude, da Anthropic) e não ficam guardados: só o que você confirma entra no app. No PDF, o texto é tirado aqui no celular e só ele é enviado.</li>"
+      "<li>Na casa compartilhada, as contas ficam guardadas cifradas no nosso servidor; só quem tem o link abre; nem nós conseguimos ler. Quem compartilhou pode remover uma pessoa a qualquer momento.</li>"
       "<li>Se limpar o navegador ou trocar de celular, os dados não vão junto. Antes, toque em \"Copiar meus dados\" e guarde a cópia.</li>")
 
 # ---------- leitura de faturas ----------
@@ -100,6 +100,13 @@ async function gfInstalar(){if(gfInst){gfInst.prompt();try{const r=await gfInst.
   sheet('<h2>Instalar no celular</h2>'+(ios?'<ol style="padding-left:20px;margin-top:0"><li>Abra este link no Safari.</li><li>Toque no botão compartilhar (quadrado com a seta para cima).</li><li>Toque em "Adicionar à Tela de Início".</li></ol>':'<ol style="padding-left:20px;margin-top:0"><li>Abra este link no Chrome.</li><li>Toque nos três pontinhos, no canto de cima.</li><li>Toque em "Instalar app" ou "Adicionar à tela inicial".</li></ol>')+'<p class="mut">O ícone do escudo aparece na tela inicial com o nome Essencial GF. Seus dados continuam só no celular.</p><div class="acts"><button class="btn pri full" data-x>Entendi</button></div>')}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bInst'))gfInstalar()});
 window.claude={use:""", 1)
+
+# ---------- "Instalar no celular" também na capa e no fim das perguntas ----------
+INST = "${window.gfInstalado&&gfInstalado()?'':'<span>·</span><button id=\"bInst\">Instalar no celular</button>'}"
+troca('<button id="bComo">Como funciona</button>', '<button id="bComo">Como funciona</button>' + INST)
+troca('<div class="acts"><button class="btn gold full" id="cvFim">Ver minhas contas</button></div>',
+      '<div class="acts"><button class="btn gold full" id="cvFim">Ver minhas contas</button></div>'
+      "${window.gfInstalado&&gfInstalado()?'':'<div class=\"links\"><button id=\"bInst\">Instalar no celular: ícone na tela inicial</button></div>'}")
 
 sobra = [l.strip()[:120] for l in h.splitlines() if "Claude" in l and "Claude, da Anthropic" not in l]
 out = repo / "gf" / "index.html"

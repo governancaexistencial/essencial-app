@@ -1,8 +1,19 @@
 # Essencial GF (/gf/) — fontes e build
 
-- `fonte-app.html`: fonte do app (é o mesmo HTML do artifact "Governança Financeira" no Claude, slug 2182ff26-6e36-4727-937e-235afff3a965). Toda mudança no app é feita AQUI e também republicada no artifact.
+- `fonte-app.html`: fonte do app (é o mesmo HTML do artifact "Governança Financeira" no Claude, slug 2182ff26-6e36-4727-937e-235afff3a965). Toda mudança no app é feita AQUI e também republicada no artifact. O código da casa compartilhada da web (`cw*`) e do link do plano (`lerHash`, `planoOferta`) fica na fonte, mas só roda quando `window.GF_WEB` existe (a versão do Claude continua com o banco do Claude).
 - `build_gf.py`: gera `gf/index.html` e o PROMPT de `netlify/functions/ler.mjs`.
   Uso (na raiz do repositório): `python3 tools/gf/build_gf.py tools/gf/fonte-app.html . "DD/MM/AAAA HH:MM"`
   Cada troca precisa achar o texto exatamente 1 vez; se a fonte mudar e uma troca falhar, ajuste a troca.
-- `teste_ui.py` (Playwright, 360/390 px, com a leitura simulada) e `teste_ler.mjs` (função ler com fetch simulado; precisa de um stub de @netlify/blobs). Ajuste os caminhos antes de rodar.
-- Nunca editar `gf/index.html` à mão.
+- Nunca editar `gf/index.html` à mão. O repositório é público: nunca colocar dados da família aqui (o link pessoal do plano é gerado fora do repositório).
+
+## Testes (todos locais; o sandbox não acessa o site)
+Precisa de um stub de `@netlify/blobs` em `../node_modules/@netlify/blobs` (fora do repositório; em memória, com `getWithMetadata` e `onlyIfMatch`/`onlyIfNew`).
+1. `node tools/gf/teste_casa.mjs` — função da casa compartilhada (criar, convidar, entrar, ler, gravar, 409, remover, só vê, convite usado/expirado, limites).
+2. `node tools/gf/teste_ler.mjs` — leitura de faturas com fetch simulado.
+3. `node tools/gf/servidor_teste.mjs 8766 &` (estáticos + casa.mjs de verdade) e então:
+   - `python3 tools/gf/teste_casa_ui.py` — dois/três celulares: compartilhar, entrar pelo link, marcar e ver no outro, edição simultânea, sem internet, só vê, sair, remover.
+   - `python3 tools/gf/teste_ui.py [pasta_fotos]` — revisão geral em 360 e 390 px.
+   - `python3 tools/gf/teste_plano.py plano_hash.txt planilha_tot.json` — link pessoal do plano (arquivos com dados reais ficam FORA do repositório).
+
+## Link pessoal do plano
+`https://<host>/gf/#plano=<JSON do importar/familia, deflate-raw, base64url>`. O "#" não sai do celular. Quando a planilha mudar: atualizar `importar/familia` no banco do artifact, gerar o link de novo e mandar ao André (atualizar mantém marcações, metas e itens manuais).
