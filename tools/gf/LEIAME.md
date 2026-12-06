@@ -14,6 +14,7 @@ Precisa de um stub de `@netlify/blobs` em `../node_modules/@netlify/blobs` (fora
 3. `node tools/gf/servidor_teste.mjs 8766 &` (estáticos + casa.mjs de verdade) e então:
    - `python3 tools/gf/teste_casa_ui.py` — dois/três celulares: compartilhar, entrar pelo link, marcar e ver no outro, edição simultânea, sem internet, só vê, sair, remover.
    - `python3 tools/gf/teste_ui.py [pasta_fotos]` — revisão geral em 360 e 390 px.
+   - `python3 tools/gf/teste_saldos.py` — dez fechado sem marcar → jan/fev: pendentes separados (a receber, a pagar, a guardar), saldo real x previsto com data, Reabrir direto, mesmo saldo previsto fechando ou reabrindo, PDF com Real/Previsto.
    - `python3 tools/gf/teste_pendentes.py` — dez → jan → fev com o relógio simulado: contas não pagas viram pendentes, saldo só com o que foi pago, marcar depois ajusta tudo, dívida quitada para de cobrar.
    - `python3 tools/gf/teste_leitura_local.py PASTA_PDFJS PASTA_PDFS` — lê PDFs de fatura, conta Vivo, extrato e PDF com senha no navegador (pdf.js servido localmente).
    - `python3 tools/gf/teste_plano.py plano_hash.txt planilha_tot.json` — link pessoal do plano (arquivos com dados reais ficam FORA do repositório).
