@@ -26,7 +26,7 @@ with sync_playwright() as p:
         pg.click('.tab[data-t="mes"]'); pg.wait_for_timeout(300)
         tx = pg.inner_text("body")
         t(f"{w} conta negativa avisa e sugere resgate", "A conta fica negativa" in tx and "R$ 500" in tx, tx[-800:])
-        t(f"{w} saldo em conta no fim do mês", "Saldo em conta no fim do mês" in tx)
+        t(f"{w} saldo em conta no fim do mês", "Saldo previsto em 31/12/2026" in tx)
         # mês seguinte sem resgate: juros do limite estimados
         pg.click("#mN"); pg.wait_for_timeout(300)
         t(f"{w} juros do limite no mês seguinte", "Juros do limite da conta (estimado, 8% ao mês)" in pg.inner_text("body"))
