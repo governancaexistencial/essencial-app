@@ -45,11 +45,21 @@ async function gfLer(prompt,opts){const i=prompt.indexOf('\n\nTEXTO:\n');const b
   const rd=r.body.getReader(),dec=new TextDecoder();let t='';for(;;){const {done,value}=await rd.read();if(done)break;t+=dec.decode(value,{stream:true})}
   if(t.indexOf('\u0000ERRO')>=0)throw new Error('srv');return {text:t}}
 gfLer.limits=async()=>({images:true});
-window.claude={use:async n=>{if(n!=='sample')return null;try{const r=await fetch('/.netlify/functions/ler',{cache:'no-store'});const d=await r.json();return d&&d.ok?gfLer:null}catch(e){return null}}};
+/* leitura no próprio celular (leitor do Essencial): sem IA, sem enviar nada */
+async function gfLerLocal(prompt,opts){if(opts&&opts.images&&opts.images.length){const e=new Error('foto');e.code='foto';throw e}
+  const i=prompt.indexOf('\n\nTEXTO:\n');const t=i>=0?prompt.slice(i+9):'';if(!window.gfLeitorLocal||t.trim().length<20){const e=new Error('vazio');throw e}
+  return {text:JSON.stringify(window.gfLeitorLocal(t))}}
+gfLerLocal.limits=async()=>({images:false});
+/* com a IA ligada: tenta a IA; se cair, passar do limite ou der erro, lê no celular (menos foto) */
+async function gfLerMisto(prompt,opts){try{return await gfLer(prompt,opts)}catch(e){if(opts&&opts.images&&opts.images.length)throw e;return gfLerLocal(prompt,opts)}}
+gfLerMisto.limits=async()=>({images:true});
+window.GF_IA=false;
+window.claude={use:async n=>{if(n!=='sample')return null;try{const r=await fetch('/.netlify/functions/ler',{cache:'no-store'});const d=await r.json();if(d&&d.ok){window.GF_IA=true;return gfLerMisto}}catch(e){}return gfLerLocal}};
 </script>
 """.replace("__VERSAO__", versao)
+leitor = (pathlib.Path(__file__).parent / 'leitor-local.js').read_text(encoding='utf-8')
 troca('<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>\n',
-      '<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>\n' + ponte)
+      '<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>\n<script>\n' + leitor + '</script>\n' + ponte)
 
 # ---------- nome ----------
 troca('<span class="bname">Governança Financeira</span>', '<span class="bname">Essencial · Governança Financeira</span>')
@@ -72,14 +82,17 @@ troca("<li>Seus dados ficam numa área só sua, na sua conta. Nem quem criou o a
 # ---------- leitura de faturas ----------
 troca("<p>Aqui o Claude lê a fatura ou o extrato e sugere contas, assinaturas e dívidas. Neste acesso a leitura não está disponível: abra o app pelo Claude, ou coloque tudo pela conversa.</p>",
       "<p>A leitura automática de faturas chega em breve. Por enquanto, coloque as contas à mão: leva poucos minutos e o app já monta o mês e as propostas.</p>")
-troca("O Claude lê e sugere as contas fixas, as assinaturas e as parcelas. Você confere e escolhe o que entra.</p>",
-      "O app lê e sugere as contas fixas, as assinaturas e as parcelas. Você confere e escolhe o que entra.</p><p class=\"mut\">A leitura usa inteligência artificial no nosso servidor e o arquivo não fica guardado. Até 8 leituras por dia.</p>")
+troca("O Claude lê e sugere as contas fixas, as assinaturas e as parcelas. Você confere e escolhe o que entra.</p><p class=\"mut\">Foto (JPG ou PNG), PDF, CSV ou OFX.",
+      "O app lê fatura do cartão, conta do telefone e extrato do banco e sugere as contas fixas, as assinaturas e as parcelas. Você confere e escolhe o que entra.</p><p class=\"mut\">${window.GF_IA?'PDF, CSV, OFX ou foto. O PDF é lido aqui no celular; a foto vai para a leitura por inteligência artificial no nosso servidor e não fica guardada.':'PDF, CSV ou OFX, lidos aqui no celular: nada é enviado. Foto e print ainda não: baixe o PDF no app do banco ou da operadora.'}")
 troca("O Claude está lendo ${esc(file.name)}…", "Lendo ${esc(file.name)}… pode levar até 30 segundos.")
 troca("err&&err.code==='not_granted'?'A leitura pelo Claude não foi autorizada. Você pode colocar tudo pela conversa.'",
-      "err&&err.code==='indisponivel'?'A leitura de faturas está fora do ar agora. Coloque as contas à mão ou tente mais tarde.'")
+      "err&&err.code==='foto'?'Foto e print ainda não dá para ler. Baixe o PDF da fatura ou do extrato no app do banco ou da operadora e envie de novo.':err&&err.code==='indisponivel'?'A leitura de faturas está fora do ar agora. Coloque as contas à mão ou tente mais tarde.'")
 troca("'Muitas leituras seguidas. Tente de novo em alguns minutos.'", "'Você chegou ao limite de leituras de hoje. Amanhã libera de novo; até lá, coloque as contas à mão.'")
 troca("Confira o que o Claude achou", "Confira o que o app achou")
 
+
+troca("'Não consegui ler este arquivo. Tente uma foto mais nítida ou outro formato.'",
+      "'Não consegui ler este arquivo. Se for PDF do banco ou da operadora, baixe de novo e tente outra vez; se não der, coloque as contas à mão.'")
 
 # ---------- conversa: na versão web entende frases simples (sem IA, para não gastar nem expor dados) ----------
 troca("  if(sample){try{const ctx=L.map", "  if(sample&&sample.json){try{const ctx=L.map")

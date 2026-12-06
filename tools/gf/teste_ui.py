@@ -136,7 +136,6 @@ with sync_playwright() as p:
         pg.evaluate("document.querySelectorAll('.sheet').forEach(x=>x.remove())")
         # privacidade
         pg.evaluate("document.querySelectorAll('.sheet').forEach(x=>x.remove())")
-        # Leitura de fatura: sem chave → chega em breve
         pg.goto(URL); pg.wait_for_timeout(500)
         ctx.close()
 
@@ -162,12 +161,17 @@ with sync_playwright() as p:
         pg.route("**/.netlify/functions/ler", lambda r: r.fulfill(status=200, body='{"ok":true}', headers={"content-type": "application/json"}) if r.request.method == "GET" else r.fulfill(status=429, body="{}"))
         pg.locator("button", has_text="Subir fatura").first.click(); pg.wait_for_timeout(200)
         pg.set_input_files("#fileIn", files=[{"name": "f.csv", "mimeType": "text/csv", "buffer": b"NETFLIX 55,90 PADARIA 32,50 mais texto de fatura"}]); pg.wait_for_timeout(900)
-        t(f"{w} limite → aviso", "limite de leituras" in pg.inner_text("body"))
+        t(f"{w} limite da IA → lê no celular", "Confira o que o app achou" in pg.inner_text("body"))
+        pg.evaluate("document.querySelectorAll('.sheet').forEach(x=>x.remove())")
+        pg.locator("button", has_text="Subir fatura").first.click(); pg.wait_for_timeout(200)
+        pg.set_input_files("#fileIn", files=[{"name": "f.png", "mimeType": "image/png", "buffer": __import__("base64").b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")}]); pg.wait_for_timeout(1200)
+        t(f"{w} limite da IA com foto → aviso", "limite de leituras" in pg.inner_text("body"))
         ctx.close()
-        # sem chave → chega em breve
+        # sem chave: lê no celular (abre o seletor de arquivo direto)
         ctx, pg = pagina(b, w, erros)
-        pg.goto(URL); pg.wait_for_timeout(600); pg.click('[data-start="up"]'); pg.wait_for_timeout(300)
-        t(f"{w} sem chave → chega em breve", "chega em breve" in pg.inner_text("body"))
+        pg.goto(URL); pg.wait_for_timeout(600)
+        with pg.expect_file_chooser(timeout=5000) as fc: pg.click('[data-start="up"]')
+        t(f"{w} sem chave → abre o arquivo (leitura no celular)", fc.value is not None and "chega em breve" not in pg.inner_text("body"))
         ctx.close()
         # família: nome repetido não duplica
         ctx, pg = pagina(b, w, erros)
