@@ -4,3 +4,11 @@
 
 [functions]
   directory = "netlify/functions"
+
+# Essencial GF com endereço próprio (pedido do André em 05/12/2026): o domínio financeira.* abre o app /gf/.
+# Endereço separado = app separado no celular, sem conflito com o Essencial antigo instalado (escopo "/").
+[[redirects]]
+  from = "https://financeira.governancaexistencial.com.br/"
+  to = "/gf/"
+  status = 301
+  force = true
