@@ -1,0 +1,18 @@
+{
+  "name": "Essencial · Governança Financeira",
+  "short_name": "Essencial GF",
+  "description": "Contas do mês, onde pagar menos e o hábito de guardar. Grátis, sem conta, os dados ficam no seu celular.",
+  "id": "/gf/",
+  "start_url": "/gf/",
+  "scope": "/gf/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "pt-BR",
+  "background_color": "#13254a",
+  "theme_color": "#13254a",
+  "icons": [
+    { "src": "/gf/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/gf/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/gf/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
