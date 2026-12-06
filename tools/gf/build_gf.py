@@ -75,7 +75,7 @@ troca('<button data-start="casa">Entrar na casa da família</button>', '<button 
 troca("Sem senha de banco. Seus dados ficam numa área só sua.", "Grátis. Sem conta e sem senha de banco. Seus dados ficam no seu celular.")
 troca("<li>Seus dados ficam numa área só sua, na sua conta. Nem quem criou o app consegue ver.</li><li>Na casa compartilhada, só quem tem o código e acesso de Editor vê as contas da casa.</li><li>Faturas e extratos são lidos para sugerir as contas e não ficam guardados: só o que você confirma entra no app.</li>",
       "<li>Não tem conta nem cadastro. Suas contas ficam só neste celular, neste navegador: nem quem criou o app consegue ver.</li>"
-      "<li>Faturas e extratos vão para o nosso servidor só para a leitura por inteligência artificial (Claude, da Anthropic) e não ficam guardados: só o que você confirma entra no app. No PDF, o texto é tirado aqui no celular e só ele é enviado.</li>"
+      "<li>${window.GF_IA?'Faturas e extratos em PDF são lidos aqui no celular; foto vai para a leitura por inteligência artificial no nosso servidor e não fica guardada.':'Faturas, contas e extratos são lidos aqui no celular e não vão para servidor nenhum.'} Só o que você confirma entra no app. PDF com senha: a senha fica só no celular.</li>"
       "<li>Na casa compartilhada, as contas ficam guardadas cifradas no nosso servidor; só quem tem o link abre; nem nós conseguimos ler. Quem compartilhou pode remover uma pessoa a qualquer momento.</li>"
       "<li>Se limpar o navegador ou trocar de celular, os dados não vão junto. Antes, toque em \"Copiar meus dados\" e guarde a cópia.</li>")
 

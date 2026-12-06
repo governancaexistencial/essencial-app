@@ -138,7 +138,7 @@ with sync_playwright() as p:
     A.evaluate("gfCasa.puxar()"); A.wait_for_timeout(800)
     A.click('.tab[data-t="mais"]'); A.click('[data-go="fam"]'); A.wait_for_timeout(300)
     body = A.inner_text("body")
-    t("lista de pessoas com papel", "Carlos" in body and "Vê e marca" in body and "Leo" not in body, body[-600:])
+    t("lista de pessoas com papel", "Carlos" in body and "Vê e altera" in body and "Leo" not in body, body[-600:])
     A.screenshot(path="/tmp/claude-0/-home-claude-essencial-app/58dae277-6e5a-510d-954e-8414765e18c5/scratchpad/casa_fam.png", full_page=True)
     A.click('[data-cwnome="Carlos"]'); A.click("#cOk"); A.wait_for_timeout(800)
     B.evaluate("gfCasa.puxar()"); B.wait_for_timeout(800)

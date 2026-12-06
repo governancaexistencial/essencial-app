@@ -56,7 +56,7 @@ with sync_playwright() as p:
         t(f"{w} jan começa com o saldo real de dez", "R$ 8.850" in tx)
         pend = pg.eval_on_selector_all(".chk[data-pk]", "e=>e.map(x=>x.dataset.pk)")
         t(f"{w} 4 pendentes de dez no topo de jan", sorted(pend) == sorted(["2026-12|luz", "2026-12|esc", "2026-12|pcar", "2026-12|dv_emp"]), pend)
-        t(f"{w} pendente mostra quando venceu", "venceu em dez/26" in tx and "Pendentes de meses anteriores" in tx)
+        t(f"{w} pendente mostra quando venceu", "era de dez/26" in tx and "A pagar de meses anteriores" in tx)
         pg.screenshot(path=f"/tmp/claude-0/-home-claude-essencial-app/58dae277-6e5a-510d-954e-8414765e18c5/scratchpad/pend_jan{w}.png", full_page=True)
         # paga a luz em janeiro com juros
         pg.click('.chk[data-pk="2026-12|luz"]'); pg.wait_for_selector("#pkV")
@@ -64,7 +64,7 @@ with sync_playwright() as p:
         pg.fill("#pkV", "320"); pg.click("#pkA"); pg.wait_for_timeout(700)
         s = ls(pg); m = s["marcas"]["2026-12"]["luz"]
         t(f"{w} luz paga em jan com juros", m["pagoEm"] == "2027-01" and m["valor"] == 320, m)
-        t(f"{w} saldo de jan desconta os 320", "com o que já foi pago e recebido: R$ 8.530" in body(pg), body(pg)[-500:])
+        t(f"{w} saldo de jan desconta os 320", "Saldo real até agora\nR$ 8.530" in body(pg), body(pg)[-500:])
         t(f"{w} pendente paga aparece marcada em jan", pg.is_visible('.chk.on[data-pk="2026-12|luz"]'))
         # escola: já tinha pago em dezembro
         pg.click('.chk[data-pk="2026-12|esc"]'); pg.wait_for_selector("#pkB"); pg.click("#pkB"); pg.wait_for_timeout(700)
