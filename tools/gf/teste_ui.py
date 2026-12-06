@@ -47,6 +47,7 @@ with sync_playwright() as p:
         pg.goto(URL); pg.wait_for_timeout(700)
         tx = pg.inner_text("body")
         t(f"{w} capa: nome e privacidade", "Essencial · Governança Financeira" in tx and "Seus dados ficam no seu celular" in tx)
+        t(f"{w} capa: mostra a versão (data da atualização)", "Versão de " in tx)
         t(f"{w} capa: instalar e entrar com link", pg.is_visible("#bInst") and "Entrar com um link da família" in tx)
         textos(pg, f"{w} capa"); larg(pg, f"{w} capa"); foto(pg, f"capa{w}")
         pg.click("#bInst"); pg.wait_for_timeout(200)
@@ -131,6 +132,7 @@ with sync_playwright() as p:
             pg.evaluate("document.querySelectorAll('.sheet').forEach(x=>x.remove())")
         t(f"{w} resumo em 1 página existe", pg.locator("#bOne").count() == 1)
         t(f"{w} Mais: instalar", pg.locator("#bInst").count() >= 1)
+        t(f"{w} Mais: mostra a versão", "Versão de " in pg.inner_text("body"))
         # Falar
         pg.click("#fab2"); pg.wait_for_timeout(300); textos(pg, f"{w} falar"); larg(pg, f"{w} falar"); foto(pg, f"falar{w}")
         pg.evaluate("document.querySelectorAll('.sheet').forEach(x=>x.remove())")
