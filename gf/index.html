@@ -203,7 +203,7 @@ label{font-size:13px}input,select,textarea{font-size:16px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="05/12/2026 22:30";
+window.GF_WEB=true;window.GF_VERSAO="05/12/2026 22:45";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -394,6 +394,7 @@ const renPC=()=>{const n=+S.perfil.pessoas||0;return n&&+S.perfil.renda?(+S.perf
 /* ================= render ================= */
 function render(){
   const app=$('#app');
+  if(S&&juntarPessoas(S))save();
   if(locked){$('#tabs').hidden=true;$('#fab').hidden=true;app.innerHTML=vLock();return}
   if(!S||!S.perfil||!S.perfil.nome){$('#tabs').hidden=true;$('#fab').hidden=true;app.innerHTML=ob?vConv():vBoas();return}
   $('#tabs').hidden=false;$('#fab').hidden=true;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===(['cont','fam'].includes(tab)?'mais':tab)));
@@ -434,13 +435,17 @@ document.addEventListener('change',e=>{const s=e.target,d=s.dataset||{};
   if(d.atesel){const p=d.atesel;document.querySelectorAll(`[data-atebox^="${p}-"]`).forEach(b=>b.hidden=b.dataset.atebox!==p+'-'+s.value)}
   if(d.togsel){const p=d.togsel;document.querySelectorAll(`[data-togbox^="${p}-"]`).forEach(b=>b.hidden=b.dataset.togbox!==p+'-'+s.value)}
   if(d.esel!==undefined&&ob){lerConv();render()}});
-const pessoasConv=D=>[D.nome,...String(D.outros||'').split(',').map(x=>x.trim()).filter(Boolean)];
+const nmN=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+const outrosConv=D=>{const vis=new Set([nmN(D.nome)]);return String(D.outros||'').split(/[,;]| e /).map(x=>x.trim()).filter(x=>{const k=nmN(x);if(!k||vis.has(k))return false;vis.add(k);return true})};
+const pessoasConv=D=>[D.nome,...outrosConv(D)];
+/* junta pessoas repetidas (mesmo nome): as contas passam para quem fica, de preferência quem usa este celular */
+function juntarPessoas(s){try{const F=s&&s.familia;if(!F||!Array.isArray(F.pessoas)||F.pessoas.length<2)return;const fica={},out=[];[...F.pessoas].sort((a,b)=>(b.id===F.eu)-(a.id===F.eu)).forEach(p=>{const k=nmN(p.nome);if(k&&fica[k]){const id=fica[k];(s.itens||[]).forEach(i=>{if(i.quem===p.id)i.quem=id});if(F.eu===p.id)F.eu=id}else{if(k)fica[k]=p.id;out.push(p)}});if(out.length!==F.pessoas.length){F.pessoas=F.pessoas.filter(p=>out.includes(p));return true}}catch(e){}return false}
 const rendaConv=D=>(D.ent||[]).filter(e=>e.f==='todo'||e.f==='varia').reduce((a,e)=>a+(+e.valor||0),0)+(D.oi==='alugado'?+D.oiA||0:0);
 const inp=(attr,k,v,ph='',mode='decimal')=>`<input data-${attr}="${esc(k)}" inputmode="${mode}" value="${esc(v)}"${ph?` placeholder="${esc(ph)}"`:''}>`;
 function vConv(){
   const s=STEPS[ob.i],D=ob.d,pct=Math.round(ob.i/(STEPS.length-1)*100);let q='',p='',b='',next='Continuar';
   if(s==='nome'){q='Como você se chama?';p='É só para o app falar com você.';b=`<label for="cvN">Seu nome</label><input id="cvN" value="${esc(D.nome||'')}" maxlength="30" placeholder="Ana" autocomplete="given-name">`}
-  if(s==='modo'){q=`${esc(D.nome)}, vai usar sozinho ou com a família?`;p='Dá para mudar depois.';b=`<div class="opts"><button class="opt${D.modo==='eu'?' on':''}" data-mo="eu"><span><b>Só eu</b><small>As contas são minhas</small></span></button><button class="opt${D.modo==='familia'?' on':''}" data-mo="familia"><span><b>Com a família</b><small>Dividimos as contas da casa</small></span></button></div>${D.modo==='familia'?`<label for="cvP">Quem mais cuida das contas (separe por vírgula)</label><input id="cvP" value="${esc(D.outros||'')}" placeholder="Carlos"><label for="cvC">Nome da família</label><input id="cvC" value="${esc(D.casa||'')}" placeholder="Família Silva">`:''}`}
+  if(s==='modo'){q=`${esc(D.nome)}, vai usar sozinho ou com a família?`;p='Dá para mudar depois.';b=`<div class="opts"><button class="opt${D.modo==='eu'?' on':''}" data-mo="eu"><span><b>Só eu</b><small>As contas são minhas</small></span></button><button class="opt${D.modo==='familia'?' on':''}" data-mo="familia"><span><b>Com a família</b><small>Dividimos as contas da casa</small></span></button></div>${D.modo==='familia'?`<label for="cvP">Quem mais cuida das contas, além de você (separe por vírgula)</label><input id="cvP" value="${esc(D.outros||'')}" placeholder="Carlos"><label for="cvC">Nome da família</label><input id="cvC" value="${esc(D.casa||'')}" placeholder="Família Silva">`:''}`}
   if(s==='entradas'){q='O que entra de dinheiro?';p='Toque para colocar cada entrada. Pode repetir: um salário para cada pessoa, por exemplo.';const E=D.ent=D.ent||[],ps=pessoasConv(D);
     b=`<div class="chips">${ENT.map(([x],i)=>`<button class="chip" data-ea="${i}">+ ${esc(x)}</button>`).join('')}</div>`+E.map((e,i)=>`<div class="card" style="margin-top:12px"><div class="row" style="gap:8px"><input data-enm="${i}" value="${esc(e.nome)}" aria-label="Nome da entrada" style="font-weight:600"><button class="btn sm ghost" data-er="${i}">Tirar</button></div><div class="g2"><div><label>${e.f==='varia'?'Valor médio':'Valor'} (R$)</label>${inp('ev',i,fmtIn(e.valor||''))}</div><div><label>Dia</label>${inp('ed',i,e.dia||'','','numeric')}</div></div>${ps.length>1?`<label>De quem</label><select data-eq="${i}"><option value="">Da casa</option>${ps.map((n,j)=>`<option value="${j}"${String(e.quem)===String(j)?' selected':''}>${esc(n)}</option>`).join('')}</select>`:''}<label>Quando entra</label><select data-esel="${i}">${[['todo','Todo mês, mesmo valor'],['varia','Todo mês, valor varia'],['meses','Só em alguns meses'],['uma','Uma vez só']].map(([v,l])=>`<option value="${v}"${e.f===v?' selected':''}>${l}</option>`).join('')}</select>${e.f==='meses'?`<div class="chips" style="margin-top:8px">${MES3.map((m,j)=>`<button class="chip${(e.meses||[]).includes(j+1)?' on':''}" data-em="${i}:${j+1}">${m}</button>`).join('')}</div>`:''}${e.f==='uma'?`<label>Em que mês</label><input type="month" data-emes="${i}" value="${esc(e.mes||curKey)}">`:`<details${e.ini&&e.ini>curKey?' open':''}><summary style="cursor:pointer;color:var(--gold);font-weight:500;margin-top:10px">Começa só depois?</summary><label>Começa em</label><input type="month" data-eini="${i}" value="${esc(e.ini||curKey)}"></details>`}${e.f==='varia'?'<p class="note">Coloque a média. No Mês, toque no nome para colocar o valor que entrou.</p>':''}</div>`).join('')}
   if(s==='casa'){q='Onde vocês moram?';p='Assim o app só pergunta o que vale para você.';const M=D.mor||'';
@@ -484,7 +489,7 @@ function lerConv(){const s=STEPS[ob.i],D=ob.d,v=id=>{const e=$('#'+id);return e?
 }
 function montar(D,tmp){const s=novo();const ren=rendaConv(D),e0=(D.ent||[]).find(e=>+e.valor&&(e.f==='todo'||e.f==='varia'));
   s.perfil={nome:D.nome,casa:D.modo==='familia'?(D.casa||'Família de '+D.nome):D.nome,modo:D.modo||'eu',renda:ren,diaRenda:(e0&&e0.dia)||'05',operadora:D.op||'',plano:D.plano||'',naoSei:!!D.naoSei,pessoas:D.pes||(D.modo==='familia'?2:1),uf:D.uf||'',moradia:D.mor||'',temCarro:D.car==='sim'};
-  const eu={id:uid(),nome:D.nome};s.familia.pessoas=[eu,...String(D.outros||'').split(',').map(x=>x.trim()).filter(Boolean).map(n=>({id:uid(),nome:n}))];s.familia.eu=eu.id;const ps=s.familia.pessoas;
+  const eu={id:uid(),nome:D.nome};s.familia.pessoas=[eu,...outrosConv(D).map(n=>({id:uid(),nome:n}))];s.familia.eu=eu.id;const ps=s.familia.pessoas;
   const d2=x=>String(Math.min(31,parseInt(x)||0)||'');
   const I=(nome,tipo,grupo,valor,dia)=>({id:uid(),nome,tipo,grupo,valor:+valor,dia:d2(dia),inicio:curKey,fim:null,quem:''});
   const fimDe=a=>a&&a.t==='ate'&&a.mes?a.mes:a&&a.t==='parc'&&a.n?addM(curKey,a.n-1):null;
