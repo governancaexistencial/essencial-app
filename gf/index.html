@@ -216,7 +216,7 @@ async function gfLer(prompt,opts){const i=prompt.indexOf('\n\nTEXTO:\n');const b
   const rd=r.body.getReader(),dec=new TextDecoder();let t='';for(;;){const {done,value}=await rd.read();if(done)break;t+=dec.decode(value,{stream:true})}
   if(t.indexOf('\u0000ERRO')>=0)throw new Error('srv');return {text:t}}
 gfLer.limits=async()=>({images:true});
-window.claude={use:async n=>n==='sample'?gfLer:null};
+window.claude={use:async n=>{if(n!=='sample')return null;try{const r=await fetch('/.netlify/functions/ler',{cache:'no-store'});const d=await r.json();return d&&d.ok?gfLer:null}catch(e){return null}}};
 </script>
 <script>
 {
@@ -919,7 +919,7 @@ function fecharMes(){const r=resumo(mes),f=S.fechados[mes],ab=r.L.filter(i=>!mar
     const re=w.querySelector('#fRe');if(re)re.onclick=()=>{delete S.fechados[mes];save();w.remove();render()}})}
 
 /* ================= upload (opcional) ================= */
-function abrirUpload(){if(!sample){sheet('<h2>Subir fatura ou extrato</h2><p>A leitura de faturas está fora do ar agora. Coloque as contas à mão ou tente mais tarde.</p><div class="acts"><button class="btn pri" data-x>Entendi</button></div>');return}
+function abrirUpload(){if(!sample){sheet('<h2>Subir fatura ou extrato</h2><p>A leitura automática de faturas chega em breve. Por enquanto, coloque as contas à mão: leva poucos minutos e o app já monta o mês e as propostas.</p><div class="acts"><button class="btn pri" data-x>Entendi</button></div>');return}
   sheet(`<h2>Subir fatura ou extrato</h2><p style="margin-top:0">O app lê e sugere as contas fixas, as assinaturas e as parcelas. Você confere e escolhe o que entra.</p><p class="mut">A leitura usa inteligência artificial no nosso servidor e o arquivo não fica guardado. Até 8 leituras por dia.</p><p class="mut">Foto (JPG ou PNG), PDF, CSV ou OFX. Pode cobrir o número do cartão e o CPF: não fazem falta.</p><div class="acts"><button class="btn pri full" id="uPick">Escolher arquivo</button></div><div class="acts"><button class="btn ghost" data-x>Cancelar</button></div>`,w=>{w.querySelector('#uPick').onclick=()=>{w.remove();const f=$('#fileIn');f.value='';f.click()}})}
 async function pdfTexto(file){const lib=window.pdfjsLib;if(!lib)throw new Error('pdf');const d=await lib.getDocument({data:await file.arrayBuffer()}).promise;let t='';for(let p=1;p<=Math.min(d.numPages,8);p++){const pg=await d.getPage(p);const c=await pg.getTextContent();t+=c.items.map(i=>i.str).join(' ')+'\n'}return t}
 $('#fileIn').onchange=async e=>{const file=e.target.files[0];if(!file)return;const w=sheet(`<h2>Lendo o arquivo</h2><p id="uSt">Lendo ${esc(file.name)}… pode levar até 30 segundos.</p>`);

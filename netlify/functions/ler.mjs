@@ -27,6 +27,7 @@ async function cota(ip) {
 }
 
 export default async (req, context) => {
+  if (req.method === "GET") return j(200, { ok: !!process.env.ANTHROPIC_API_KEY }); // o app pergunta se a leitura está ligada
   if (req.method !== "POST") return j(405, { erro: "metodo" });
   const origem = req.headers.get("origin");
   if (origem && new URL(origem).host !== new URL(req.url).host) return j(403, { erro: "origem" });
