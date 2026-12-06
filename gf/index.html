@@ -443,7 +443,7 @@ window.gfLeitorLocal=gfLeitorLocal;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="06/12/2026 11:30";
+window.GF_WEB=true;window.GF_VERSAO="06/12/2026 12:10";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -1415,45 +1415,56 @@ function exemplo(){const s=novo();s.exemplo=true;s.perfil={nome:'Ana',casa:'Fam�
 
 /* ===== PDF do ano: mês a mês como na planilha (entradas e saídas linha a linha, saldo, investimentos) + 15 anos ===== */
 function relAno(){const y=+curKey.slice(5)>=10?+curKey.slice(0,4)+1:+curKey.slice(0,4);return y}
-function relatorioAno(ano){ano=ano||relAno();const M=[...Array(12)].map((_,i)=>ano+'-'+dd(i+1));
-  const real=k=>ehReal(k);
-  const lin={},ordG=g=>GRUPOS.findIndex(x=>x[0]===g);
-  M.forEach((k,mi)=>{itensDoMes(k).forEach(i=>{if(i.grupo==='guardar')return;const m=marca(k,i.id);const v=real(k)?(m&&(!m.pagoEm||m.pagoEm===k)?+m.valor||0:0):(m&&m.valor!=null?+m.valor:+i.valor||0);
-    const key=i.tipo+'|'+i.grupo+'|'+i.nome;const L=lin[key]=lin[key]||{tipo:i.tipo,grupo:i.grupo,nome:i.nome,v:Array(12).fill(0)};L.v[mi]+=v})});
-  const rows=Object.values(lin).filter(l=>l.v.some(x=>Math.abs(x)>=0.5));
-  const ent=rows.filter(l=>l.tipo==='entrada').sort((a,b)=>b.v.reduce((x,y)=>x+y,0)-a.v.reduce((x,y)=>x+y,0));
-  const sai=rows.filter(l=>l.tipo!=='entrada').sort((a,b)=>ordG(a.grupo)-ordG(b.grupo)||b.v.reduce((x,y)=>x+y,0)-a.v.reduce((x,y)=>x+y,0));
-  const soma=ls=>M.map((_,i)=>ls.reduce((a,l)=>a+l.v[i],0));
-  const tE=soma(ent),tS=soma(sai),sal=tE.map((v,i)=>v-tS[i]);
-  // projeção do plano (investimentos e patrimônio no fim de cada mês)
+function relatorioAno(ano){ano=ano||relAno();const M=[...Array(12)].map((_,i)=>ano+'-'+dd(i+1));const real=k=>ehReal(k);const ordG=g=>GRUPOS.findIndex(x=>x[0]===g);
+  const A=(()=>{try{return anual(proj(Math.max(15,+ano-+curKey.slice(0,4)+1)))}catch(e){return []}})();const anoMax=A.length?+A[A.length-1].ano:ano;
+  const HZ=[2030,2035,2040,2045,2050].filter(y=>y>ano&&y<=anoMax).slice(0,3);const yMax=HZ.length?HZ[HZ.length-1]:ano;
+  /* linhas: valor de cada mês do ano e soma acumulada de jan/ano até dez de cada horizonte */
+  const lin={};
+  for(let k=ano+'-01';k<=yMax+'-12';k=addM(k,1)){const mi=+k.slice(0,4)===ano?+k.slice(5)-1:-1;
+    itensDoMes(k).forEach(i=>{if(i.grupo==='guardar')return;const m=marca(k,i.id);const v=real(k)?(m&&(!m.pagoEm||m.pagoEm===k)?+m.valor||0:0):(m&&m.valor!=null?+m.valor:+i.valor||0);if(!v)return;
+      const nm=/\s(20\d{2})$/.test(i.nome)?i.nome.replace(/\s20\d{2}$/,'')+' (anos seguintes)':i.nome;const key=i.tipo+'|'+i.grupo+'|'+nm;const L=lin[key]=lin[key]||{tipo:i.tipo,grupo:i.grupo,nome:nm,v:Array(12).fill(0),h:HZ.map(()=>0)};
+      if(mi>=0)L.v[mi]+=v;HZ.forEach((y,j)=>{if(+k.slice(0,4)<=y)L.h[j]+=v})})}
+  const rows=Object.values(lin).filter(l=>l.v.some(x=>Math.abs(x)>=0.5)||l.h.some(x=>Math.abs(x)>=0.5));
+  const tot=l=>l.v.reduce((a,b)=>a+b,0);
+  const ent=rows.filter(l=>l.tipo==='entrada').sort((a,b)=>tot(b)-tot(a)||b.h[0]-a.h[0]);
+  const sai=rows.filter(l=>l.tipo!=='entrada').sort((a,b)=>ordG(a.grupo)-ordG(b.grupo)||tot(b)-tot(a)||(b.h[0]||0)-(a.h[0]||0));
+  const soma=ls=>({v:M.map((_,i)=>ls.reduce((a,l)=>a+l.v[i],0)),h:HZ.map((_,j)=>ls.reduce((a,l)=>a+l.h[j],0))});
+  const tE=soma(ent),tS=soma(sai),sal={v:tE.v.map((x,i)=>x-tS.v[i]),h:tE.h.map((x,j)=>x-tS.h[j])};
+  /* investimentos e patrimônio: saldo no fim de cada mês e de cada horizonte (premissas do plano) */
   let P=[];try{const n=mDiff(curKey,ano+'-12');P=n>0?projetar(S,curKey,n):[]}catch(e){}
-  const pm=k=>P.find(x=>x.k===k);
-  const inv=(S.bens||[]).filter(b=>!['imovel','carro'].includes(b.tipo));
-  const invL=inv.map(b=>({nome:b.nome,v:M.map(k=>{const p=pm(k);return p&&p.bens?+p.bens[b.id]||0:NaN})})).filter(l=>l.v.some(x=>x>=0.5));
-  const tot=M.map(k=>{const p=pm(k);return p?p.tot:NaN});
-  const A=(()=>{try{return anual(proj(15))}catch(e){return []}})();
+  const pm=k=>P.find(x=>x.k===k),invB=(S.bens||[]).filter(b=>!['imovel','carro'].includes(b.tipo));
+  const ay=y=>A.find(a=>+a.ano===y);
+  const inv={v:M.map(k=>{const p=pm(k);return p&&p.bens?invB.reduce((a,b)=>a+(+p.bens[b.id]||0),0):NaN}),h:HZ.map(y=>{const a=ay(y);return a?a.livres+a.prev+a.outros:NaN})};
+  const pat={v:M.map(k=>{const p=pm(k);return p?p.tot:NaN}),h:HZ.map(y=>{const a=ay(y);return a?a.tot:NaN})};
   const f=v=>isNaN(v)?'–':Math.abs(v)<0.5?'–':(v<0?'-':'')+Math.round(Math.abs(v)).toLocaleString('pt-BR');
-  const fm=v=>isNaN(v)?'–':(v<0?'-':'')+(Math.abs(v)>=1e6?(Math.abs(v)/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':Math.round(Math.abs(v)/1000).toLocaleString('pt-BR')+' mil');
-  const linha=(nome,v,cls='',fn=f,tot=true)=>`<tr class="${cls}"><td class="n">${esc(nome)}</td>${v.map((x,i)=>`<td class="${real(M[i])?'r':''}">${fn(x)}</td>`).join('')}<td class="t">${tot?fn(v.reduce((a,b)=>a+(isNaN(b)?0:b),0)):fn(v[11])}</td></tr>`;
+  const cel=(x,cls)=>`<td class="${cls||''}">${f(x)}</td>`;
+  const linha=(nome,o,cls='',saldo=false)=>`<tr class="${cls}"><td class="n">${esc(nome)}</td>${o.v.map((x,i)=>cel(x,real(M[i])?'r':'')).join('')}${cel(saldo?o.v[11]:o.v.reduce((a,b)=>a+(isNaN(b)?0:b),0),'t')}${o.h.map(x=>cel(x,'h')).join('')}</tr>`;
   const grupos=[...new Set(sai.map(l=>l.grupo))];
-  const muitas=ent.length+sai.length+[...new Set(sai.map(l=>l.grupo))].length*2+invL.length+(A.length?17:0)>52;
-  const blocoSai=detalhe=>grupos.map(g=>{const ls=sai.filter(l=>l.grupo===g);return detalhe?`<tr class="g"><td class="n" colspan="14">${esc(GN[g]||g)}</td></tr>`+ls.map(l=>linha('  '+l.nome,l.v,'d')).join('')+(ls.length>1?linha('Subtotal '+(GN[g]||g).toLowerCase(),soma(ls),'st'):''):linha(GN[g]||g,soma(ls))}).join('');
-  const head=`<tr><th class="n">${ano} · valores em R$ (investimentos: saldo no fim do mês)</th>${M.map(k=>`<th class="${real(k)?'r':''}">${MES[+k.slice(5)-1]}</th>`).join('')}<th class="t">Ano</th></tr>`;
-  const tabMes=detalhe=>`<table class="m">${head}<tr class="sec"><td class="n" colspan="14">Entradas</td></tr>${ent.map(l=>linha(l.nome,l.v,'d')).join('')}${linha('Total de entradas',tE,'tt')}<tr class="sec"><td class="n" colspan="14">Saídas${detalhe?'':' (por grupo; linha a linha na página 2)'}</td></tr>${blocoSai(detalhe)}${linha('Total de saídas',tS,'tt')}${linha('Saldo do mês (entradas − saídas)',sal,'sal')}${invL.length?`<tr class="sec"><td class="n" colspan="14">Investimentos no fim do mês (estimado)</td></tr>${invL.map(l=>linha(l.nome,l.v,'d',f,false)).join('')}`:''}${tot.some(x=>!isNaN(x))?linha('Patrimônio total (estimado)',tot,'tt',f,false):''}</table>`;
-  const hz=[5,10,15].map(n=>+curKey.slice(0,4)+n);
-  const tabAnos=A.length?`<table class="a"><tr><th class="n">Ano</th><th>Entradas</th><th>Saídas</th><th>Investido no ano</th><th>Rendimento</th><th>Investimentos</th><th>Imóveis e carros</th><th>Outros e dívidas</th><th class="t">Patrimônio</th></tr>${A.map(a=>`<tr class="${hz.includes(+a.ano)?'hz':''}"><td class="n">${a.ano}${hz.includes(+a.ano)?' · '+(+a.ano-+curKey.slice(0,4))+' anos':''}</td><td>${fm(a.ent)}</td><td>${fm(a.sai)}</td><td>${fm(a.sobra)}</td><td>${fm(a.rend)}</td><td>${fm(a.livres+a.prev)}</td><td>${fm(a.imoveis+a.carros)}</td><td>${fm(a.outros+a.dividas)}</td><td class="t">${fm(a.tot)}</td></tr>`).join('')}</table>`:'';
-  const prem=(()=>{try{return premissasTxt()}catch(e){return ''}})();
-  const nome=esc(casa()),hojeTxt=hoje.toLocaleDateString('pt-BR');
-  const css=`@page{size:A4 landscape;margin:9mm}*{box-sizing:border-box}body{font:7pt/1.2 Inter,Arial,sans-serif;color:#141b2b;margin:0}h1{font:600 13pt Georgia,serif;margin:0;color:#13254a}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #c9a24c;padding-bottom:3px;margin-bottom:5px}.top span{color:#5b6274}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:1px 3px;text-align:right;white-space:nowrap}th{background:#13254a;color:#fff;font-weight:600}td.n,th.n{text-align:left}th.r{background:#2c3f66}td.r{color:#41485a}
-td.n{max-width:58mm;overflow:hidden;text-overflow:ellipsis}.m td.n{width:58mm}tr.sec td{background:#f3ead2;color:#7a5c14;font-weight:600;padding-top:3px}tr.g td{color:#5b6274;font-weight:600}tr.d td.n{padding-left:8px}tr.st td{font-style:italic;color:#5b6274;border-top:.4px solid #ddd}
-tr.tt td{font-weight:700;border-top:.8px solid #13254a}tr.sal td{font-weight:700;background:#eef3ea;color:#1f5e37}td.t,th.t{font-weight:700;background:#faf7ef}th.t{background:#0d1b38}tr:nth-child(even) td:not(.t){background-image:linear-gradient(#0000000a,#0000000a)}
-.a{margin-top:6px}.a tr.hz td{background:#f3ead2;font-weight:700}h2{font:600 9pt Georgia,serif;margin:7px 0 2px;color:#13254a}.nota{color:#5b6274;margin-top:4px;font-size:6.6pt}.pb{page-break-before:always}`;
-  const topo=p=>`<div class="top"><h1>${nome} · ${p}</h1><span>Essencial · Governança Financeira · gerado em ${hojeTxt}</span></div>`;
-  const nota=`<p class="nota">Meses em cinza: realizado (só o que foi marcado como pago ou recebido). Demais meses: previsto. Investimentos e patrimônio são valores estimados pelas premissas do plano${prem?': '+esc(String(prem).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()):''}. Valores nominais. Guardar e aportes aparecem nos investimentos, não nas saídas.</p>`;
-  const p1=`${topo('Plano de '+ano+', mês a mês')}${tabMes(!muitas)}${tabAnos?`<h2 style="page-break-inside:avoid">Plano de 15 anos · ano a ano (valores em R$)</h2>${tabAnos}`:''}${nota}`;
-  const p2=muitas?`<div class="pb">${topo('Saídas de '+ano+', linha a linha')}<table class="m">${head}${blocoSai(true)}${linha('Total de saídas',tS,'tt')}</table></div>`:'';
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${nome} · plano ${ano}</title><style>${css}</style></head><body>${p1}${p2}</body></html>`}
+  const blocoSai=grupos.map(g=>{const ls=sai.filter(l=>l.grupo===g);return linha(GN[g]||g,soma(ls),'g')+ls.map(l=>linha(l.nome,l,'d')).join('')}).join('');
+  const head=`<tr><th class="n">Valores em R$</th>${M.map(k=>`<th class="${real(k)?'r':''}">${MES[+k.slice(5)-1]}</th>`).join('')}<th class="t">${ano}</th>${HZ.map(y=>`<th class="h">Até ${y}</th>`).join('')}</tr>`;
+  const nc=14+HZ.length;
+  const p1=`<table class="m">${head}<tr class="sec"><td class="n" colspan="${nc}">Entradas</td></tr>${ent.map(l=>linha(l.nome,l,'d')).join('')}${linha('Total de entradas',tE,'tt')}
+    <tr class="sec"><td class="n" colspan="${nc}">Saídas</td></tr>${blocoSai}${linha('Total de saídas',tS,'tt')}${linha('Saldo (entradas − saídas)',sal,'sal')}
+    ${inv.v.some(x=>!isNaN(x))?linha('Investimentos (saldo final)',inv,'inv',true)+linha('Patrimônio total (saldo final)',pat,'inv',true):''}</table>`;
+  /* página de investimentos: ano a ano */
+  const anos=A.filter(a=>+a.ano>=ano);
+  const linA=(nome,fn,cls='')=>`<tr class="${cls}"><td class="n">${esc(nome)}</td>${anos.map(a=>`<td class="${HZ.includes(+a.ano)?'h':''}">${f(fn(a))}</td>`).join('')}</tr>`;
+  let PA=[];try{PA=projetar(S,curKey,mDiff(curKey,anoMax+'-12'))}catch(e){}
+  const fimAno=y=>PA.find(x=>x.k===y+'-12');
+  const pInv=anos.length?`<div class="pb"><div class="top"><h1>${esc(casa())} · Investimentos e patrimônio, ano a ano</h1><span>saldo no fim de cada ano · estimado</span></div><table class="m a"><tr><th class="n">Valores em R$</th>${anos.map(a=>`<th class="${HZ.includes(+a.ano)?'h':''}">${a.ano}</th>`).join('')}</tr>
+    <tr class="sec"><td class="n" colspan="${anos.length+1}">Investimentos</td></tr>${invB.map(b=>linA(b.nome,a=>{const p=fimAno(+a.ano);return p&&p.bens?+p.bens[b.id]||0:NaN},'d')).join('')}${linA('Total de investimentos',a=>a.livres+a.prev+a.outros,'tt')}
+    <tr class="sec"><td class="n" colspan="${anos.length+1}">Patrimônio</td></tr>${linA('Imóveis e carros (valor − dívida)',a=>a.imoveis+a.carros,'d')}${linA('Outras dívidas',a=>a.dividas,'d')}${linA('Patrimônio total',a=>a.tot,'tt')}${linA('IR se sacar tudo (estimado)',a=>-(a.ir||0),'d')}${linA('Patrimônio depois do IR',a=>a.liq!=null?a.liq:a.tot-(a.ir||0),'sal')}
+    <tr class="sec"><td class="n" colspan="${anos.length+1}">Fluxo do ano</td></tr>${linA('Entradas',a=>a.ent,'d')}${linA('Saídas',a=>a.sai,'d')}${linA('Investido no ano (entradas − saídas)',a=>a.sobra,'d')}${linA('Rendimento no ano',a=>a.rend,'d')}</table>${notaP()}</div>`:'';
+  function notaP(){const prem=(()=>{try{return String(premissasTxt()).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}catch(e){return ''}})();return `<p class="nota">Valores estimados pelas premissas do plano${prem?': '+esc(prem.replace(/\.+$/,'')):''}. Valores nominais.</p>`}
+  const css=`@page{size:A4 landscape;margin:8mm}*{box-sizing:border-box}body{font:6.3pt/1.15 Inter,Arial,sans-serif;color:#141b2b;margin:0}h1{font:600 12pt Georgia,serif;margin:0;color:#13254a}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #c9a24c;padding-bottom:2px;margin-bottom:4px}.top span{color:#5b6274}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.7px 2.5px;text-align:right;white-space:nowrap}th{background:#13254a;color:#fff;font-weight:600}td.n,th.n{text-align:left}th.r{background:#2c3f66}td.r{color:#41485a}
+.m td.n{width:46mm;max-width:46mm;overflow:hidden;text-overflow:ellipsis}tr.sec td{background:#f3ead2;color:#7a5c14;font-weight:700;padding-top:2px}tr.g td{font-weight:700;color:#13254a;border-top:.5px solid #c8ccd6}tr.d td.n{padding-left:9px}
+tr.tt td{font-weight:700;border-top:.8px solid #13254a}tr.sal td{font-weight:700;background:#eef3ea;color:#1f5e37}tr.inv td{font-weight:700;background:#eaf0fa;color:#13254a}td.t,th.t{font-weight:700;background:#faf7ef}th.t{background:#0d1b38}td.h,th.h{background:#f6f1e3;font-weight:600}th.h{background:#7a5c14;color:#fff}
+.a th,.a td{padding:1.4px 3px;font-size:7pt}.nota{color:#5b6274;margin-top:3px;font-size:6pt}.pb{page-break-before:always}`;
+  const topo=`<div class="top"><h1>${esc(casa())} · ${ano} mês a mês e acumulado${HZ.length?' até '+HZ[HZ.length-1]:''}</h1><span>Essencial · Governança Financeira · gerado em ${hoje.toLocaleDateString('pt-BR')}</span></div>`;
+  const nota=`<p class="nota">Meses em cinza: realizado (só o que foi marcado como pago ou recebido); demais: previsto. "Até ${HZ[0]||ano}" soma de jan/${ano} até dez/${HZ[0]||ano}. Investimentos e patrimônio: saldo no fim do período, estimado pelas premissas do plano (detalhe na página 2). Valores nominais; guardar e aportes aparecem nos investimentos, não nas saídas.</p>`;
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(casa())} · plano ${ano}</title><style>${css}</style></head><body>${topo}${p1}${nota}${pInv}</body></html>`}
+
 /* ================= eventos ================= */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const n=new Date();if(n.getDate()!==hoje.getDate()||n.getMonth()!==hoje.getMonth())location.reload()}});
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='cvF')e.preventDefault()});
