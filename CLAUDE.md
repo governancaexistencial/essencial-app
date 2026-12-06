@@ -9,6 +9,7 @@
 ## Como trabalhar (pedido do André em 05/12/2026; vale para todos os chats e temas)
 
 - Estratégia única (promessa, oferta, legenda padrão, cores, ritmo, anúncios, métricas): leia ESTRATEGIA.md no repositório governanca-site antes de criar qualquer conteúdo, página ou anúncio.
+- GOVERNANÇA: nenhum chat altera site, app, bio, posts publicados ou anúncios sem mostrar a prévia ao André e receber um sim explícito. Dono do site e do app: chat principal; os outros chats propõem. Detalhes na seção 0 do ESTRATEGIA.md.
 - Seja crítico, inclusive com o pedido do André e com o que outro chat fez. Avalie como os melhores profissionais do tema fariam e entregue o que gera resultado real, não só o literal.
 - Todos os chats trabalham no mesmo ambiente. Antes de sugerir ou alterar algo: `git pull`, leia este registro e as preferências do André na memória. Não contradiga nem desfaça o que outro chat fez sem dizer por quê; se discordar, explique ao André e decida com ele.
 - Uma mudança por vez, medida com números (contador stats e formulários do Netlify) antes da próxima.
