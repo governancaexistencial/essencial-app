@@ -444,7 +444,7 @@ window.gfLeitorLocal=gfLeitorLocal;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="06/12/2026 21:45";
+window.GF_WEB=true;window.GF_VERSAO="06/12/2026 21:50";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -681,7 +681,7 @@ function resumo(k,depth=0){if(RCS!==S)rcLimpa();if(RC[k])return RC[k];
   const dia=hoje.getDate(),atual=k===curKey;
   L.forEach(i=>{const m=marca(k,i.id),v=m&&m.valor!=null?+m.valor:+i.valor||0,aqui=m&&(!m.pagoEm||m.pagoEm===k);
     if(i.tipo==='entrada'){ent+=v;if(aqui)rec+=v;else{aRec+=+i.valor||0;if(!m&&((atual&&+i.dia&&+i.dia<dia)||k<curKey))atrasR++}}
-    else{sai+=v;if(i.grupo==='guardar'){guard+=v;if(m)guardOk+=v}if(aqui)pago+=v;else{falta+=+i.valor||0;if(!i.sobra){nf++;if((atual&&+i.dia&&+i.dia<dia)||k<curKey)atras++}}}});
+    else{sai+=v;if(i.grupo==='guardar'){guard+=v;if(m)guardOk+=v}if(aqui)pago+=v;else{falta+=+i.valor||0;if(!i.sobra){nf++;if(i.grupo!=='guardar'&&((atual&&+i.dia&&+i.dia<dia)||k<curKey))atras++}}}});
   let jrAtr=0,pendG=0;P.forEach(p=>{const v=p.pg?(+p.pg.valor||0):(+p.valor||0);if(p.tipo==='entrada'){if(p.pg)rec+=v;else{pendR+=v;atrasR++}}else if(p.grupo==='guardar'){if(p.pg){pago+=v;guardOk+=v}else pendG+=v}else{if(p.pg){pago+=v;jrAtr+=Math.max(0,v-(+p.valor||0))}else{pendP+=v;falta+=v;nf++;atras++}}});
   const rs=((S.resg||{})[k]||[]).reduce((a,x)=>a+(+x.valor||0),0);
   const ini=depth>36?{v:0,de:null}:saldoIni(k,depth);
@@ -1014,7 +1014,7 @@ function vMes(){
    const sob=S.itens.some(i=>i.sobra&&ativo(i,mes));fins.forEach(f=>{h+=`<div class="reco"><b class="h">Vai sobrar dinheiro</b>${esc(f.nome)} termina em ${curto(f.fim)}: ${brl(f.valor)} por mês ficam livres a partir de ${curto(addM(f.fim,1))}.${sob?` Como vocês guardam a sobra, esse valor vai sozinho para o Guardar.<div class="acts"><button class="btn ghost" data-livrex="${esc(f.id)}">Entendi</button></div></div>`:`<div class="acts"><button class="btn gold" data-livre="${esc(f.id)}">Mandar para o Guardar</button><button class="btn ghost" data-livrex="${esc(f.id)}">Agora não</button></div></div>`}`})}
   if(!r.L.length)h+=`<div class="card" style="text-align:center"><p>Toque numa conta comum ou converse com o app.</p><div class="chips" style="justify-content:center">${['Salário','Aluguel','Luz','Água','Internet e celular','Escola','Mercado','Fatura do cartão'].map(x=>`<button class="chip" data-q="${x}">+ ${x}</button>`).join('')}</div></div>`;
   GRUPOS.forEach(([gk,gn])=>{const its=r.L.filter(i=>i.grupo===gk);if(!its.length)return;
-    h+=`<div class="sec">${gn}${gk==='guardar'&&streak()?` · ${streak()} ${streak()>1?'meses seguidos':'mês'}`:''}</div><div class="card"${gk==='guardar'?' style="border-color:#c9a24c"':''}>`+its.map(i=>{const m=marca(mes,i.id),v=m&&m.valor!=null?m.valor:i.valor,late=!m&&!i.sobra&&((mes===curKey&&+i.dia&&+i.dia<dia)||mes<curKey);
+    h+=`<div class="sec">${gn}${gk==='guardar'&&streak()?` · ${streak()} ${streak()>1?'meses seguidos':'mês'}`:''}</div><div class="card"${gk==='guardar'?' style="border-color:#c9a24c"':''}>`+its.map(i=>{const m=marca(mes,i.id),v=m&&m.valor!=null?m.valor:i.valor,late=!m&&!i.sobra&&gk!=='guardar'&&((mes===curKey&&+i.dia&&+i.dia<dia)||mes<curKey);
       const sub=[i.dia?'Dia '+dd(i.dia):'Sem dia',m?((i.tipo==='entrada'?'Recebido':gk==='guardar'?'Guardado':'Pago')+(m.por&&S.familia.pessoas.length>1?' por '+esc(nomeP(m.por)):'')+(m.data?' em '+esc(m.data.slice(8,10)+'/'+m.data.slice(5,7)):'')):(i.quem?'Cuida: '+esc(nomeP(i.quem)):''),i.revisar&&!m?'<b style="color:var(--warn)">até quando? toque para dizer</b>':'',i.varia&&!m?'valor varia: toque para colocar':'',i.sobra?'o que sobra no mês':'',i.fim&&i.inicio!==i.fim&&!i.meses?'até '+curto(i.fim):''].filter(Boolean).join(' · ');
       return `<div class="item"><button class="chk${m?' on':''}" data-mk="${esc(i.id)}" aria-label="${m?'Desmarcar':'Marcar'} ${esc(i.nome)}">${m?OK:''}</button><button class="nm" data-op="${esc(i.id)}"><span class="t">${esc(i.nome)}</span><span class="s${late?' late':''}">${late?(i.tipo==='entrada'?'Atrasado · ':'Atrasada · '):''}${sub}</span></button><span class="val${i.tipo==='entrada'?' in':''}">${brl(v)}</span></div>`}).join('')+'</div>'});
   if(r.L.length){const real=ehReal(mes),pagoSG=Math.max(0,r.pago-r.guardOk),fG=Math.max(0,r.guard-r.guardOk),rw=(a,b,c='')=>`<div class="row"><span>${a}</span><b class="val ${c}">${b}</b></div>`;
