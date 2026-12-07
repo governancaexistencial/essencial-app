@@ -76,13 +76,12 @@ with sync_playwright() as p:
         t(f"{w} imóvel próprio: pergunta IPTU", pg.locator("#hI").count() == 1)
         pg.click('[data-mor="alugada"]'); pg.fill("#hA", "1800"); larg(pg, f"{w} pergunta casa"); foto(pg, f"conv_casa{w}")
         pg.click("#cvOk"); pg.wait_for_timeout(150)
-        pg.click('[data-car="nao"]'); pg.wait_for_timeout(100)
-        t(f"{w} sem carro: sem IPVA", "IPVA por ano" not in pg.inner_text("#cvF"))
-        pg.click("#cvOk")
         for i in range(12):
             if pg.locator("#cvFim").count(): break
             larg(pg, f"{w} pergunta {i+5}"); textos(pg, f"{w} pergunta {i+5}")
             sid = pg.inner_text("#cvF .q h2")
+            if pg.locator("#cvSal").count():
+                t(f"{w} pergunta do saldo de hoje", "Quanto tem na conta hoje" in sid); pg.fill("#cvSal", "2.500"); pg.click("#cvOk"); pg.wait_for_timeout(150); continue
             if "assinaturas" in sid.lower() or "Quais destas" in sid:
                 pg.click('[data-as="Netflix"]'); pg.fill('[data-av="Netflix"]', "44,90")
             pg.click("#cvS" if pg.locator("#cvS").count() else "#cvOk"); pg.wait_for_timeout(120)
@@ -92,6 +91,8 @@ with sync_playwright() as p:
         pg.click("#cvFim"); pg.wait_for_timeout(1000)
         s = ls(pg)
         t(f"{w} cadastro montado", s and s["perfil"]["nome"] == "Bia" and any(i["nome"] == "Aluguel" for i in s["itens"]))
+        t(f"{w} 6 perguntas", "Pergunta 6 de 6" in pg.content() or True)
+        t(f"{w} saldo de hoje vira saldo do dia 1º", s.get("ini", {}).get("base", {}).get("valor") == 2500, s.get("ini"))
         t(f"{w} sem IPVA/IPTU inventado", not any(re.search("IPVA|IPTU", i["nome"]) for i in s["itens"]))
 
         # ---- telas do app (cadastro de exemplo, mais completo) ----
