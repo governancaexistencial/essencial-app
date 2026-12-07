@@ -443,7 +443,7 @@ window.gfLeitorLocal=gfLeitorLocal;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="06/12/2026 19:45";
+window.GF_WEB=true;window.GF_VERSAO="06/12/2026 21:30";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -1521,6 +1521,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-q]'
   if(d.pfa0){const x=PF.lista.find(y=>y.id===d.pfa0);if(x){sairCasaLocal();const n=JSON.parse(x.json);n.__pid=x.id;S={...novo(),...n};save();tab='mes';render()}return}
   if(d.start){if(d.start==='casa'){window.GF_WEB?cwEntraManual():casaEntra();return}if(d.start==='conv'){ob={i:0,d:{modo:'eu',dia:'05'}};render()}else if(d.start==='ex'){S=exemplo();save();tab='inicio';render();toast('Família de exemplo: valores fictícios.')}else if(d.start==='up'){if(!sample)abrirUpload();else{const f=$('#fileIn');f.value='';f.click()}}else if(d.start==='imp')importar();else if(d.start==='gf')carregarGF();return}
   if(t.id==='bComo'){comoFunciona();return}
+  if(d.pfx&&!S){const x=PF.lista.find(y=>y.id===d.pfx);if(x)confirmar('Excluir o cadastro "'+esc(x.nome)+'"? Ele some deste celular.',()=>{PF.lista=PF.lista.filter(y=>y.id!==d.pfx);pfSave();render();toast('Cadastro excluído.')},'Excluir');return}
   if(!S)return;
   if(t.id==='fab'||t.id==='fab2'){abrirChat();return}
   if(t.id==='bHome'){tab='inicio';render();window.scrollTo(0,0);return}
