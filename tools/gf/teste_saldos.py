@@ -30,7 +30,8 @@ with sync_playwright() as p:
         pg.goto(URL); pg.evaluate("s=>localStorage.setItem('essencial2',JSON.stringify(s))", S); pg.reload(); pg.wait_for_timeout(700)
         pg.click('.tab[data-t="mes"]'); pg.wait_for_timeout(300)
         tx = body(pg)
-        t(f"{w} dez: cabeçalho separa a receber e a pagar", "A receber R$ 10.000" in tx and "A pagar R$ 3.000" in tx, tx[:400])
+        top = " ".join(pg.inner_text(".top").split())
+        t(f"{w} dez: cabeçalho Plano x Real", "Entradas Saídas Guardar Plano R$ 10.000 R$ 3.000" in top and "Real R$ 0 R$ 0 R$ 0" in top, top)
         t(f"{w} dez: saldo previsto com data", "Saldo previsto em 31/12/2026" in tx and "R$ 5.000" in saldo_prev(tx), saldo_prev(tx))
         prev_aberto_jan = None
         # fecha dezembro sem marcar nada
@@ -43,7 +44,8 @@ with sync_playwright() as p:
         t(f"{w} jan: a receber de antes separado", "A receber de meses anteriores · R$ 10.000" in tx, tx[:900])
         t(f"{w} jan: a pagar de antes separado", "A pagar de meses anteriores · R$ 3.000" in tx)
         t(f"{w} jan: a guardar de antes separado", "A guardar de meses anteriores · R$ 7.000" in tx)
-        t(f"{w} jan: cabeçalho soma pendentes", "A receber R$ 20.000" in tx and "A pagar R$ 6.000" in tx, tx[:300])
+        top = " ".join(pg.inner_text(".top").split())
+        t(f"{w} jan: plano soma pendentes", "Plano R$ 20.000 R$ 6.000" in top and "recebimento" in top, top)
         jan_fechado = saldo_prev(tx)
         t(f"{w} jan: saldo previsto fecha a conta", "R$ 5.000" in jan_fechado, jan_fechado)
         # fevereiro: nada de pendente contado de novo
