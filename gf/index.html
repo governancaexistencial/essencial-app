@@ -444,7 +444,7 @@ window.gfLeitorLocal=gfLeitorLocal;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="06/12/2026 21:50";
+window.GF_WEB=true;window.GF_VERSAO="06/12/2026 22:05";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -905,7 +905,7 @@ function bindConv(t){const D=ob.d,s=STEPS[ob.i];
   if(t.id==='cvV'){lerConv();if(ob.i===0){ob=null}else ob.i--;render();return true}
   if(t.id==='cvS'){ob.i++;render();window.scrollTo(0,0);return true}
   if(t.id==='cvOk'){lerConv();if(s==='nome'&&!D.nome){const e=$('#cvE');e.textContent='Coloque seu nome para continuar.';e.hidden=false;return true}ob.i++;render();window.scrollTo(0,0);return true}
-  if(t.id==='cvFim'){S=montar(D);save();ob=null;tab='inicio';render();toast('Tudo pronto. Comece pelas propostas.');return true}
+  if(t.id==='cvFim'){S=montar(D);save();ob=null;tab='mes';mes=curKey;render();window.scrollTo(0,0);toast('Pronto. Quando pagar ou receber, toque no círculo.');return true}
   const d=t.dataset,re=()=>{render();return true};
   if(d.mo){lerConv();D.modo=d.mo;return re()}
   if(d.pes){lerConv();D.pes=+d.pes;return re()}

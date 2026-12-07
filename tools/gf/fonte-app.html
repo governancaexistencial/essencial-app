@@ -634,7 +634,7 @@ function bindConv(t){const D=ob.d,s=STEPS[ob.i];
   if(t.id==='cvV'){lerConv();if(ob.i===0){ob=null}else ob.i--;render();return true}
   if(t.id==='cvS'){ob.i++;render();window.scrollTo(0,0);return true}
   if(t.id==='cvOk'){lerConv();if(s==='nome'&&!D.nome){const e=$('#cvE');e.textContent='Coloque seu nome para continuar.';e.hidden=false;return true}ob.i++;render();window.scrollTo(0,0);return true}
-  if(t.id==='cvFim'){S=montar(D);save();ob=null;tab='inicio';render();toast('Tudo pronto. Comece pelas propostas.');return true}
+  if(t.id==='cvFim'){S=montar(D);save();ob=null;tab='mes';mes=curKey;render();window.scrollTo(0,0);toast('Pronto. Quando pagar ou receber, toque no círculo.');return true}
   const d=t.dataset,re=()=>{render();return true};
   if(d.mo){lerConv();D.modo=d.mo;return re()}
   if(d.pes){lerConv();D.pes=+d.pes;return re()}
