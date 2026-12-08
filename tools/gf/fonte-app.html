@@ -930,7 +930,8 @@ function contratos(){
 /* ===== motor de projeção (puro) ===== */
 const addMp=(k,n)=>{let y=+k.slice(0,4),m=+k.slice(5)-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+'-'+String(m+1).padStart(2,'0')};
 function taxaEm(b,k){if(!b.taxas&&b.tipo==='investimento'&&+S.rend)return +S.rend/100;const t=(b.taxas||[]).filter(x=>!x.de||x.de<=k).sort((a,c)=>(a.de||'')<(c.de||'')?-1:1);return t.length?(+t[t.length-1].am||0)/100:0}
-function projetar(S0,ini,n){const S={...S0,bens:(S0.bens||[]).slice()};if(!S.bens.some(b=>b.destino||b.tipo==='investimento'))S.bens.push({id:'__res',nome:'Reserva (sobras guardadas)',tipo:'investimento',valor:0,taxas:+S0.rend?[{de:'',am:+S0.rend}]:[],ir:S0.rendBase&&S0.rendBase.tipo==='premissa'?{tipo:'rend',pct:15}:null});
+function gfS(){return S}
+function projetar(S0,ini,n){const S={...S0,bens:(S0.bens||[]).slice()};const PJU=S0===gfS()&&(S0.itens||[]).some(i=>i.conta==='pj')?(S0.itens||[]).filter(i=>i.conta==='pj').reduce((a,i)=>i.fim&&i.fim>a?i.fim:a,''):'';let pjDel=0;if(!S.bens.some(b=>b.destino||b.tipo==='investimento'))S.bens.push({id:'__res',nome:'Reserva (sobras guardadas)',tipo:'investimento',valor:0,taxas:+S0.rend?[{de:'',am:+S0.rend}]:[],ir:S0.rendBase&&S0.rendBase.tipo==='premissa'?{tipo:'rend',pct:15}:null});
   const ativoP=(it,k)=>!(it.inicio&&k<it.inicio)&&!(it.fim&&k>it.fim)&&!(it.meses&&it.meses.length&&!it.meses.includes(+k.slice(5)));
   const P=S.premissas||{},inf=P.infl&&P.infl.ativo?P.infl:null;
   const B={},base={},D={};(S.bens||[]).forEach(b=>{B[b.id]=+b.valor||0;base[b.id]=+b.valor||0});(S.dividas||[]).forEach(d=>{D[d.id]=+d.saldo||0});
@@ -969,8 +970,10 @@ function projetar(S0,ini,n){const S={...S0,bens:(S0.bens||[]).slice()};if(!S.ben
     (S.bens||[]).forEach(b=>{const c=b.tipo==='investimento'?'livres':b.tipo==='previdencia'?'prev':b.tipo==='imovel'?'imoveis':b.tipo==='carro'?'carros':'outros';cat[c]+=B[b.id]});
     (S.dividas||[]).forEach(d=>{const b=(S.bens||[]).find(x=>x.id===d.bem);const c=b?(b.tipo==='imovel'?'imoveis':b.tipo==='carro'?'carros':'dividas'):'dividas';if(c==='dividas')cat.dividas-=D[d.id];else cat[c]-=D[d.id]});
     let ir=0;(S.bens||[]).forEach(b=>{const r=b.ir;if(!r||!+r.pct)return;if(r.tipo==='saldo')ir+=B[b.id]*r.pct/100;else ir+=Math.max(0,B[b.id]-base[b.id])*r.pct/100});
+    /* empresa (conta PJ): o saldo da conta PJ (com o rendimento) entra no lugar dos bens da empresa; depois da última conta da PJ, a diferença fica parada */
+    let pjx=0;if(PJU){if(k<=PJU){const emp=(S.bens||[]).filter(b=>b.emp||/fundo da empresa|a distribuir/i.test(b.nome||'')).reduce((a,b)=>a+(B[b.id]||0),0);const dev=k2=>itensTudo(k2).filter(i=>i.conta==='pj'&&i.tipo==='saida'&&/anterior/i.test(i.nome||'')).reduce((a,i)=>a+(+i.valor||0),0);const nx=addM(k,1);pjDel=resumoPJ(k).fimPrev-(nx<=PJU?dev(nx):dev(k))-emp}pjx=pjDel;cat.outros+=pjx}
     const tot=cat.livres+cat.prev+cat.imoveis+cat.carros+cat.outros+cat.dividas;
-    out.push({k,ent,sai,sobra,rend,valz,saq,pj:B.pj||0,...cat,tot,ir,liq:tot-ir,bens:Object.fromEntries((S.bens||[]).map(b=>[b.id,B[b.id]]))});
+    out.push({k,ent,sai,sobra,rend,valz,saq,pj:B.pj||0,pjx,...cat,tot,ir,liq:tot-ir,bens:Object.fromEntries((S.bens||[]).map(b=>[b.id,B[b.id]]))});
   }
   return out}
 function anual(ser){const A={};ser.forEach(m=>{const y=m.k.slice(0,4);const a=A[y]=A[y]||{ano:y,ent:0,sai:0,sobra:0,rend:0};a.ent+=m.ent;a.saq=(a.saq||0)+m.saq;a.pj=m.pj;a.sai+=m.sai;a.sobra+=m.sobra;a.rend+=m.rend;Object.assign(a,{livres:m.livres,prev:m.prev,imoveis:m.imoveis,carros:m.carros,outros:m.outros,dividas:m.dividas,tot:m.tot,ir:m.ir,liq:m.liq})});return Object.values(A)}
@@ -1357,7 +1360,7 @@ function relatorioAno(ano){ano=ano||relAno();const ini0=curKey<ano+'-01'?curKey:
   const usaProj=P.length&&invB.some(b=>b.destino);
   MS.forEach(k=>{if(k<curKey)return;const x=X[k];if(k>curKey)invB.forEach(b=>{BI[b.id]+=BI[b.id]*taxaEm(b,k)});if(destI){BI[destI.id]+=x.ap;BI[destI.id]=Math.max(0,BI[destI.id]-x.rs)}
     const p=pm(k);
-    if(usaProj&&(p||k===curKey)){const compV=p?compB.reduce((a,b)=>a+(+(p.bens||{})[b.id]||0),0):compB.reduce((a,b)=>a+(+b.valor||0),0);const fx=p?(p.imoveis+p.carros+p.dividas):fixoHoje,tot=p?p.tot:patH;
+    if(usaProj&&(p||k===curKey)){const compV=p?compB.reduce((a,b)=>a+(+(p.bens||{})[b.id]||0),0):compB.reduce((a,b)=>a+(+b.valor||0),0);const fx=p?(p.imoveis+p.carros+p.dividas):fixoHoje,tot=p?p.tot-(p.pjx||0):patH;
       IV[k]=tot-fx-compV;PT[k]=tot-compV+(TJ?SFx[k]:0);return}
     IV[k]=invB.filter(b=>!compB.includes(b)).reduce((a,b)=>a+BI[b.id],0);const fx=p?(p.imoveis+p.carros+p.dividas):fixoHoje;PT[k]=x.conta+IV[k]+fx+(TJ?SFx[k]:0)});
   const ultimo=(y,O)=>{const ks=MS.filter(k=>+k.slice(0,4)===y&&O[k]!=null);return ks.length?O[ks[ks.length-1]]:NaN};
@@ -1504,12 +1507,13 @@ function expandir(o){if(!o.linhas)return o;const M=[o.mes0];for(let i=1;i<o.linh
 const hid=s=>{let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
 function expandir2(S){const o={...S};o.itens=(S.it||[]).map(([nome,tp,grupo,valor,inicio,fim,ex])=>({id:(grupo==='guardar'?'guardar_':'')+'p_'+hid(nome+'|'+tp+'|'+inicio),nome,tipo:tp==='e'?'entrada':'saida',grupo,valor,inicio,fim:fim||null,dia:'',quem:'',...(ex||{})}));delete o.it;o.eventos=(S.eventos||[]).map(e=>({...e,id:e.id||uid()}));return o}
 function atualizarDoPlano(){try{const raw=typeof IMP==='string'?JSON.parse(IMP):IMP;if(!raw||raw.full!==2){toast('O plano oficial não está disponível.');return}const P=expandir2(raw.S);
-  let meus=S.itens.filter(i=>!/^(guardar_)?p_/.test(i.id)&&!S.__planoIds?.includes(i.id));
+  /* contas que o plano tirou (ex.: nome antigo de uma conta que virou duas) saem também quando ficaram com outro id */
+  let meus=S.itens.filter(i=>!/^(guardar_)?p_/.test(i.id)&&!S.__planoIds?.includes(i.id)&&!(raw.S.sai||[]).includes(i.nome));
   /* conta antiga do plano com outro id (mesmo tipo, valor e meses): vira a do plano e leva as marcações, para não contar duas vezes */
   const igual=(i,x)=>x.tipo===i.tipo&&(x.conta||'')===(i.conta||'')&&Math.abs((+x.valor||0)-(+i.valor||0))<0.5&&x.inicio===i.inicio&&(x.fim||'')===(i.fim||'');
   {const velho={};S.itens.forEach(i=>velho[i.id]=i);P.itens.forEach(x=>{const o=velho[x.id];if(!o||Math.abs((+o.valor||0)-(+x.valor||0))<0.5)return;Object.keys(S.marcas||{}).forEach(k=>{const m=(S.marcas[k]||{})[x.id];if(m&&m.valor!=null&&Math.abs(+m.valor-(+o.valor||0))<0.5)m.valor=+x.valor})})}
   meus=meus.filter(i=>{const x=P.itens.find(y=>y.id===i.id||igual(i,y));if(!x)return true;if(x.id!==i.id)Object.keys(S.marcas||{}).forEach(k=>{const M=S.marcas[k];if(M[i.id]){if(!M[x.id])M[x.id]=M[i.id];delete M[i.id]}});return false});const assin=S.assinaturas.length?S.assinaturas:P.assinaturas;
-  S={...S,itens:P.itens.concat(meus.filter(i=>!P.itens.some(x=>x.nome===i.nome&&x.inicio===i.inicio))),bens:P.bens,dividas:P.dividas,eventos:P.eventos,premissas:P.premissas,assinaturas:assin,fonte:P.fonte,perfil:{...S.perfil,renda:P.perfil.renda,...(P.perfil.empresa?{empresa:P.perfil.empresa}:{})},...(P.pjIni&&!(S.pjIni&&S.pjIni.manual)?{pjIni:P.pjIni}:{})};
+  S={...S,itens:P.itens.concat(meus.filter(i=>!P.itens.some(x=>x.nome===i.nome))),bens:P.bens,dividas:P.dividas,eventos:P.eventos,premissas:P.premissas,assinaturas:assin,fonte:P.fonte,perfil:{...S.perfil,renda:P.perfil.renda,...(P.perfil.empresa?{empresa:P.perfil.empresa}:{})},...(P.pjIni&&!(S.pjIni&&S.pjIni.manual)?{pjIni:P.pjIni}:{})};
   save();render();toast('Plano atualizado. O que já foi marcado continua.')}catch(e){toast('Não consegui atualizar.')}}
 function carregarGF(){try{const raw=typeof IMP==='string'?JSON.parse(IMP):IMP;const o=raw.full===2?expandir2(raw.S):raw.full?raw.S:expandir(raw);S={...novo(),...o};save();tab='mes';mes=curKey;render();toast('Plano oficial da família carregado.')}catch(e){toast('Não consegui carregar os dados.')}}
 function comoFunciona(){sheet(`<h2>Como o app funciona</h2><p style="margin-top:0">A Governança Financeira é o app da Governança Existencial que organiza a vida financeira da família numa conversa simples, mostra onde dá para pagar menos e transforma essa economia no hábito de guardar.</p>
