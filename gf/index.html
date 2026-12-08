@@ -16,7 +16,7 @@
 <meta name="description" content="Contas do mês, onde pagar menos e o hábito de guardar. Grátis, sem conta, os dados ficam no seu celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
-<style>
+<style>html,body{overscroll-behavior-y:contain}
 /* VOICE: calmo e acolhedor, para 40-60 anos; IDEA: um caderno de governança da casa que conversa;
    PICTURE: a própria conversa e o painel de oportunidades; COLOUR: marinho, marfim e dourado da Governança Existencial;
    TYPE: Literata nos títulos e números grandes, Inter no resto; LAYOUT: uma coluna, abas fixas embaixo */
@@ -454,7 +454,7 @@ window.gfLeitorLocal=gfLeitorLocal;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="08/12/2026 07:10";
+window.GF_WEB=true;window.GF_VERSAO="08/12/2026 07:30";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -795,7 +795,8 @@ const renPC=()=>{const n=+S.perfil.pessoas||0;return n&&+S.perfil.renda?(+S.perf
 
 /* ================= render ================= */
 {let _r=false;window.addEventListener('scroll',()=>{const y=window.scrollY;if(!_r&&y>70){_r=true;document.body.classList.add('rolou')}else if(_r&&y<15){_r=false;document.body.classList.remove('rolou')}},{passive:true})}
-function render(){
+const TELA=(()=>{try{return JSON.parse(sessionStorage.getItem('essencial2_tela')||'null')}catch(e){return null}})();if(TELA&&TELA.tab&&TELA.cur===curKey&&TELA.dia===new Date().getDate()){tab=TELA.tab;if(TELA.mes)mes=TELA.mes}
+function render(){try{sessionStorage.setItem('essencial2_tela',JSON.stringify({tab,mes,vPJ:typeof vPJ!=='undefined'&&vPJ,cur:curKey,dia:new Date().getDate()}))}catch(e){}
   const app=$('#app');rcLimpa();
   if(S&&juntarPessoas(S))save();
   if(locked){$('#tabs').hidden=true;$('#fab').hidden=true;app.innerHTML=vLock();return}
@@ -1072,7 +1073,7 @@ function vInicio(){const r=resumo(curKey),dia=hoje.getDate();const pend=r.L.filt
   h+=`<div class="acts"><button class="btn gold" id="bOne">Resumo em PDF</button><button class="btn" id="fab2">${IC.chat} Falar</button></div>`;
   h+=`<div class="acts"><button class="btn ghost full" id="bPfNovo">Começar outro cadastro (este fica salvo)</button></div>`;
   return h+'</div>'}
-let vPJ=false;
+let vPJ=!!(TELA&&TELA.vPJ);
 function vMes(){
   const r=resumo(mes),dia=hoje.getDate();
   const g=S.itens.find(i=>i.grupo==='guardar'&&ativo(i,mes));
