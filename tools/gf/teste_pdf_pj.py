@@ -32,14 +32,15 @@ with sync_playwright() as p:
     iF = next(i for i, n in enumerate(nomes) if n.startswith('Família (pessoa física)'))
     t("empresa vem antes da família", iE < iF)
     meses = ['2026-12'] + ['2027-%02d' % m for m in range(1, 13)]
-    q = pg.evaluate("ks=>ks.map(k=>{const r=resumoPJ(k);return [Math.round(r.rec+r.aRec),Math.round(r.pago+r.falta),Math.round(r.fimPrev)]})", meses)
+    q = pg.evaluate("""ks=>ks.map(k=>{const L=itensTudo(k).filter(i=>i.conta==='pj');const s=c=>Math.round(L.filter(i=>catPJ(i)===c).reduce((a,i)=>a+(+i.valor||0),0));return [s('fat')+s('outE'),s('ret'),Math.round(resumoPJ(k).fimPrev)]})""", meses)
     lin = lambda n: next(r for r in tr if r[0] == n)
-    e = [num(x) for x in lin('Total de entradas da empresa')[1:14]]
-    s = [num(x) for x in lin('Total de saídas da empresa')[1:14]]
+    e = [num(x) for x in lin('Notas recebidas (faturamento)')[1:14]]
+    s = [num(x) for x in lin('Retiradas para a família (pró-labore e lucro)')[1:14]]
     c = [num(x) for x in lin('Saldo na conta PJ (fim do período)')[1:14]]
-    t("entradas da empresa = Mês", all(abs(a[0] - (b or 0)) <= 1 for a, b in zip(q, e)), f"{q} {e}")
-    t("saídas da empresa = Mês", all(abs(a[1] - (b or 0)) <= 1 for a, b in zip(q, s)), f"{s}")
+    t("notas da empresa = contas do Mês", all(abs(a[0] - (b or 0)) <= 1 for a, b in zip(q, e)), f"{q} {e}")
+    t("retiradas = contas do Mês", all(abs(a[1] - (b or 0)) <= 1 for a, b in zip(q, s)), f"{s}")
     t("saldo da conta PJ = Mês", all(abs(a[2] - (b or 0)) <= 1 for a, b in zip(q, c)), f"{c}")
+    t("resumo no topo com os saldos", nomes.index('Resumo') < iE and 'Família · saldo em conta' in nomes and 'Empresa · saldo na conta PJ' in nomes)
     app = pg.evaluate("ks=>ks.map(k=>Math.round(resumo(k).fim))", meses)
     fam = [num(x) for x in lin('Saldo em conta (fim do período)')[1:14]]
     t("saldo da família no PDF = Mês (sem a PJ)", all(abs(a - (b or 0)) <= 1 for a, b in zip(app, fam)), f"{app} {fam}")
