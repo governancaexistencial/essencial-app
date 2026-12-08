@@ -962,7 +962,7 @@ function projetar(S0,ini,n){const S={...S0,bens:(S0.bens||[]).slice()};const PJU
       sai+=v;if(it.bem&&B[it.bem]!=null){B[it.bem]+=v;base[it.bem]+=v}});
     (S.assinaturas||[]).forEach(a=>{if(+a.valor>0&&a.status!=='cancelada'){if(a.ciclo==='anual'&&+k.slice(5)!==(+a.mesRenov||1))return;let v=+a.valor;if(inf&&k>=inf.desde)v*=Math.pow(1+inf.aa/100,y-+inf.desde.slice(0,4)+1);sai+=v}});
     // 6) dívidas: juros e parcela
-    (S.dividas||[]).forEach(d=>{if(!(+d.saldo>0)&&!d.fim&&!d.quitadaEm&&+d.parcela>0&&!(S.itens||[]).some(it=>it.div===d.id)){if(!(d.desde&&k<d.desde))sai+=+d.parcela;return}if(D[d.id]<=0.5){D[d.id]=0;return}D[d.id]*=1+(+d.juros||0)/100;const lig=(S.itens||[]).filter(it=>it.div===d.id&&ativoP(it,k)).reduce((a,it)=>a+(+it.valor||0),0);
+    (S.dividas||[]).forEach(d=>{if(!(+d.saldo>0)&&!d.fim&&!d.quitadaEm&&+d.parcela>0&&!(S.itens||[]).some(it=>it.div===d.id)){if(!(d.desde&&k<d.desde))sai+=+d.parcela;return}if(D[d.id]<=0.5){D[d.id]=0;return}D[d.id]*=1+(+d.juros||0)/100;const lig=(S.itens||[]).filter(it=>it.div===d.id&&ativoP(it,k)).reduce((a,it)=>a+(it.divV!=null?Math.min(+it.divV,+it.valor||0):(+it.valor||0)),0);
       if(lig){D[d.id]-=Math.min(lig,D[d.id])}else if(+d.parcela>0&&!(d.fim&&k>d.fim)&&!(d.desde&&k<d.desde)){const p=Math.min(+d.parcela,D[d.id]);D[d.id]-=p;sai+=p}
       if(d.fim&&k>=d.fim)D[d.id]=0});
     const sobra=ent-sai;if(dest){B[dest.id]+=sobra;if(sobra>0)base[dest.id]+=sobra;else base[dest.id]=Math.max(0,base[dest.id]+sobra)}
@@ -1118,11 +1118,11 @@ function abrirConta(id){const i=itensTudo(mes).find(x=>x.id===id);if(!i)return;c
 function marcar(id,ex,k=mes){S.marcas[k]=S.marcas[k]||{};const i=itensTudo(k).find(x=>x.id===id)||pendentes(addM(k,1)).find(x=>x.id===id&&x.orig===k);const ja=S.marcas[k][id];
   const m={valor:i?i.valor:0,data:hojeISO,...(ja||{}),...(ex||{}),por:S.familia.eu,em:Date.now()};
   const dref=i&&(i.src==='div'?i.ref:i.div),d=dref&&S.dividas.find(x=>x.id===dref);
-  if(d){if(!ja&&+d.saldo>0){m.antes=d.saldo;d.saldo=Math.max(0,Math.round(((+d.saldo)*(1+(+d.juros||0)/100)-m.valor)*100)/100);if(!(+d.saldo>0))d.quitadaEm=k}
-    else if(ja&&ja.antes!=null&&+m.valor!==+ja.valor){d.saldo=Math.max(0,Math.round(((+d.saldo)-(+m.valor-(+ja.valor||0)))*100)/100);if(+d.saldo>0)delete d.quitadaEm;else d.quitadaEm=k}}
+  if(d){if(!ja&&+d.saldo>0){m.antes=d.saldo;m.dv=i.divV!=null?Math.min(+i.divV,+m.valor):+m.valor;d.saldo=Math.max(0,Math.round(((+d.saldo)*(1+(+d.juros||0)/100)-m.dv)*100)/100);if(!(+d.saldo>0))d.quitadaEm=k}
+    else if(ja&&ja.antes!=null&&+m.valor!==+ja.valor){const dv=i.divV!=null?Math.min(+i.divV,+m.valor):+m.valor,dv0=ja.dv!=null?+ja.dv:(+ja.valor||0);m.dv=dv;d.saldo=Math.max(0,Math.round(((+d.saldo)-(dv-dv0))*100)/100);if(+d.saldo>0)delete d.quitadaEm;else d.quitadaEm=k}}
   if(S.marcasX&&S.marcasX[k])delete S.marcasX[k][id];
   S.marcas[k][id]=m;if(i&&i.liga&&!ja){const f=itensTudo(k).find(x=>x.chave===i.liga&&x.conta!=='pj');if(f&&!S.marcas[k][f.id])S.marcas[k][f.id]={valor:m.valor,data:m.data,por:S.familia.eu,em:Date.now(),de:'pj'}}save();render()}
-function desmarcar(id,k=mes){const m=marca(k,id);if(!m)return;confirmar('Desmarcar?'+(m.por&&S.familia.pessoas.length>1?`<br><span class="mut" style="font-family:Inter;font-size:16px;font-weight:400">Foi marcado por ${esc(nomeP(m.por))}.</span>`:''),()=>{const i=itensTudo(k).find(x=>x.id===id);const dref=i&&(i.src==='div'?i.ref:i.div),d=dref&&S.dividas.find(x=>x.id===dref);if(d&&m.antes!=null){d.saldo=Math.round(((+d.saldo)+(+m.valor||0))/(1+(+d.juros||0)/100)*100)/100;if(+d.saldo>0)delete d.quitadaEm}delete S.marcas[k][id];S.marcasX=S.marcasX||{};(S.marcasX[k]=S.marcasX[k]||{})[id]=Date.now();save();render()},'Desmarcar')}
+function desmarcar(id,k=mes){const m=marca(k,id);if(!m)return;confirmar('Desmarcar?'+(m.por&&S.familia.pessoas.length>1?`<br><span class="mut" style="font-family:Inter;font-size:16px;font-weight:400">Foi marcado por ${esc(nomeP(m.por))}.</span>`:''),()=>{const i=itensTudo(k).find(x=>x.id===id);const dref=i&&(i.src==='div'?i.ref:i.div),d=dref&&S.dividas.find(x=>x.id===dref);if(d&&m.antes!=null){d.saldo=Math.round(((+d.saldo)+(m.dv!=null?+m.dv:(+m.valor||0)))/(1+(+d.juros||0)/100)*100)/100;if(+d.saldo>0)delete d.quitadaEm}delete S.marcas[k][id];S.marcasX=S.marcasX||{};(S.marcasX[k]=S.marcasX[k]||{})[id]=Date.now();save();render()},'Desmarcar')}
 /* conta que ficou de um mês anterior: pagar agora (com juros, se teve) ou dizer que já tinha pago no mês certo */
 function pendente(pk){const ix=pk.indexOf('|'),orig=pk.slice(0,ix),id=pk.slice(ix+1);const i=itensDoMes(orig).find(x=>x.id===id);if(!i)return;const m=marca(orig,id),ent=i.tipo==='entrada';
   if(m&&m.pagoEm===mes){desmarcar(id,orig);return}
