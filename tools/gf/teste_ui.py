@@ -65,7 +65,7 @@ with sync_playwright() as p:
         pg.fill("#cvN", "Bia"); pg.keyboard.press("Enter"); pg.wait_for_timeout(200)
         t(f"{w} Enter avança", "vai usar sozinho" in pg.inner_text("#cvF"))
         foto(pg, f"conv_modo{w}"); larg(pg, f"{w} pergunta modo")
-        pg.click('[data-mo="eu"]'); pg.click("#cvOk"); pg.wait_for_timeout(150)
+        pg.click('[data-mo="eu"]'); pg.click("#cvOk"); pg.wait_for_timeout(150); pg.click('[data-te="0"]'); pg.wait_for_timeout(150)
         pg.click('[data-ea="0"]'); pg.fill('[data-ev="0"]', "6000"); pg.fill('[data-ed="0"]', "5")
         foto(pg, f"conv_entradas{w}"); larg(pg, f"{w} pergunta entradas")
         pg.locator('[data-ev="0"]').press("Enter"); pg.wait_for_timeout(200)
