@@ -1253,7 +1253,7 @@ function anual(ser){const A={};ser.forEach(m=>{const y=m.k.slice(0,4);const a=A[
 /* --- Plano --- */
 const HZ={'5':5,'10':10,'15':15};
 const projCache={};function proj(n){return projetar(S,curKey,n*12)}
-window.gfTeste={relatorio:a=>relatorioAno(a),anual:n=>anual(proj(n||16)).map(a=>({ano:a.ano,tot:Math.round(a.tot)})),itens:()=>S?S.itens.length:0,fonte:()=>S&&S.fonte};
+window.gfTeste={relatorio:a=>relatorioAno(a),anual:n=>anual(proj(n||16)).map(a=>({ano:a.ano,tot:Math.round(a.tot),livres:Math.round(a.livres),prev:Math.round(a.prev),imoveis:Math.round(a.imoveis),carros:Math.round(a.carros),outros:Math.round(a.outros),dividas:Math.round(a.dividas),ent:Math.round(a.ent),sai:Math.round(a.sai),rend:Math.round(a.rend),ir:Math.round(a.ir||0)})),itens:()=>S?S.itens.length:0,fonte:()=>S&&S.fonte};
 function patHoje(){const B=S.bens.reduce((a,b)=>a+(+b.valor||0),0),D=S.dividas.reduce((a,d)=>a+(+d.saldo||0),0);return B-D}
 function serie(n){const p=proj(Math.ceil(n/12));let r0=patHoje();return p.slice(0,n).map(m=>({k:m.k,ent:m.ent,sai:m.sai,guard:Math.max(0,m.sobra),acum:m.tot,per:m.tot-r0}))}
 const taxaTxt=b=>{const t=(b.taxas||[]).filter(x=>+x.am||x.am===0);if(!t.length)return ['imovel','carro'].includes(b.tipo)?'sem valorização':'sem rendimento';const aa=['imovel','carro'].includes(b.tipo);return t.map((x,i)=>(i?'depois ':'')+(aa?fmtIn(Math.round((Math.pow(1+x.am/100,12)-1)*1000)/10)+'% ao ano':fmtIn(Math.round(x.am*1000)/1000)+'% ao mês')+(x.de?' desde '+curto(x.de):'')).join(', ')};
