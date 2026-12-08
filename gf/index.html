@@ -454,7 +454,7 @@ window.gfLeitorLocal=gfLeitorLocal;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="08/12/2026 01:00";
+window.GF_WEB=true;window.GF_VERSAO="08/12/2026 07:00";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -1658,7 +1658,7 @@ function relatorioAno(ano){ano=ano||relAno();const ini0=curKey<ano+'-01'?curKey:
 +`${vazio(nc)}<tr class="sec"><td class="n" colspan="${nc}">2 · Família (pessoa física)</td></tr>`}
   const p1=`<table class="m">${head}${head2}${pjH}<tr class="sec"><td class="n" colspan="${nc}">Entradas</td></tr>${ent.map(l=>linha(l.nome,l,'d')).join('')}${linha('Total de entradas',tE,'tt')}
     <tr class="sec"><td class="n" colspan="${nc}">Saídas</td></tr>${blocoSai}${(o=>o.v.some(x=>Math.abs(x)>=0.5)||o.h.some(x=>Math.abs(x)>=0.5))(jur)?linha('Juros',jur,'g'):''}${linha('Total de saídas',tS,'tt')}${linha('Saldo do mês',sal,'sal')}
-    <tr class="sec"><td class="n" colspan="${nc}">Conta corrente</td></tr>${linha('Aplicado (guardar)',apl,'d')}${linha('Resgatado dos investimentos',rsg,'d')}${linha('Saldo em conta',cta,'tt')}
+    <tr class="sec"><td class="n" colspan="${nc}">Conta corrente</td></tr>${linha('Aplicado (guardar)',apl,'d')}${(o=>o.v.some(x=>Math.abs(x)>=0.5)||o.h.some(x=>Math.abs(x)>=0.5))(rsg)?linha('Resgatado dos investimentos',rsg,'d'):''}${linha('Saldo em conta',cta,'tt')}
     ${(S.bens||[]).length&&inv.v.some(x=>!isNaN(x))?linha('Investimentos (estimado)',inv,'inv')+linha(TJ?'Patrimônio total, com a empresa (estimado)':'Patrimônio total (estimado)',pat,'inv'):''}</table>`;
   /* página de investimentos: ano a ano, até o último ano redondo (2030, 2035, 2040…) */
   const lim=Math.max(ano,Math.floor(anoMax/5)*5),HZ=[2030,2035,2040,2045,2050];
@@ -1685,7 +1685,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 tr.tt td{font-weight:700;border-top:.8px solid #13254a}tr.sal td{font-weight:700;background:#eef3ea;color:#1f5e37}tr.inv td{font-weight:700;background:#eaf0fa;color:#13254a}td.t,th.t{font-weight:700;background:#faf7ef}th.t{background:#0d1b38}td.h,th.h{background:#f6f1e3;font-weight:600}th.h{background:#7a5c14;color:#fff}
 .a th,.a td{padding:1.4px 3px;font-size:7pt}.nota{color:#5b6274;margin-top:3px;font-size:6pt}.pb{page-break-before:always}tr.esp td{height:16px;border:0;background:none}`;
   const topo=`<div class="top"><h1>${esc(casa())} · ${ano} mês a mês e os próximos anos</h1><span>Essencial · Governança Financeira · gerado em ${hoje.toLocaleDateString('pt-BR')} · versão de ${versao()}</span></div>`;
-  const nota=`<p class="nota">Meses em cinza: realizado (só o que foi marcado como pago ou recebido); demais: previsto.${M[0]<ano+'-01'?` ${curto(M[0])} aparece como mês de partida, fora do total de ${ano}.`:''} ${YC.join(', ')}: total de cada ano (jan a dez). Saldo em conta: começa no colchão de ${brl(colchao)}; o que sobra vai para os investimentos (guardar) e, nos meses previstos, falta é coberta por resgate${temInv?'':' (sem investimentos, a conta fica negativa e paga juros do limite)'}. Juros: o que foi pago a mais em contas atrasadas e, nos meses previstos, ${fmtIn(TXL)}% ao mês sobre a conta negativa (teto do cheque especial). ${(S.bens||[]).length?'Investimentos e patrimônio: valor bruto no fim do mês ou do ano, estimado pelas premissas do plano (detalhe na página 2). ':''}Valores nominais; nomes e valores como foram cadastrados.</p>`;
+  const nota=`<p class="nota">Cinza: realizado (marcado como pago ou recebido); demais: previsto.${M[0]<ano+'-01'?` ${curto(M[0])} é o mês de partida, fora do total de ${ano}.`:''} A sobra vai para os investimentos; falta é coberta por resgate${temInv?'':' (sem investimentos, paga juros do limite)'}. ${(S.bens||[]).length?'Investimentos e patrimônio: valor bruto estimado (página 2). ':''}Valores nominais.</p>`;
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(casa())} · plano ${ano}</title><style>${css}</style></head><body>${topo}${p1}${nota}${pInv}</body></html>`}
 
 /* ================= eventos ================= */

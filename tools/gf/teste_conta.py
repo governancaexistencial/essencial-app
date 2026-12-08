@@ -49,7 +49,7 @@ with sync_playwright() as p:
         t(f"{w} colchão salvo", ls(pg).get("colchao") == 5000)
         # PDF do ano
         html = pg.evaluate("gfTeste.relatorio()")
-        for x in ("Saldo em conta", "Juros", "Aplicado (guardar)", "Resgatado dos investimentos", "bruto", "imposto de renda não foi descontado"):
+        for x in ("Saldo em conta", "Juros", "Aplicado (guardar)", "bruto", "imposto de renda não foi descontado"):
             t(f"{w} PDF tem: {x}", x in html)
         t(f"{w} PDF sem IR estimado", "IR se sacar" not in html and "depois do IR" not in html)
         t(f"{w} PDF com 4 anos nas colunas (2027 a 2030)", all(f">{y}</th>" in html for y in (2027, 2028, 2029, 2030)))
