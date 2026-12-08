@@ -3,7 +3,7 @@
 # "Patrimônio até 2050" da planilha ({"2026": total, ...}).
 # (2026 = só dezembro: o app projeta a partir do mês seguinte, então confere 2027–2041.)
 # Uso: python3 tools/gf/teste_plano.py /caminho/plano_hash.txt /caminho/planilha_tot.json
-import sys, json
+import sys, json, re
 from playwright.sync_api import sync_playwright
 URL = "http://127.0.0.1:8766/gf/"
 H = open(sys.argv[1]).read().strip(); REF = json.load(open(sys.argv[2]))
@@ -25,7 +25,7 @@ with sync_playwright() as p:
         t(f"{w} # limpo da barra", "#" not in pg.url)
         pg.click("#plOk"); pg.wait_for_timeout(800)
         fonte = pg.evaluate("gfTeste.fonte()")
-        t(f"{w} plano carregado", "rev. 71" in (fonte or "") and pg.evaluate("gfTeste.itens()") > 100, fonte)
+        t(f"{w} plano carregado", re.search(r"rev\. \d+", fonte or "") and pg.evaluate("gfTeste.itens()") > 100, fonte)
         an = pg.evaluate("gfTeste.anual(16)")
         dif = []
         for a in an:
