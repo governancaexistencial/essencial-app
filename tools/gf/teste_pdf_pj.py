@@ -33,24 +33,24 @@ with sync_playwright() as p:
     t("empresa vem antes da família", iE < iF)
     meses = ['2026-12'] + ['2027-%02d' % m for m in range(1, 13)]
     q = pg.evaluate("""ks=>ks.map(k=>{const L=itensTudo(k).filter(i=>i.conta==='pj');const s=c=>Math.round(L.filter(i=>catPJ(i)===c).reduce((a,i)=>a+(+i.valor||0),0));return [s('fat'),s('ret'),k]})""", meses)
-    fundo = pg.evaluate("""ks=>{let a=0;const o=[];for(let k='2026-12';k<=ks[ks.length-1];k=(m=>{let [y,mm]=m.split('-').map(Number);mm++;if(mm>12){mm=1;y++}return y+'-'+String(mm).padStart(2,'0')})(k)){itensTudo(k).filter(i=>i.conta==='pj').forEach(i=>{const c=catPJ(i);if(c==='apl')a+=+i.valor;if(c==='rsg')a-=+i.valor});if(ks.includes(k))o.push(Math.round(resumoPJ(k).fimPrev+a))}return o}""", meses)
+    fundo = pg.evaluate("""ks=>{let a=0;const o=[];for(let k='2026-12';k<=ks[ks.length-1];k=(m=>{let [y,mm]=m.split('-').map(Number);mm++;if(mm>12){mm=1;y++}return y+'-'+String(mm).padStart(2,'0')})(k)){itensTudo(k).filter(i=>i.conta==='pj').forEach(i=>{const c=catPJ(i);if(c==='apl')a+=+i.valor;if(c==='rsg')a-=+i.valor});if(ks.includes(k)){const nx=k.slice(5)==='12'?(+k.slice(0,4)+1)+'-01':k.slice(0,5)+String(+k.slice(5)+1).padStart(2,'0');const das=itensTudo(nx).filter(i=>i.conta==='pj'&&catPJ(i)==='imp'&&/anterior/i.test(i.nome)).reduce((s,i)=>s+(+i.valor||0),0);o.push(Math.round(resumoPJ(k).fimPrev+a-das))}}return o}""", meses)
     q = [[x[0], x[1], fundo[i]] for i, x in enumerate(q)]
     lin = lambda n: next(r for r in tr if r[0] == n)
     e = [num(x) for x in lin('Notas recebidas')[1:14]]
-    s = [num(x) for x in lin('Retiradas para a família (pró-labore e lucro)')[1:14]]
-    c = [num(x) for x in lin('Saldo da empresa no fim do período (conta PJ e fundo)')[1:14]]
+    s = [num(x) for x in lin('Retiradas (pró-labore e lucro)')[1:14]]
+    c = [num(x) for x in lin('Saldo final da empresa')[1:14]]
     t("notas da empresa = contas do Mês", all(abs(a[0] - (b or 0)) <= 1 for a, b in zip(q, e)), f"{q} {e}")
     t("retiradas = contas do Mês", all(abs(a[1] - (b or 0)) <= 1 for a, b in zip(q, s)), f"{s}")
-    t("saldo da conta PJ = Mês", all(abs(a[2] - (b or 0)) <= 1 for a, b in zip(q, c)), f"{c}")
-    ini = [num(x) for x in lin('Saldo da empresa no início do período')[1:14]]
-    te = [num(x) for x in lin('Total de entradas da empresa')[1:14]]
-    ts = [num(x) for x in lin('Total de saídas da empresa')[1:14]]
+    t("saldo da empresa = Mês menos o imposto da nota a pagar", all(abs(a[2] - (b or 0)) <= 1 for a, b in zip(q, c)), f"{c}")
+    ini = [num(x) for x in lin('Saldo inicial da empresa')[1:14]]
+    te = [num(x) for x in lin('Total de entradas PJ')[1:14]]
+    ts = [num(x) for x in lin('Total de saídas PJ')[1:14]]
     t("empresa fecha: fim = início + entradas − saídas", all(abs(ini[i] + te[i] - ts[i] - c[i]) <= 2 for i in range(13)), f"{ini} {te} {ts} {c}")
     t("empresa: início do mês = fim do mês anterior", all(abs(ini[i] - c[i-1]) <= 1 for i in range(1, 13)), f"{ini} {c}")
-    t("família com saldo em conta no próprio bloco", nomes.index('Saldo em conta (fim do período)') > iF)
+    t("família com saldo em conta no próprio bloco", nomes.index('Saldo em conta') > iF)
     if len(sys.argv) > 1: t("saldo da empresa nunca fica negativo", all(x >= 0 for x in c), f"{c}")
     app = pg.evaluate("ks=>ks.map(k=>Math.round(resumo(k).fim))", meses)
-    fam = [num(x) for x in lin('Saldo em conta (fim do período)')[1:14]]
+    fam = [num(x) for x in lin('Saldo em conta')[1:14]]
     t("saldo da família no PDF = Mês (sem a PJ)", all(abs(a - (b or 0)) <= 1 for a, b in zip(app, fam)), f"{app} {fam}")
     fe = [num(x) for x in lin('Total de entradas')[1:14]]
     fa = pg.evaluate("ks=>ks.map(k=>Math.round(resumo(k).ent))", meses)
