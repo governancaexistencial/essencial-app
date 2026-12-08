@@ -14,6 +14,7 @@
 - Todos os chats trabalham no mesmo ambiente. Antes de sugerir ou alterar algo: `git pull`, leia este registro e as preferências do André na memória. Não contradiga nem desfaça o que outro chat fez sem dizer por quê; se discordar, explique ao André e decida com ele.
 - Uma mudança por vez, medida com números (contador stats e formulários do Netlify) antes da próxima.
 - Netlify: no máximo 1 publicação em produção por dia (até 24/12/2026), juntando tudo e publicando à noite, com aprovação do André.
+- ATENÇÃO (07/12/2026): os créditos do Netlify acabaram (123 publicações = 1.845 de 2.000 créditos; cada publicação custa 15; o resto quase não pesa). Publicações em produção ficam paradas até o André comprar créditos; o ciclo vira em 25/12. Todo push no main sem [skip netlify] gasta 15 créditos: só 1 por noite, somando site e app, e Deploy Preview para testar.
 
 ## Registro de mudanças feitas direto no main
 
