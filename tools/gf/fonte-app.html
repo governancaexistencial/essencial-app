@@ -1351,8 +1351,14 @@ function relatorioAno(ano){ano=ano||relAno();const ini0=curKey<ano+'-01'?curKey:
   const invHoje=invB.reduce((a,b)=>a+(+b.valor||0),0),patH=(()=>{try{return patHoje()}catch(e){return NaN}})();
   const destI=invB.find(b=>b.destino)||invB.find(b=>b.tipo==='investimento')||invB[0];const BI={};invB.forEach(b=>BI[b.id]=+b.valor||0);const IV={},PT={};
   const fixoHoje=(S.bens||[]).filter(b=>['imovel','carro'].includes(b.tipo)).reduce((a,b)=>a+(+b.valor||0),0)-(S.dividas||[]).reduce((a,d)=>a+(+d.saldo||0),0);
+  /* bens que são da empresa (fundo, nota a distribuir): no patrimônio entra o saldo da empresa do bloco 1, mês a mês */
+  const ehEmp=b=>b.emp||/fundo da empresa|a distribuir/i.test(b.nome||''),compB=TJ?invB.filter(ehEmp):[],SFx={};{let s=TJ?resumoPJ(MS[0]).ini:0;MS.forEach(k=>{s+=FL[k]||0;SFx[k]=s})}
+  const usaProj=P.length&&invB.some(b=>b.destino);
   MS.forEach(k=>{if(k<curKey)return;const x=X[k];if(k>curKey)invB.forEach(b=>{BI[b.id]+=BI[b.id]*taxaEm(b,k)});if(destI){BI[destI.id]+=x.ap;BI[destI.id]=Math.max(0,BI[destI.id]-x.rs)}
-    IV[k]=invB.reduce((a,b)=>a+BI[b.id],0);const p=pm(k);const fx=p?(p.imoveis+p.carros+p.dividas):fixoHoje;PT[k]=x.conta+IV[k]+fx});
+    const p=pm(k);
+    if(usaProj&&(p||k===curKey)){const compV=p?compB.reduce((a,b)=>a+(+(p.bens||{})[b.id]||0),0):compB.reduce((a,b)=>a+(+b.valor||0),0);const fx=p?(p.imoveis+p.carros+p.dividas):fixoHoje,tot=p?p.tot:patH;
+      IV[k]=tot-fx-compV;PT[k]=tot-compV+(TJ?SFx[k]:0);return}
+    IV[k]=invB.filter(b=>!compB.includes(b)).reduce((a,b)=>a+BI[b.id],0);const fx=p?(p.imoveis+p.carros+p.dividas):fixoHoje;PT[k]=x.conta+IV[k]+fx+(TJ?SFx[k]:0)});
   const ultimo=(y,O)=>{const ks=MS.filter(k=>+k.slice(0,4)===y&&O[k]!=null);return ks.length?O[ks[ks.length-1]]:NaN};
   const inv={v:M.map(k=>IV[k]!=null?IV[k]:NaN),h:YC.map(y=>ultimo(y,IV))};
   const pat={v:M.map(k=>PT[k]!=null?PT[k]:NaN),h:YC.map(y=>ultimo(y,PT))};
@@ -1382,7 +1388,7 @@ function relatorioAno(ano){ano=ano||relAno();const ini0=curKey<ano+'-01'?curKey:
   const p1=`<table class="m">${head}${head2}${pjH}<tr class="sec"><td class="n" colspan="${nc}">Entradas</td></tr>${ent.map(l=>linha(l.nome,l,'d')).join('')}${linha('Total de entradas',tE,'tt')}
     <tr class="sec"><td class="n" colspan="${nc}">Saídas</td></tr>${blocoSai}${(o=>o.v.some(x=>Math.abs(x)>=0.5)||o.h.some(x=>Math.abs(x)>=0.5))(jur)?linha('Juros',jur,'g'):''}${linha('Total de saídas',tS,'tt')}${linha('Saldo do mês',sal,'sal')}
     <tr class="sec"><td class="n" colspan="${nc}">Conta corrente</td></tr>${linha('Aplicado (guardar)',apl,'d')}${linha('Resgatado dos investimentos',rsg,'d')}${linha('Saldo em conta',cta,'tt')}
-    ${(S.bens||[]).length&&inv.v.some(x=>!isNaN(x))?linha('Investimentos (estimado)',inv,'inv')+linha('Patrimônio total (estimado)',pat,'inv'):''}</table>`;
+    ${(S.bens||[]).length&&inv.v.some(x=>!isNaN(x))?linha('Investimentos (estimado)',inv,'inv')+linha(TJ?'Patrimônio total, com a empresa (estimado)':'Patrimônio total (estimado)',pat,'inv'):''}</table>`;
   /* página de investimentos: ano a ano, até o último ano redondo (2030, 2035, 2040…) */
   const lim=Math.max(ano,Math.floor(anoMax/5)*5),HZ=[2030,2035,2040,2045,2050];
   const anos=A.filter(a=>+a.ano>=ano&&+a.ano<=lim);
