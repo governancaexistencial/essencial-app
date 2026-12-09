@@ -60,6 +60,7 @@ with sync_playwright() as p:
         pg.click("#anoOk"); pg.wait_for_timeout(800)
         t(f"{w} PDF do ano: abre para imprimir", pg.locator("#gfPrint").count() == 1 and "mês a mês" in pg.evaluate("document.getElementById('gfPrint').contentDocument.body.innerText"))
         # usuário sem investimentos: nada inventado (sem patrimônio nem página 2) e nomes como cadastrados
+        pg.wait_for_timeout(700)  # deixa a gravação pendente terminar antes de trocar os dados por fora
         s2 = dict(S); s2["bens"] = []; s2["itens"] = S["itens"] + [{"id": "ipva", "nome": "IPVA 2027", "tipo": "saida", "grupo": "transporte", "valor": 100, "dia": "10", "inicio": "2027-01", "fim": "2027-01"}]
         pg.evaluate("s=>localStorage.setItem('essencial2',JSON.stringify(s))", s2); pg.reload(); pg.wait_for_timeout(500)
         h2 = pg.evaluate("gfTeste.relatorio()")
