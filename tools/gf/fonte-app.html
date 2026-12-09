@@ -19,7 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-
 h1,h2,h3,.serif{font-family:Literata,Georgia,serif;font-weight:600;margin:0;line-height:1.15}
 button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.gfl{padding-left:20px;margin:6px 0 12px}.gfl li{margin-bottom:6px;line-height:1.4}.gfp{background:#f3ead6;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:6px 0 4px;display:flex;flex-direction:column}.gfp b{font-family:Georgia,serif;font-size:26px;color:var(--navy)}.gfp span{font-size:13.5px;color:#5b6680}.gfav{display:block;width:100%;text-align:left;background:#f3ead6;border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 12px;font:inherit;font-size:14px;color:var(--navy);cursor:pointer}.gfav b{color:#8a6a1e}</style>
 </head>
 <body>
 <style>
@@ -334,7 +334,7 @@ async function cwConvite(papel){const {s,d}=await cwApi({acao:'convidar',id:CW.i
 function cwPapelH(){return `<label>A pessoa vai</label><div class="seg" id="cwP"><button class="on" data-cwp="edita">Ver e alterar</button><button data-cwp="ve">Só ver</button></div>`}
 const cwPapelLe=w=>{const b=w.querySelector('[data-cwp].on');return b?b.dataset.cwp:'edita'};
 const cwPapelBind=w=>w.querySelectorAll('[data-cwp]').forEach(b=>b.onclick=()=>{w.querySelectorAll('[data-cwp]').forEach(x=>x.classList.toggle('on',x===b))});
-function cwNova(){const nm=nomeP(S.familia.eu)||S.perfil.nome||'';
+function cwNova(){if(!precisa('A casa compartilhada'))return;const nm=nomeP(S.familia.eu)||S.perfil.nome||'';
   sheet(`<h2>Compartilhar esta casa</h2><p style="margin-top:0">Cada pessoa usa o próprio celular e vê as mesmas contas. O que um marca aparece para o outro.</p><label for="cwN">Seu nome nesta casa</label><input id="cwN" maxlength="30" value="${esc(nm)}">${cwPapelH()}<p class="note">As contas ficam guardadas cifradas no nosso servidor; só quem tem o link abre; nem nós conseguimos ler. Você pode remover a pessoa quando quiser.</p><p class="late" id="cwE" hidden></p><div class="acts"><button class="btn" data-x>Cancelar</button><button class="btn pri" id="cwOk">Criar o convite</button></div>`,w=>{cwPapelBind(w);
     w.querySelector('#cwOk').onclick=async()=>{const b=w.querySelector('#cwOk'),er=w.querySelector('#cwE');const nome=w.querySelector('#cwN').value.trim()||nm||'Eu';b.disabled=true;b.textContent='Criando…';er.hidden=true;
       try{const k=b64u(crypto.getRandomValues(new Uint8Array(32)));CW={id:'',k,tok:'',papel:'dono',v:0,nome,base:cwBase(S)};const c=await cwCifra(cwPayload());const {s,d}=await cwApi({acao:'criar',nome,...c});
@@ -378,6 +378,82 @@ window.gfCasa={puxar:()=>cwPuxar()};
 function cwConviteSheet(){sheet(`<h2>Convidar mais uma pessoa</h2>${cwPapelH()}<div class="acts"><button class="btn" data-x>Cancelar</button><button class="btn pri" id="cwOk3">Criar o convite</button></div>`,w=>{cwPapelBind(w);w.querySelector('#cwOk3').onclick=()=>{const p=cwPapelLe(w);w.remove();cwConvite(p)}})}
 function gfTk(e){try{if(!window.GF_WEB||navigator.webdriver)return;const d=new Date(Date.now()-3*36e5).toISOString().slice(0,10);const m=JSON.parse(localStorage.getItem('essencial2_tk')||'{}');if(m[e]===d)return;m[e]=d;localStorage.setItem('essencial2_tk',JSON.stringify(m));const go=()=>fetch('/.netlify/functions/track?e='+e,{keepalive:true}).catch(()=>{});if(document.visibilityState==='visible'&&!document.prerendering)go();else{const f=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',f);go()}};document.addEventListener('visibilitychange',f)}}catch(x){}}
 try{if(window.GF_WEB){gfTk('gf_open');const d1=localStorage.getItem('essencial2_d1'),hj=new Date(Date.now()-3*36e5).toISOString().slice(0,10);if(!d1)localStorage.setItem('essencial2_d1',hj);else if(d1!==hj&&localStorage.getItem('essencial2')&&!/"exemplo":true/.test(localStorage.getItem('essencial2')))gfTk('gf_volta')}}catch(x){}
+/* ===== Plano grátis × Completo (só na web; aprovado pelo André em 09/12/2026) =====
+   Mesmo racional do Essencial: 30 dias do Completo grátis; depois R$ 39,90 por 1 ano (pagamento único, sem renovação automática);
+   códigos de presente (AMIGOS, PILOTO27 e o VIP do mês) liberam 1 ano. Quem entra numa casa compartilhada usa o Completo da casa. */
+const GF_PRECO='R$ 39,90',GF_FUND='31/01/2027',GF_TESTE=30,GF_CONTATO='contato.governancaexistencial@gmail.com';
+const gfLicOf=e=>{e=String(e||"").trim().toLowerCase();const h=t=>{let x=2166136261;for(const c of t){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return x};const f=n=>n.toString(36).toUpperCase().padStart(7,"0").slice(-4);return f(h(e+"|ess26"))+"-"+f(h("ess26|"+e))};
+const GF_CONVITES={AMIGOS:"2026-12",PILOTO27:"2027-01"};
+const gfYm=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+const gfVip=ym=>"VIP-"+gfLicOf("vip|"+ym).slice(0,4);
+const gfHoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const gfMais=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const gfBr=iso=>iso?iso.split('-').reverse().join('/'):'';
+function gfLic(){try{const L=JSON.parse(localStorage.getItem('essencial2_lic')||'null');return L&&L.ate&&L.ch===gfLicOf((L.tipo||'')+'|'+L.ate+'|'+(L.ref||''))?L:null}catch(e){return null}}
+function gfGrava(tipo,ate,ref,extra){const L=Object.assign({tipo,ate,ref:String(ref||''),ch:gfLicOf(tipo+'|'+ate+'|'+String(ref||''))},extra||{});try{localStorage.setItem('essencial2_lic',JSON.stringify(L))}catch(e){}return L}
+function gfD1(){let d=null;try{d=localStorage.getItem('essencial2_d1')}catch(e){}if(!d){d=gfHoje();try{localStorage.setItem('essencial2_d1',d)}catch(e){}}return d}
+function gfTesteFim(){return gfMais(gfD1(),GF_TESTE-1)}
+/* estado: completo (pago ou código) · casa (entrou numa casa compartilhada) · teste · gratis */
+function gfEstado(){if(!window.GF_WEB)return{t:'completo'};const L=gfLic(),h=gfHoje();if(L&&L.ate>=h)return{t:'completo',ate:L.ate,via:L.tipo};
+  if(typeof CW!=='undefined'&&CW&&CW.papel&&CW.papel!=='dono')return{t:'casa'};
+  const fim=gfTesteFim();if(h<=fim)return{t:'teste',fim,dias:Math.round((new Date(fim+'T12:00:00')-new Date(h+'T12:00:00'))/864e5)+1,venc:L&&L.ate};return{t:'gratis',venc:L&&L.ate}}
+const temCompleto=()=>gfEstado().t!=='gratis';
+function precisa(o){if(temCompleto())return true;gfOferta(o);return false}
+function gfConvite(c){c=String(c||'').trim().toUpperCase().replace(/\s/g,'');if(!c)return null;const ym=gfYm();if(c===gfVip(ym))return{c,ok:true};
+  if(/^VIP-/.test(c)){const d=new Date();for(let k=1;k<=12;k++){const t=new Date(d.getFullYear(),d.getMonth()-k,1),y=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');if(c===gfVip(y))return{c,ok:false,lim:y}}}
+  const lim=GF_CONVITES[c];if(!lim)return null;return{c,ok:ym<=lim,lim}}
+const GF_LISTA=['Casa compartilhada: a família vê e marca as mesmas contas','Plano de 5, 10 e 15 anos e PDF do ano, mês a mês','Ler fatura do cartão, conta e extrato do banco','Propostas de economia com a conta feita','Empresa (PJ ou MEI) separada da família'];
+function gfOferta(o){try{gfTk('gf_oferta')}catch(e){}const E=gfEstado();
+  const tit=o?`${esc(o)} faz parte do Completo`:'Essencial Completo';
+  const sub=E.t==='teste'?`Você está no teste grátis do Completo: faltam ${E.dias} ${E.dias===1?'dia':'dias'} (até ${gfBr(E.fim)}).`:E.venc?`Seu Completo venceu em ${gfBr(E.venc)}. Renove para continuar com tudo.`:'O seu teste grátis de 30 dias terminou. O mês continua grátis: contas, marcar o que pagou, saldo e sobra.';
+  sheet(`<h2>${tit}</h2><p style="margin-top:0">${sub}</p><ul class="gfl">${GF_LISTA.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="gfp"><b>${GF_PRECO}</b><span>por 1 ano · preço de fundador até ${GF_FUND}</span></div>
+  <div class="acts"><button class="btn pri full" id="gfPay">Assinar com Pix ou cartão</button></div>
+  <div class="acts"><button class="btn" id="gfCod">Tenho um código</button><button class="btn" id="gfRec">Já comprei</button></div>
+  <p class="note">Pagamento único pelo Mercado Pago, vale 12 meses e não renova sozinho. Desistiu em até 7 dias? Devolvemos o valor: ${GF_CONTATO}. Seus dados continuam no seu celular.</p>
+  <div class="acts"><button class="btn ghost" data-x>Agora não</button></div>`,w=>{
+    w.querySelector('#gfPay').onclick=()=>gfAssinar(w.querySelector('#gfPay'));
+    w.querySelector('#gfCod').onclick=()=>{w.remove();gfCodigo()};
+    w.querySelector('#gfRec').onclick=()=>{w.remove();gfRecuperar()}})}
+async function gfAssinar(b){try{gfTk('gf_assinar')}catch(e){}const t=b?b.textContent:'';if(b){b.textContent='Abrindo o pagamento…';b.disabled=true}
+  try{const r=await fetch('/.netlify/functions/checkout?p=gf',{method:'POST'});const d=await r.json();if(d.url){location.href=d.url;return}}catch(e){}
+  if(b){b.textContent=t;b.disabled=false}toast('O pagamento não abriu agora. Tente de novo em instantes ou escreva para '+GF_CONTATO+'.')}
+function gfCodigo(){sheet(`<h2>Tenho um código</h2><p style="margin-top:0">Digite o código que você recebeu. Ele libera o Completo por 1 ano neste celular.</p><label for="gfC">Código</label><input id="gfC" autocapitalize="characters" autocomplete="off" maxlength="20"><div class="acts"><button class="btn pri full" id="gfCok">Liberar</button></div><div class="acts"><button class="btn ghost" data-x>Cancelar</button></div>`,w=>{
+    const go=()=>{const v=w.querySelector('#gfC').value,r=gfConvite(v);if(!r){toast('Código não encontrado. Confira as letras.');return}
+      if(!r.ok){toast('Este código valia até '+(r.lim?r.lim.split('-').reverse().join('/'):'o fim do mês')+'. Peça um código novo.');return}
+      const L=gfLic(),base=L&&L.ate>gfHoje()?L.ate:gfHoje(),ate=gfMais(base,365);gfGrava('convite',ate,r.c);try{gfTk('gf_codigo')}catch(e){}w.remove();toast('Completo liberado até '+gfBr(ate)+'.');render()};
+    w.querySelector('#gfCok').onclick=go;w.querySelector('#gfC').addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>{try{w.querySelector('#gfC').focus()}catch(x){}},60)})}
+function gfRecuperar(){sheet(`<h2>Já comprei</h2><p style="margin-top:0">Digite o e-mail usado no Mercado Pago. Conferimos a compra e liberamos o Completo neste celular.</p><label for="gfE">E-mail</label><input id="gfE" type="email" inputmode="email" autocomplete="email"><div class="acts"><button class="btn pri full" id="gfEok">Conferir</button></div><div class="acts"><button class="btn ghost" data-x>Cancelar</button></div>`,w=>{
+    w.querySelector('#gfEok').onclick=async()=>{const em=w.querySelector('#gfE').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(em)){toast('Confira o e-mail.');return}
+      const b=w.querySelector('#gfEok');b.textContent='Conferindo…';b.disabled=true;let d={};try{d=await (await fetch('/.netlify/functions/verify?email='+encodeURIComponent(em),{cache:'no-store'})).json()}catch(e){}
+      b.textContent='Conferir';b.disabled=false;
+      if(d.ok){gfGrava('compra',d.ate,d.pid,{email:em});w.remove();toast('Completo liberado até '+gfBr(d.ate)+'.');render()}
+      else if(d.status==='expirado')toast('A compra venceu em '+gfBr(d.ate)+'. Assine de novo para continuar.');
+      else toast('Não achamos compra com este e-mail. Se pagou agora, espere 1 minuto e tente de novo.')}})}
+/* volta do Mercado Pago: confere o pagamento e libera */
+async function gfVoltaPagamento(){if(!window.GF_WEB)return;let q;try{q=new URLSearchParams(location.search)}catch(e){return}const pid=q.get('payment_id')||q.get('collection_id');
+  if(q.get('assinar')==='1'){history.replaceState(null,'',location.pathname);setTimeout(()=>gfOferta(),400);return}
+  if(!pid||pid==='null'){if(q.get('mp'))history.replaceState(null,'',location.pathname);return}
+  history.replaceState(null,'',location.pathname);toast('Conferindo o seu pagamento…');
+  for(let i=0;i<40;i++){let d={};try{d=await (await fetch('/.netlify/functions/verify?payment_id='+encodeURIComponent(pid),{cache:'no-store'})).json()}catch(e){}
+    if(d.ok){gfGrava('compra',d.ate,d.pid||pid,{email:d.email||''});toast('Pagamento aprovado. Completo liberado até '+gfBr(d.ate)+'. Obrigado!');render();return}
+    if(['rejected','cancelled','expirado','nao_encontrado'].includes(d.status)){toast(d.status==='rejected'?'O pagamento não foi aprovado. Tente de novo.':'Não achamos este pagamento. Se pagou, toque em "Já comprei".');return}
+    await new Promise(r=>setTimeout(r,3000))}
+  toast('O pagamento ainda está em análise (Pix ou boleto podem demorar). Quando aprovar, toque em Mais › Meu plano › Já comprei.')}
+/* cartão "Meu plano" (Mais) */
+function gfCardPlano(){if(!window.GF_WEB)return'';const E=gfEstado();
+  const txt=E.t==='completo'?`<b>Completo até ${gfBr(E.ate)}</b><br><span class="mut">${E.via==='convite'?'Liberado por código.':'Obrigado por apoiar o projeto.'}</span>`
+    :E.t==='casa'?`<b>Completo pela casa compartilhada</b><br><span class="mut">Você usa o Completo da casa da família.</span>`
+    :E.t==='teste'?`<b>Teste grátis do Completo</b><br><span class="mut">Faltam ${E.dias} ${E.dias===1?'dia':'dias'} (até ${gfBr(E.fim)}). Depois, ${GF_PRECO} por 1 ano.</span>`
+    :`<b>Grátis</b><br><span class="mut">O mês é grátis para sempre. O Completo custa ${GF_PRECO} por 1 ano.</span>`;
+  const btn=E.t==='completo'&&E.ate>gfMais(gfHoje(),30)?'':`<button class="btn sm gold" id="gfVer">${E.t==='completo'?'Renovar':'Ver o Completo'}</button>`;
+  return `<div class="sec">Meu plano</div><div class="card gfcard"><p style="margin:0 0 10px">${txt}</p><div class="opbtns">${btn}<button class="btn sm" id="gfCod2">Tenho um código</button></div></div>`}
+/* tela bloqueada (Propostas e Plano no plano grátis) */
+function gfTrava(t,o){return topo(t,'Faz parte do Completo')+`<div class="wrap"><div class="card"><h3 style="margin-top:0">${esc(o)}</h3><p>O seu teste grátis terminou. O mês continua grátis: contas, marcar o que pagou, saldo e sobra.</p><ul class="gfl">${GF_LISTA.map(x=>`<li>${x}</li>`).join('')}</ul><div class="acts"><button class="btn pri full" id="gfVer">Ver o Completo · ${GF_PRECO} por 1 ano</button></div><div class="acts"><button class="btn" id="gfCod2">Tenho um código</button></div></div></div>`}
+/* aviso suave nos 5 últimos dias do teste */
+function gfAviso(){if(!window.GF_WEB)return'';const E=gfEstado();if(E.t!=='teste'||E.dias>5)return'';return `<button class="gfav" id="gfVer">Seu teste do Completo acaba em ${E.dias} ${E.dias===1?'dia':'dias'}. O mês continua grátis. <b>Ver o Completo ›</b></button>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#gfVer,#gfCod2');if(!b)return;e.preventDefault();e.stopPropagation();if(b.id==='gfVer')gfOferta();else gfCodigo()},true);
+addEventListener('load',()=>{try{gfVoltaPagamento()}catch(e){}});
 function saveAgora(){if(!saveT||!saveFn)return;clearTimeout(saveT);saveT=null;try{saveFn()}catch(e){}}
 addEventListener('pagehide',saveAgora);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveAgora()});
 function save(){rcLimpa();if(S&&S.itens)S.itens.forEach(i=>{if(i.grupo==='cartoes')i.grupo='dividas'});clearTimeout(saveT);saveT=setTimeout(saveFn=async()=>{saveT=null;const body=JSON.stringify(S);try{localStorage.setItem('essencial2',body)}catch(e){}if(window.GF_WEB&&CW){cwEnviar();return}if(db&&CASA){try{casaEm=Date.now();await db.doc('casas/'+CASA).set({json:body,em:casaEm,por:me||'',dev:DEV,nome:nomeP(S.familia.eu)||''});return}catch(e){toast('Não consegui salvar na casa compartilhada: ficou neste aparelho.')}}if(db&&me&&store==='conta'){try{await db.doc('data/users/'+me+'/estado').set({json:body,em:Date.now()})}catch(e){store='local';toast('Sem permissão para salvar na conta: ficou salvo neste aparelho.')}}},500)}
@@ -537,7 +613,8 @@ function render(){try{sessionStorage.setItem('essencial2_tela',JSON.stringify({t
   const SIMP=modoSimples();if(SIMP&&['inicio','op','plano'].includes(tab))tab='mes';document.querySelectorAll('.tab').forEach(b=>{b.hidden=SIMP&&['inicio','op','plano'].includes(b.dataset.t)});$('#tabs').classList.toggle('simp',SIMP);document.body.classList.toggle('simp',SIMP);
   $('#tabs').hidden=false;$('#fab').hidden=true;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===(['cont','fam'].includes(tab)?'mais':tab==='gest'?'mes':tab)));
   app.innerHTML=tab==='gest'?vGest():tab==='mais'?vMais():tab==='inicio'?vInicio():tab==='mes'?vMes():tab==='op'?vOp():tab==='plano'?vPlano():tab==='cont'?vCont():vFam();
-  if(tab==='plano')requestAnimationFrame(drawFig);
+  if(tab==='plano'&&temCompleto())requestAnimationFrame(drawFig);
+  if(tab==='mes'||tab==='inicio'){const w=app.querySelector('.wrap'),a=gfAviso();if(w&&a)w.insertAdjacentHTML('afterbegin',a)}
 }
 const casa=()=>S.perfil.casa||S.perfil.nome;
 function topo(t,msg,extraH='',right=''){return `<div class="top"><div class="brand"><button class="brandbtn" id="bHome" aria-label="Ir para o início"><span>${esc(casa())}</span><span>Governança Financeira${S&&S.perfil&&S.perfil.modo==='familia'?' da Família':''}</span></button></div><div class="hrow"><h1>${t}</h1>${right||`<button class="ask" id="fab2">${IC.chat}Falar</button>`}</div>${msg?`<div class="msg">${msg}</div>`:''}${extraH}</div>`}
@@ -595,7 +672,7 @@ function gerarEmpresa(c,desde,ps){const L=[],prox=addM(desde,1),nm=c.nome||'empr
   const so=(c.socios||[]).filter(x=>+x.pct>0),tot=so.reduce((a,x)=>a+(+x.pct),0)||100;
   so.forEach(x=>{const v=lucro*(+x.pct)/tot;if(v<1)return;L.push(I('Lucro para '+(nP(x.pid)||'o sócio'),'saida',v,c.dsDia||'20',prox,{...pj,liga:'lucro_'+x.pid}));L.push(I((nP(x.pid)||'Sócio')+' · lucro da '+nm,'entrada',v,c.dsDia||'20',prox,{chave:'lucro_'+x.pid,quem:x.pid}))});
   return L}
-function formEmpresa(){const nomes=S.familia.pessoas.map(p=>p.nome),c=S.empresa||{};const e={...c,plIx:Math.max(0,S.familia.pessoas.findIndex(p=>p.id===c.plQuem)),socios:(c.socios||[]).map(x=>({ix:S.familia.pessoas.findIndex(p=>p.id===x.pid),pct:x.pct})).filter(x=>x.ix>=0)};
+function formEmpresa(){if(!precisa('A empresa (PJ ou MEI)'))return;const nomes=S.familia.pessoas.map(p=>p.nome),c=S.empresa||{};const e={...c,plIx:Math.max(0,S.familia.pessoas.findIndex(p=>p.id===c.plQuem)),socios:(c.socios||[]).map(x=>({ix:S.familia.pessoas.findIndex(p=>p.id===x.pid),pct:x.pct})).filter(x=>x.ix>=0)};
   sheet(`<h2>Empresa</h2><p class="mut" style="margin-top:-6px">As contas da empresa mudam daqui para frente (de ${curto(curKey)} em diante). O que já foi marcado fica como está.${!S.empresa&&temPJ()?' Hoje elas vêm do plano oficial: salvar aqui troca pelas contas deste formulário.':''}</p>${formEmpresaH(e,nomes)}<div class="acts">${S.empresa?'<button class="btn del" id="eDel">Não tenho mais empresa</button>':''}<button class="btn" data-x>Cancelar</button><button class="btn pri" id="eOk">Salvar</button></div>`,w=>{
     const it=w.querySelector('#eIt');if(it)it.onchange=()=>{const l=w.querySelector('label[for="eIv"]');if(l)l.textContent=it.value==='fixo'?'Valor (R$)':'Percentual (%)'};
     const daEmp=i=>i.emp||i.conta==='pj'||i.chave;const encerra=()=>{S.itens=S.itens.filter(i=>!(daEmp(i)&&i.inicio>=curKey)).map(i=>daEmp(i)&&(!i.fim||i.fim>=curKey)?{...i,fim:addM(curKey,-1)}:i)};
@@ -778,7 +855,7 @@ function faturaCard(){const F=(S.faturas||[]).slice(-1)[0];if(!F)return '';const
 /* ===== privacidade ===== */
 function abrirPriv(){sheet(`<h2>Privacidade e seus dados</h2><ul style="padding-left:20px;margin-top:0"><li>O app não pede senha de banco e não mexe no seu dinheiro.</li><li>Seus dados ficam numa área só sua, na sua conta. Nem quem criou o app consegue ver.</li><li>Na casa compartilhada, só quem tem o código e acesso de Editor vê as contas da casa.</li><li>Faturas e extratos são lidos para sugerir as contas e não ficam guardados: só o que você confirma entra no app.</li><li>Você pode baixar uma cópia ou apagar tudo quando quiser.</li></ul><div class="acts"><button class="btn" id="pvC">Copiar meus dados</button><button class="btn del" id="pvZ">Apagar meus dados</button></div><div class="acts"><button class="btn pri full" data-x>Fechar</button></div>`,w=>{w.querySelector('#pvC').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast('Cópia copiada.'),()=>toast('Não consegui copiar neste aparelho.'))};w.querySelector('#pvZ').onclick=()=>{w.remove();document.getElementById('bZeraH').click()}})}
 
-function vMais(){const SIMP=modoSimples();let h=topo('Mais','Contatos, família e ajustes')+'<div class="wrap"><div class="card">';
+function vMais(){const SIMP=modoSimples();let h=topo('Mais','Contatos, família e ajustes')+'<div class="wrap">'+gfCardPlano()+'<div class="card">';
   h+=`<button class="lrow" data-go="gest"><span class="t"><b style="font-weight:600">Gestão de contas</b><br><span class="mut" style="font-size:12.5px">Incluir, alterar, excluir, grupos e lixeira</span></span></button>`;
   if(SIMP)h+=`<button class="lrow" id="bIni"><span class="t"><b style="font-weight:600">Saldo da conta no começo do mês</b><br><span class="mut" style="font-size:12.5px">Hoje: ${brl(resumo(mes).ini)} · toque para ajustar</span></span></button>`;
   h+=`<button class="lrow" id="bEmp"><span class="t"><b style="font-weight:600">Empresa (PJ ou MEI)</b><br><span class="mut" style="font-size:12.5px">${S.empresa||temPJ()?esc(S.perfil.empresa||'Empresa')+' · nota, imposto, contador e lucro':'Tem empresa? Monte as contas dela'}</span></span></button>`;
@@ -875,7 +952,7 @@ const ehAntigo=i=>!!i.antigo||/passivo antigo/i.test(i.nome||'');
 function topGastos(k,n=5){const r=resumo(k);const gs=gruposAt().filter(g=>!['entradas','guardar'].includes(g[0])).map(([g,nm])=>[nm,r.L.filter(i=>i.grupo===g&&i.tipo==='saida'&&!ehAntigo(i)).reduce((a,i)=>{const m=marca(k,i.id);return a+(m&&m.valor!=null?+m.valor:+i.valor||0)},0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);const tot=gs.reduce((a,x)=>a+x[1],0);const ant=r.L.filter(i=>i.tipo==='saida'&&ehAntigo(i)).reduce((a,i)=>{const m=marca(k,i.id);return a+(m&&m.valor!=null?+m.valor:+i.valor||0)},0);return {gs:gs.slice(0,n),tot,top:gs.slice(0,n).reduce((a,x)=>a+x[1],0),ant}}
 function gastosCard(k,titulo){const g=topGastos(k);if(!g.gs.length)return '';const mx=g.gs[0][1];return `<div class="card pad"><b>${titulo}</b><div class="mut" style="font-size:12.5px;margin:2px 0 4px">Gasto do mês: ${brl(g.tot)}${g.gs.length>1?` · os ${g.gs.length} maiores são ${Math.round(g.top/g.tot*100)}% disso`:''}</div>${g.gs.map(([n,v])=>`<div class="hb"><span class="hbn">${esc(n)}</span><span class="hbb"><i style="width:${Math.max(3,Math.round(v/mx*100))}%"></i></span><span class="hbp">${Math.round(v/g.tot*100)}%</span><span class="hbv">${brl(v)}</span></div>`).join('')}${g.ant>0?`<div class="row" style="margin-top:8px;border-top:1px solid var(--line);padding-top:8px"><span>Gasto do mês</span><b class="val">${brl(g.tot)}</b></div><div class="row"><span>+ Passivo antigo dos cartões</span><b class="val">${brl(g.ant)}</b></div><div class="row"><span><b>= Sai no mês (igual ao topo)</b></span><b class="val">${brl(g.tot+g.ant)}</b></div>`:''}</div>`}
 function ecoTotal(L){const g={};let s=0;L.forEach(o=>{if(!(o.eco>0))return;if(o.alt){g[o.alt]=Math.max(g[o.alt]||0,o.eco)}else s+=o.eco});return s+Object.values(g).reduce((a,b)=>a+b,0)}
-function vOp(){
+function vOp(){if(!temCompleto())return gfTrava('Propostas','Propostas de economia');
   const ops=oportunidades(),ab=ops.filter(o=>!o.feita&&!o.nao),eco=ecoTotal(ab),feitas=ops.filter(o=>o.feita),ecoF=Object.values(S.ops.feitas).reduce((a,f)=>a+(+f.eco||0),0);
   let h=topo('Propostas',eco>0?`Proposta: pagar <b>${brl(eco)} a menos por mês</b>`:'Nenhuma proposta com economia calculada ainda')+'<div class="wrap">';
   {const cpl=[!S.perfil.operadora&&['op','Operadora de celular','planos e apps que já vêm inclusos'],!S.assinaturas.length&&['ass','Assinaturas','streaming, música, apps, academia'],!S.dividas.length&&['div','Dívidas e financiamentos','juros mais baixos e ordem para quitar'],!S.cartoes.length&&!(S.bancos||[]).length&&['banco','Cartões e banco','anuidade e pacote de tarifas'],!S.bens.length&&['bem','Dinheiro guardado e bens','quanto rende e patrimônio no Plano']].filter(Boolean);
@@ -1004,7 +1081,7 @@ function serie(n){const p=proj(Math.ceil(n/12));let r0=patHoje();return p.slice(
 const taxaTxt=b=>{const t=(b.taxas||[]).filter(x=>+x.am||x.am===0);if(!t.length)return ['imovel','carro'].includes(b.tipo)?'sem valorização':'sem rendimento';const aa=['imovel','carro'].includes(b.tipo);return t.map((x,i)=>(i?'depois ':'')+(aa?fmtIn(Math.round((Math.pow(1+x.am/100,12)-1)*1000)/10)+'% ao ano':fmtIn(Math.round(x.am*1000)/1000)+'% ao mês')+(x.de?' desde '+curto(x.de):'')).join(', ')};
 function premissasTxt(){const L=S.bens.filter(b=>(b.taxas||[]).length).map(b=>`${b.nome}: ${taxaTxt(b)}${b.ir&&+b.ir.pct?` (IR ${fmtIn(b.ir.pct)}% ${b.ir.tipo==='saldo'?'do saldo':'do rendimento'} no resgate)`:''}`);const P=S.premissas||{};if(P.infl&&P.infl.ativo)L.push(`custos corrigidos em ${fmtIn(P.infl.aa)}% ao ano desde ${P.infl.desde.slice(0,4)}`);return L.length?'Premissas: '+L.join('; ')+'.':'Sem premissa de rendimento: os bens ficam com o valor de hoje.'}
 function inflLinha(ano){const P=S.premissas||{},aa=+(P.inflLinha||0);if(!aa)return '';const n=+ano-+curKey.slice(0,4);return `Efeito da inflação (${fmtIn(aa)}% ao ano, premissa): R$ 1 de hoje equivale a cerca de R$ ${fmtIn(Math.round(Math.pow(1+aa/100,n)*100)/100)} em ${ano}.`}
-function vPlano(){
+function vPlano(){if(!temCompleto())return gfTrava('Plano','Plano de 5, 10 e 15 anos');
   const e=etapa();let h=topo('Plano',`Etapa ${e} de 4: <b>${ETAPAS[e-1][0]}</b>`,`<div class="seg seg5" style="margin-top:12px">${[['mes','Mês'],['ano','Ano'],['5','5 anos'],['10','10 anos'],['15','15 anos']].map(([v,l])=>`<button data-pv="${v}" class="${pv===v?'on':''}" style="background:${pv===v?'#f3ead2':'transparent'};color:${pv===v?'#13254a':'#fff'};border-color:${pv===v?'#c9a24c':'#6d7a98'}">${l}</button>`).join('')}</div>`)+'<div class="wrap">';
   h+=`<div class="acts" style="margin-top:0"><button class="btn gold full" id="bOne">Resumo em 1 página</button></div>`;
   h+=`<div class="card">${ETAPAS.map((x,i)=>`<div class="step ${i+1<e?'done':i+1===e?'cur':''}"><span class="n">${i+1<e?'✓':i+1}</span><span><b>${x[0]}</b><br><span class="mut">${x[1]}</span></span></div>`).join('')}</div>`;
@@ -1211,7 +1288,7 @@ function fecharMes(){const r=resumo(mes),f=S.fechados[mes],ab=r.L.filter(i=>{con
     const re=w.querySelector('#fRe');if(re)re.onclick=()=>{delete S.fechados[mes];save();w.remove();render()}})}
 
 /* ================= upload (opcional) ================= */
-function abrirUpload(){if(!sample){sheet('<h2>Subir fatura ou extrato</h2><p>Aqui o Claude lê a fatura ou o extrato e sugere contas, assinaturas e dívidas. Neste acesso a leitura não está disponível: abra o app pelo Claude, ou coloque tudo pela conversa.</p><div class="acts"><button class="btn pri" data-x>Entendi</button></div>');return}
+function abrirUpload(){if(!precisa('Ler fatura e extrato'))return;if(!sample){sheet('<h2>Subir fatura ou extrato</h2><p>Aqui o Claude lê a fatura ou o extrato e sugere contas, assinaturas e dívidas. Neste acesso a leitura não está disponível: abra o app pelo Claude, ou coloque tudo pela conversa.</p><div class="acts"><button class="btn pri" data-x>Entendi</button></div>');return}
   sheet(`<h2>Subir fatura ou extrato</h2><p style="margin-top:0">O Claude lê e sugere as contas fixas, as assinaturas e as parcelas. Você confere e escolhe o que entra.</p><p class="mut">Foto (JPG ou PNG), PDF, CSV ou OFX. Pode cobrir o número do cartão e o CPF: não fazem falta.</p><div class="acts"><button class="btn pri full" id="uPick">Escolher arquivo</button></div><div class="acts"><button class="btn ghost" data-x>Cancelar</button></div>`,w=>{w.querySelector('#uPick').onclick=()=>{w.remove();const f=$('#fileIn');f.value='';f.click()}})}
 /* PDF → texto linha a linha (como o Essencial lê), com senha se o banco protegeu o arquivo */
 function pedeSenha(errada){return new Promise(res=>{const w=sheet(`<h2>Este PDF tem senha</h2><p style="margin-top:0">${errada?'Senha incorreta. Tente de novo.':'Muitos bancos usam os primeiros dígitos do CPF.'} A senha fica só neste celular.</p><input id="pwI" type="password" inputmode="numeric" autocomplete="off" enterkeyhint="go"><div class="acts"><button class="btn" id="pwC">Cancelar</button><button class="btn pri" id="pwO">Abrir</button></div>`,x=>{const i=x.querySelector('#pwI');setTimeout(()=>i.focus(),50);const fim=v=>{x.remove();res(v)};x.querySelector('#pwO').onclick=()=>fim(i.value);x.querySelector('#pwC').onclick=()=>fim(null);i.onkeydown=e=>{if(e.key==='Enter')fim(i.value)}});w.onclick=null})}
@@ -1329,7 +1406,7 @@ function exemplo(){const s=novo();s.exemplo=true;s.perfil={nome:'Ana',casa:'Fam�
 
 /* ===== PDF do ano: mês a mês como na planilha (entradas e saídas linha a linha, saldo, investimentos) + 15 anos ===== */
 function taxaLimite(){const d=(S.dividas||[]).find(x=>x.tipo==='cheque'&&+x.juros>0);return d?+d.juros:8}
-function abrirAno(){const ano=relAno();let html='';try{html=relatorioAno(ano)}catch(e){toast('Não consegui montar o PDF do ano.');return}
+function abrirAno(){if(!precisa('O PDF do ano'))return;const ano=relAno();let html='';try{html=relatorioAno(ano)}catch(e){toast('Não consegui montar o PDF do ano.');return}
   sheet(`<h2>PDF do ano ${ano}</h2><p style="margin-top:0">Mês a mês, como a planilha: entradas, saídas linha a linha, saldo em conta, investimentos e os próximos anos.</p><p class="note">Na tela que abrir, escolha "Salvar como PDF". No iPhone, toque em Compartilhar e depois em Imprimir.</p><div class="acts"><button class="btn" data-x>Fechar</button><button class="btn pri" id="anoOk">Abrir o PDF</button></div>`,w=>{w.querySelector('#anoOk').onclick=()=>{gfTk('gf_pdf');w.remove();imprimirHtml(html)}})}
 function abrirAba(html){try{const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));const w=window.open(u,'_blank');if(!w)toast('Permita abrir janelas para ver o PDF.')}catch(e){toast('Não consegui abrir o PDF.')}}
 function imprimirHtml(html){try{const f=document.createElement('iframe');f.id='gfPrint';f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);const d=f.contentDocument;d.open();d.write(html);d.close();

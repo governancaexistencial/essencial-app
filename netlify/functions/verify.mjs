@@ -6,7 +6,7 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 
 const isOurs = (p) => {
   const items = (p.additional_info && p.additional_info.items) || [];
-  return items.some((i) => i.id === ITEM) || /essencial/i.test(String(p.description || ""));
+  return items.some((i) => i.id === ITEM || i.id === "essencial-gf-completo-1ano") || /essencial/i.test(String(p.description || ""));
 };
 const ours = (p) => !!p && p.status === "approved" && Number(p.transaction_amount) >= MIN - 0.001 && isOurs(p);
 const dateOf = (p) => Date.parse(p.date_approved || p.date_created || "") || Date.now();

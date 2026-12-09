@@ -1,7 +1,7 @@
 // Contador anônimo do Essencial: só números por dia e por evento.
 // Não guarda IP, nome, e-mail, aparelho nem nada da fatura.
 import { getStore } from "@netlify/blobs";
-const OK = new Set(["open", "demo", "doc", "manual", "plano", "clique_compra", "compra", "convite", "site", "site_app", "util_sim", "util_nao", "anuncio", "p_chip", "p_rev", "tela2", "tela3", "tela5", "imersao_v", "imersao_int", "imersao_ok", "imersao_res", "diag_v", "diag_ini", "diag_res", "diag_pdf", "linkedin", "pilar", "gf_open", "gf_volta", "gf_ini", "gf_ex", "gf_up", "gf_fim", "gf_marca", "gf_pdf"]);
+const OK = new Set(["open", "demo", "doc", "manual", "plano", "clique_compra", "compra", "convite", "site", "site_app", "util_sim", "util_nao", "anuncio", "p_chip", "p_rev", "tela2", "tela3", "tela5", "imersao_v", "imersao_int", "imersao_ok", "imersao_res", "diag_v", "diag_ini", "diag_res", "diag_pdf", "linkedin", "pilar", "gf_open", "gf_volta", "gf_ini", "gf_ex", "gf_up", "gf_fim", "gf_marca", "gf_pdf", "gf_oferta", "gf_assinar", "gf_codigo"]);
 const H = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
 export default async (req) => {
   const u = new URL(req.url);
