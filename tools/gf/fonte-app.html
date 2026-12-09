@@ -479,7 +479,7 @@ function sugLinha(onde,k){const n=String(onde||'').normalize('NFD').replace(/[̀
   const w=L.find(i=>{const a=nz(i.nome);return a.length>2&&(n.includes(a)||a.split(/\s+/).some(x=>x.length>3&&n.includes(x)))});if(w)return w.id;
   for(const [a,b] of D)if(a.test(n)){const x=L.find(i=>b.test(nz(i.nome)));if(x)return x.id}return ''}
 function cartoesBloco(k){const C=S.cartoes||[];
-  if(!C.length)return modoSimples()?'':`<button class="gestb" id="fatAdd"><span>💳 Cartões de crédito</span><span class="mut">cadastrar para lançar gastos ›</span></button>`;
+  if(!C.length)return modoSimples()?'':`<button class="gestb" id="fatAdd"><span>💳 Cartões</span><span class="mut">lançar gastos ›</span></button>`;
   const fl=kk=>{const o={};itensTudo(kk).forEach(i=>{if(i.src==='fat')o[i.ref]=i});return o},F0=fl(k),F1=fl(addM(k,1));
   const G=(S.gastosC||[]).filter(g=>g.data&&g.data.slice(0,7)===k).sort((a,b)=>a.data<b.data?-1:1);
   const rows=C.map(c=>{const a=F0[c.id],b=F1[c.id],dv=x=>String(+c.venc||0).padStart(2,'0')+'/'+x.slice(5,7);return `<div class="fat"><button class="ft" data-fated="${esc(c.id)}"><b>${esc(c.banco)}</b><span class="mut">${c.fecha?'fecha dia '+String(c.fecha).padStart(2,'0'):'<b style="color:var(--warn)">coloque o dia de fechamento</b>'}${c.venc?' · vence dia '+String(c.venc).padStart(2,'0'):''}</span></button><div class="fv"><span class="mut">vence ${c.venc?dv(k):curto(k)}</span><b>${brl(a?a.valor:0)}</b><span class="mut">próxima ${c.venc?dv(addM(k,1)):curto(addM(k,1))}: ${brl(b?b.valor:0)}</span></div></div>`}).join('');
@@ -852,6 +852,7 @@ function bindConv(t){const D=ob.d,s=STEPS[ob.i];
   if(t.id==='cvV'){lerConv();if(ob.i===0){ob=null}else{ob.i--;ob.volta=true}render();return true}
   if(t.id==='cvS'){ob.i++;render();window.scrollTo(0,0);return true}
   if(t.id==='cvOk'){lerConv();if(s==='nome'&&!D.nome){const e=$('#cvE');e.textContent='Coloque seu nome para continuar.';e.hidden=false;return true}ob.i++;render();window.scrollTo(0,0);return true}
+  if(t.dataset.modo){D.modoApp=t.dataset.modo;render();return}
   if(t.id==='cvFim'){gfTk('gf_fim');S=montar(D);setModo(D.modoApp||'simples');aplicaSaldoHoje(D);save();ob=null;tab='mes';mes=curKey;render();window.scrollTo(0,0);toast('Pronto. Quando pagar ou receber, toque no círculo.');return true}
   const d=t.dataset,re=()=>{render();return true};
   if(d.mo){lerConv();D.modo=d.mo;return re()}

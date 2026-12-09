@@ -30,7 +30,9 @@ with sync_playwright() as p:
         if pg.locator('#cvFim').count():break
         if pg.locator('#cvSal').count(): pg.fill('#cvSal','3.000');shot(pg,'9. Saldo de hoje');pg.click('#cvOk');pg.wait_for_timeout(250);continue
         pg.click("#cvS" if pg.locator("#cvS").count() else "#cvOk");pg.wait_for_timeout(250)
+    pg.click('[data-modo="completo"]');pg.wait_for_timeout(200);t('escolher Completo no fim das perguntas funciona','on' in (pg.get_attribute('[data-modo="completo"]','class') or ''))
     shot(pg,'10. Pronto (modo)');pg.click('#cvFim');pg.wait_for_timeout(3300)
+    t('modo completo guardado',pg.evaluate("localStorage.getItem('essencial2_modo')")=='completo')
     shot(pg,'10. Mês · Família')
     st=json.loads(pg.evaluate("localStorage.getItem('essencial2')"));val=lambda n:[i['valor'] for i in st['itens'] if i['nome']==n]
     t('salário 4.000 vira 4000',val('Salário')==[4000],val('Salário'));t('aluguel 2.500 vira 2500',val('Aluguel')==[2500]);t('nota 20.000',val('Nota entra na conta da empresa')==[20000])
