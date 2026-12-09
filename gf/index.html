@@ -102,7 +102,7 @@ input,select,textarea{width:100%;min-height:50px;border:1.5px solid var(--line);
 textarea{min-height:110px}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.gb{align-items:end}.gb label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg5{gap:4px;flex-wrap:nowrap}.seg5 button{font-size:12px;padding:6px 1px;min-height:40px;white-space:nowrap}
+.seg5{gap:4px;flex-wrap:nowrap}.seg5 button{font-size:12px;padding:6px 1px;min-height:40px;white-space:nowrap}.seg button,.top .seg button,header .seg button{color:#13213f!important}
 .tblh,.yr summary{display:grid;grid-template-columns:52px 1fr 1fr;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
 .tblh{font-size:12.5px;color:var(--soft);margin:10px 0 4px}.tblh span:not(:first-child),.yr summary span:not(:first-child){text-align:right}
 .yr summary{list-style:none;cursor:pointer;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.yr summary::-webkit-details-marker{display:none}.yr[open] summary{color:var(--gold)}.yrd{padding:0 0 8px}.yrd .row{font-size:13.5px}
@@ -454,7 +454,7 @@ window.gfLeitorLocal=gfLeitorLocal;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="08/12/2026 22:15";
+window.GF_WEB=true;window.GF_VERSAO="08/12/2026 22:40";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -1202,6 +1202,8 @@ function contratos(){
 const addMp=(k,n)=>{let y=+k.slice(0,4),m=+k.slice(5)-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+'-'+String(m+1).padStart(2,'0')};
 function taxaEm(b,k){if(!b.taxas&&b.tipo==='investimento'&&+S.rend)return +S.rend/100;const t=(b.taxas||[]).filter(x=>!x.de||x.de<=k).sort((a,c)=>(a.de||'')<(c.de||'')?-1:1);return t.length?(+t[t.length-1].am||0)/100:0}
 function gfS(){return S}
+/* mês em que a dívida acaba na projeção do plano (parcelas, amortizações e acontecimentos) */
+function fimDProj(d){try{const P=proj(16);let viu=false;for(const m of P){const v=m.dd?m.dd[d.id]:null;if(v==null)continue;if(v>0.5)viu=true;else if(viu)return m.k}}catch(e){}return null}
 function projetar(S0,ini,n){const S={...S0,bens:(S0.bens||[]).slice()};const PJU=S0===gfS()&&(S0.itens||[]).some(i=>i.conta==='pj')?(S0.itens||[]).filter(i=>i.conta==='pj').reduce((a,i)=>i.fim&&i.fim>a?i.fim:a,''):'';let pjDel=0;if(!S.bens.some(b=>b.destino||b.tipo==='investimento'))S.bens.push({id:'__res',nome:'Reserva (sobras guardadas)',tipo:'investimento',valor:0,taxas:+S0.rend?[{de:'',am:+S0.rend}]:[],ir:S0.rendBase&&S0.rendBase.tipo==='premissa'?{tipo:'rend',pct:15}:null});
   const ativoP=(it,k)=>!(it.inicio&&k<it.inicio)&&!(it.fim&&k>it.fim)&&!(it.meses&&it.meses.length&&!it.meses.includes(+k.slice(5)));
   const P=S.premissas||{},inf=P.infl&&P.infl.ativo?P.infl:null;
@@ -1244,7 +1246,7 @@ function projetar(S0,ini,n){const S={...S0,bens:(S0.bens||[]).slice()};const PJU
     /* empresa (conta PJ): o saldo da conta PJ (com o rendimento) entra no lugar dos bens da empresa; depois da última conta da PJ, a diferença fica parada */
     let pjx=0;if(PJU){if(k<=PJU){const emp=(S.bens||[]).filter(b=>b.emp||/fundo da empresa|a distribuir/i.test(b.nome||'')).reduce((a,b)=>a+(B[b.id]||0),0);const dev=k2=>itensTudo(k2).filter(i=>i.conta==='pj'&&i.tipo==='saida'&&/anterior/i.test(i.nome||'')).reduce((a,i)=>a+(+i.valor||0),0);const nx=addM(k,1);pjDel=resumoPJ(k).fimPrev-(nx<=PJU?dev(nx):dev(k))-emp}pjx=pjDel;cat.outros+=pjx}
     const tot=cat.livres+cat.prev+cat.imoveis+cat.carros+cat.outros+cat.dividas;
-    out.push({k,ent,sai,sobra,rend,valz,saq,pj:B.pj||0,pjx,...cat,tot,ir,liq:tot-ir,bens:Object.fromEntries((S.bens||[]).map(b=>[b.id,B[b.id]]))});
+    out.push({k,ent,sai,sobra,rend,valz,saq,pj:B.pj||0,pjx,...cat,tot,ir,liq:tot-ir,bens:Object.fromEntries((S.bens||[]).map(b=>[b.id,B[b.id]])),dd:Object.assign({},D)});
   }
   return out}
 function anual(ser){const A={};ser.forEach(m=>{const y=m.k.slice(0,4);const a=A[y]=A[y]||{ano:y,ent:0,sai:0,sobra:0,rend:0};a.ent+=m.ent;a.saq=(a.saq||0)+m.saq;a.pj=m.pj;a.sai+=m.sai;a.sobra+=m.sobra;a.rend+=m.rend;Object.assign(a,{livres:m.livres,prev:m.prev,imoveis:m.imoveis,carros:m.carros,outros:m.outros,dividas:m.dividas,tot:m.tot,ir:m.ir,liq:m.liq})});return Object.values(A)}
@@ -1272,7 +1274,7 @@ function vPlano(){
     h+=`<div class="card"><div class="fig" id="fig" data-k="${n}"></div><p class="note">Linha: patrimônio total no fim de cada ano. ${esc(premissasTxt())} Valores nominais.${inflLinha(ult.ano)?' '+esc(inflLinha(ult.ano)):''}</p></div>`;
     h+=`<div class="card"><b>Ano a ano</b><div class="tblh"><span>Ano</span><span>Patrimônio</span><span>Após IR</span></div>${A.map(a=>`<details class="yr"><summary><span>${a.ano}</span><span>${brl(a.tot)}</span><span>${brl(a.liq)}</span></summary><div class="yrd">${[['Entradas no ano',a.ent],['Saídas no ano',a.sai],['Investido (entradas − saídas)',a.sobra],['Rendimento estimado',a.rend],['Investimentos livres',a.livres],['Previdências',a.prev],['Imóveis (valor − dívida)',a.imoveis],['Carros (valor − dívida)',a.carros],['Outros (FGTS e demais)',a.outros],['Outras dívidas',a.dividas],['IR se sacar tudo',-a.ir]].filter(x=>Math.round(x[1])).map(([l,v])=>`<div class="row"><span>${l}</span><b class="val">${brl(v)}</b></div>`).join('')}</div></details>`).join('')}</div>`;
     const opsA=oportunidades().filter(o=>!o.feita&&!o.nao),eA=ecoTotal(opsA);if(eA>0)h+=`<div class="reco"><b class="h">Propostas abertas</b>${brl(eA)} por mês: ${brl(eA*12*n)} em ${n} anos, sem contar rendimento.</div>`;
-    h+=`<div class="card"><b>Quando cada dívida acaba</b>${S.dividas.length?S.dividas.map(d=>{const q=fimD(d);return `<div class="row" style="margin-top:6px"><span>${esc(d.nome)}</span><b class="val">${(S.eventos||[]).some(x=>x.para===d.id)?'pelas parcelas e acontecimentos':q?curto(q.mes):!(+d.saldo>0)&&!d.fim?'falta dizer':'pelas parcelas'}</b></div>`}).join(''):'<p class="mut" style="margin:6px 0 0">Sem dívidas cadastradas.</p>'}</div>`}
+    h+=`<div class="card"><b>Quando cada dívida acaba</b>${S.dividas.length?S.dividas.map(d=>{const q=fimD(d);return `<div class="row" style="margin-top:6px"><span>${esc(d.nome)}</span><b class="val">${(()=>{const pp=fimDProj(d);return pp?curto(pp):q?curto(q.mes):!(+d.saldo>0)&&!d.fim?'falta dizer':'pelas parcelas'})()}</b></div>`}).join(''):'<p class="mut" style="margin:6px 0 0">Sem dívidas cadastradas.</p>'}</div>`}
   h+=metasCard();
   h+=premissasCard();
   const pt=patHoje();
