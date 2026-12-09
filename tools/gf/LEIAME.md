@@ -20,4 +20,4 @@ Precisa de um stub de `@netlify/blobs` em `../node_modules/@netlify/blobs` (fora
    - `python3 tools/gf/teste_plano.py plano_hash.txt planilha_tot.json` — link pessoal do plano (arquivos com dados reais ficam FORA do repositório).
 
 ## Link pessoal do plano
-`https://<host>/gf/#plano=<JSON do importar/familia, deflate-raw, base64url>`. O "#" não sai do celular. Quando a planilha mudar: atualizar `importar/familia` no banco do artifact, gerar o link de novo e mandar ao André (atualizar mantém marcações, metas e itens manuais).
+`https://<host>/gf/#plano=<JSON do importar/familia, deflate-raw, base64url>`. O "#" não sai do celular. Quando a planilha mudar: atualizar `importar/familia` no banco do artifact, gerar o link de novo e mandar ao o dono (atualizar mantém marcações, metas e itens manuais).

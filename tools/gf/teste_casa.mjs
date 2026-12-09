@@ -6,7 +6,7 @@ const t = (nome, cond, extra) => { if (cond) ok++; else { fal++; console.log("FA
 const call = async (b, h = {}) => { const r = await f(new Request("https://x.netlify.app/.netlify/functions/casa", { method: "POST", headers: { "content-type": "application/json", ...h }, body: JSON.stringify(b) })); let d = {}; try { d = await r.json(); } catch (x) {} return { s: r.status, d }; };
 const D = (x) => Buffer.from(JSON.stringify(x)).toString("base64");
 
-let r = await call({ acao: "criar", nome: "André", iv: "aXY=", dados: D({ a: 1 }) });
+let r = await call({ acao: "criar", nome: "Ana", iv: "aXY=", dados: D({ a: 1 }) });
 t("criar", r.s === 200 && r.d.id && r.d.tok && r.d.v === 1 && r.d.papel === "dono", r);
 const { id, tok } = r.d;
 t("criar sem dados", (await call({ acao: "criar", nome: "x", iv: "aXY=" })).s === 400);
@@ -23,25 +23,25 @@ t("origem de fora", (await call({ acao: "ler", id, tok }, { origin: "https://mal
 r = await call({ acao: "convidar", id, tok, papel: "edita" });
 t("convidar", r.s === 200 && r.d.convite && r.d.expira > Date.now(), r);
 const c1 = r.d.convite;
-r = await call({ acao: "entrar", id, convite: c1, nome: "Arlete" });
+r = await call({ acao: "entrar", id, convite: c1, nome: "Bia" });
 t("entrar", r.s === 200 && r.d.tok && r.d.papel === "edita" && r.d.dados === D({ a: 1 }), r);
 const tokA = r.d.tok;
 t("convite usado", (await call({ acao: "entrar", id, convite: c1, nome: "Outro" })).d.erro === "usado");
 t("convite inventado", (await call({ acao: "entrar", id, convite: "inventado", nome: "Outro" })).s === 403);
-t("arlete não convida", (await call({ acao: "convidar", id, tok: tokA })).s === 403);
+t("bia não convida", (await call({ acao: "convidar", id, tok: tokA })).s === 403);
 
 r = await call({ acao: "gravar", id, tok: tokA, v_base: 1, iv: "aXY=", dados: D({ a: 2 }) });
-t("gravar arlete", r.s === 200 && r.d.v === 2, r);
+t("gravar bia", r.s === 200 && r.d.v === 2, r);
 r = await call({ acao: "gravar", id, tok, v_base: 1, iv: "aXY=", dados: D({ a: 3 }) });
-t("409 com a última versão", r.s === 409 && r.d.v === 2 && r.d.dados === D({ a: 2 }) && r.d.por === "Arlete", r);
+t("409 com a última versão", r.s === 409 && r.d.v === 2 && r.d.dados === D({ a: 2 }) && r.d.por === "Bia", r);
 r = await call({ acao: "gravar", id, tok, v_base: 2, iv: "aXY=", dados: D({ a: 4 }) });
 t("gravar depois da junção", r.s === 200 && r.d.v === 3, r);
 r = await call({ acao: "ler", id, tok: tokA, v: 2 });
-t("arlete vê nova versão e quem gravou", r.s === 200 && r.d.v === 3 && r.d.por === "André" && r.d.dados === D({ a: 4 }), r);
+t("bia vê nova versão e quem gravou", r.s === 200 && r.d.v === 3 && r.d.por === "Ana" && r.d.dados === D({ a: 4 }), r);
 
 // só vê
 r = await call({ acao: "convidar", id, tok, papel: "ve" });
-r = await call({ acao: "entrar", id, convite: r.d.convite, nome: "Leandro" });
+r = await call({ acao: "entrar", id, convite: r.d.convite, nome: "Caio" });
 const tokL = r.d.tok;
 t("entrar só vê", r.s === 200 && r.d.papel === "ve", r);
 t("só vê não grava", (await call({ acao: "gravar", id, tok: tokL, v_base: 3, iv: "aXY=", dados: D({}) })).s === 403);
@@ -50,17 +50,17 @@ t("só vê lê", (await call({ acao: "ler", id, tok: tokL })).s === 200);
 // remover
 r = await call({ acao: "membros", id, tok });
 t("membros 3", r.d.membros.length === 3, r);
-const arl = r.d.membros.find((m) => m.nome === "Arlete").id, dono = r.d.membros.find((m) => m.voce).id;
-t("arlete não remove", (await call({ acao: "remover", id, tok: tokA, membro: dono })).s === 403);
+const arl = r.d.membros.find((m) => m.nome === "Bia").id, dono = r.d.membros.find((m) => m.voce).id;
+t("bia não remove", (await call({ acao: "remover", id, tok: tokA, membro: dono })).s === 403);
 t("dono não remove a si", (await call({ acao: "remover", id, tok, membro: dono })).s === 400);
 r = await call({ acao: "remover", id, tok, membro: arl });
-t("remover arlete", r.s === 200 && r.d.membros.length === 2, r);
+t("remover bia", r.s === 200 && r.d.membros.length === 2, r);
 t("removida não lê", (await call({ acao: "ler", id, tok: tokA })).s === 403);
 t("removida não grava", (await call({ acao: "gravar", id, tok: tokA, v_base: 3, iv: "aXY=", dados: D({}) })).s === 403);
 
 // sair
 t("dono não sai", (await call({ acao: "sair", id, tok })).s === 400);
-t("leandro sai", (await call({ acao: "sair", id, tok: tokL })).s === 200);
+t("caio sai", (await call({ acao: "sair", id, tok: tokL })).s === 200);
 t("quem saiu não lê", (await call({ acao: "ler", id, tok: tokL })).s === 403);
 
 // expirado

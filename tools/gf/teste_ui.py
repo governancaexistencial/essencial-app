@@ -179,15 +179,15 @@ with sync_playwright() as p:
         # família: nome repetido não duplica
         ctx, pg = pagina(b, w, erros)
         pg.goto(URL); pg.wait_for_timeout(500); pg.click('[data-start="conv"]')
-        pg.fill("#cvN", "André"); pg.keyboard.press("Enter"); pg.wait_for_timeout(150)
-        pg.click('[data-mo="familia"]'); pg.fill("#cvP", "Arlete, André, arlete"); pg.fill("#cvC", "Família Teste")
+        pg.fill("#cvN", "Ana"); pg.keyboard.press("Enter"); pg.wait_for_timeout(150)
+        pg.click('[data-mo="familia"]'); pg.fill("#cvP", "Bia, Ana, bia"); pg.fill("#cvC", "Família Teste")
         larg(pg, f"{w} pergunta família"); pg.click("#cvOk")
         for i in range(14):
             if pg.locator("#cvFim").count(): break
             pg.click("#cvS" if pg.locator("#cvS").count() else "#cvOk"); pg.wait_for_timeout(100)
         pg.click("#cvFim"); pg.wait_for_timeout(1000)
         s = ls(pg); ps = [x["nome"] for x in s["familia"]["pessoas"]]
-        t(f"{w} família sem nome repetido", sorted(ps) == ["André", "Arlete"], ps)
+        t(f"{w} família sem nome repetido", sorted(ps) == ["Ana", "Bia"], ps)
         t(f"{w} nome da família", s["perfil"]["casa"] == "Família Teste")
         ctx.close()
         t(f"{w} sem erros de JS", not erros, erros)

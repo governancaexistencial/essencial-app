@@ -43,7 +43,7 @@ def toast_txt(pg):
 with sync_playwright() as p:
     b = p.chromium.launch()
     erros = []
-    A = novo(b, 390, erros, "André"); B = novo(b, 360, erros, "Arlete")
+    A = novo(b, 390, erros, "Ana"); B = novo(b, 360, erros, "Bia")
     A.goto(URL); A.wait_for_timeout(800)
     A.click('[data-start="ex"]'); A.wait_for_timeout(400)
     A.click('.tab[data-t="mais"]'); A.click('[data-go="fam"]'); A.wait_for_timeout(300)
@@ -54,7 +54,7 @@ with sync_playwright() as p:
     t("link de convite com chave depois do #", "#casa=" in link and "&k=" in link and "&c=" in link, link)
     t("botão WhatsApp", "wa.me" in (A.get_attribute("#cwWa", "href") or ""))
     cwA = ls(A, "essencial2_cw")
-    t("André é dono", cwA and cwA["papel"] == "dono" and cwA["tok"])
+    t("Ana é dono", cwA and cwA["papel"] == "dono" and cwA["tok"])
     s, d = api({"acao": "ler", "id": cwA["id"], "tok": cwA["tok"]})
     cru = base64.b64decode(d.get("dados", ""))
     t("servidor só tem conteúdo cifrado", s == 200 and b"Exemplo" not in cru and b"Ana" not in cru and len(cru) > 100)
@@ -62,13 +62,13 @@ with sync_playwright() as p:
     A.click(".sheet [data-x]") if A.is_visible(".sheet [data-x]") else None
     A.evaluate("document.querySelectorAll('.sheet').forEach(x=>x.remove())")
 
-    # Arlete entra pelo link
+    # Bia entra pelo link
     B.goto(link); B.wait_for_selector("#cwN2", timeout=8000)
     t("hash limpo da barra", "#" not in B.url, B.url)
     t("convite mostra quem convidou", "Ana convidou você" in B.inner_text(".sheet"))
     B.fill("#cwN2", "Carlos"); B.click("#cwOk2"); B.wait_for_timeout(1200)
     cwB = ls(B, "essencial2_cw"); sB = ls(B, "essencial2")
-    t("Arlete entrou (edita)", cwB and cwB["papel"] == "edita")
+    t("Bia entrou (edita)", cwB and cwB["papel"] == "edita")
     t("mesmos dados da casa", sB and sB["perfil"]["casa"] == "Família Exemplo")
     euB = B.evaluate("localStorage.getItem('essencial2_eu_'+JSON.parse(localStorage.getItem('essencial2_cw')).id)")
     t("reconheceu quem é (nome igual)", euB == "p2", euB)
@@ -78,10 +78,10 @@ with sync_playwright() as p:
     t("tem contas para marcar", len(ids) >= 6, len(ids))
     A.click(f'[data-mk="{ids[0]}"]'); A.wait_for_timeout(1500)
     B.evaluate("gfCasa.puxar()"); B.wait_for_timeout(800)
-    t("marcação do André chegou na Arlete", ids[0] in marca_ids(B))
+    t("marcação do Ana chegou na Bia", ids[0] in marca_ids(B))
     t("aviso 'Atualizado por Ana'", "Atualizado por Ana" in toast_txt(B), toast_txt(B))
     mes(B)
-    t("aparece marcado na tela da Arlete", B.is_visible(f'.chk.on[data-mk="{ids[0]}"]'))
+    t("aparece marcado na tela da Bia", B.is_visible(f'.chk.on[data-mk="{ids[0]}"]'))
     sB = ls(B, "essencial2")
     m = [v for k, v in sB["marcas"].items() if ids[0] in v][0][ids[0]]
     t("marcação guarda quem pagou (Ana)", m["por"] == "p1")
@@ -134,7 +134,7 @@ with sync_playwright() as p:
     D.goto(link); D.wait_for_selector("#cwN2"); D.fill("#cwN2", "Intruso"); D.click("#cwOk2"); D.wait_for_timeout(800)
     t("convite usado é recusado", "já foi usado" in D.inner_text(".sheet"))
 
-    # remover a Arlete
+    # remover a Bia
     A.evaluate("gfCasa.puxar()"); A.wait_for_timeout(800)
     A.click('.tab[data-t="mais"]'); A.click('[data-go="fam"]'); A.wait_for_timeout(300)
     body = A.inner_text("body")

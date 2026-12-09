@@ -1,4 +1,4 @@
-# Saldos mês a mês (pedido do André em 06/12): fechar sem marcar, pendentes separados (a receber, a pagar, a guardar),
+# Saldos mês a mês (pedido do dono em 06/12): fechar sem marcar, pendentes separados (a receber, a pagar, a guardar),
 # Reabrir direto no topo, mesmo saldo previsto fechando ou reabrindo, sem contar pendente duas vezes em fev/mar.
 # Uso (na raiz): node tools/gf/servidor_teste.mjs 8766 &  depois  python3 tools/gf/teste_saldos.py
 import json, datetime as dt
