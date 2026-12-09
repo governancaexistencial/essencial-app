@@ -1,53 +1,74 @@
-"""Faturas dos cartões (pessoas fictícias): cadastrar cartão, marcar a fatura como paga sem mexer no saldo,
-fatura atrasada em vermelho, desmarcar, e o PDF do ano com as faturas pagas fora da soma.
-Rodar com: node tools/gf/servidor_teste.mjs 8766"""
-import json, re, datetime as dt
+"""Gastos no cartão (família fictícia, valores inventados): o gasto sai do mês da compra e entra na fatura do mês
+em que vence (fechamento), conta uma vez só; linha paga no cartão vai inteira para a fatura seguinte; parcelado
+distribui nas faturas; marcar a fatura com outro valor muda o saldo. Rodar com: node tools/gf/servidor_teste.mjs 8766"""
+import json, datetime as dt
 from playwright.sync_api import sync_playwright
 ok = falhas = 0
 def t(n, c, x=""):
     global ok, falhas
     if c: ok += 1
     else: falhas += 1; print("FALHOU:", n, x)
+BASE = """S.itens=[{id:'sal',nome:'Salário',tipo:'entrada',grupo:'entradas',valor:1000,dia:'5',inicio:'2026-12'},
+{id:'merc',nome:'Mercado',tipo:'saida',grupo:'mercado',valor:500,dia:'15',inicio:'2026-12',cartao:'c1'},
+{id:'rest',nome:'Restaurante',tipo:'saida',grupo:'mercado',valor:600,dia:'20',inicio:'2026-12'}];
+S.assinaturas=[];S.dividas=[];S.bens=[];S.marcas={};S.fechados={};S.gastosC=[];S.ini={mes:'2026-12',valor:0};S.exemplo=false;
+S.cartoes=[{id:'c1',banco:'Cartão Azul',anuidade:0,fecha:5,venc:15}]"""
 def muda(pg, js):
-    pg.wait_for_timeout(700); pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('essencial2'));" + js + ";localStorage.setItem('essencial2',JSON.stringify(S));localStorage.setItem('essencial2_modo','completo')})()")
+    pg.wait_for_timeout(800); pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('essencial2'));" + js + ";localStorage.setItem('essencial2',JSON.stringify(S));localStorage.setItem('essencial2_modo','completo')})()")
     pg.evaluate("sessionStorage.clear()"); pg.reload(); pg.wait_for_timeout(1000)
-RES = "JSON.stringify((()=>{const r=resumo('2026-12');return [r.ent,r.sai,r.rec,r.pago,r.falta,r.fimPrev]})())"
+fim = lambda pg, k: round(pg.evaluate(f"resumo('{k}').fimPrev"), 2)
+fat = lambda pg, k: round(pg.evaluate(f"(itensTudo('{k}').find(i=>i.src==='fat')||{{valor:0}}).valor"), 2)
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 844}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('dialog', lambda d: d.accept())
     pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://127.0.0.1') else r.abort())
     pg.clock.install(time=dt.datetime(2026, 12, 9, 9, 0))
     pg.goto('http://127.0.0.1:8766/gf/'); pg.wait_for_timeout(500); pg.click('[data-start="ex"]'); pg.wait_for_timeout(1500)
-    muda(pg, "S.cartoes=[]"); pg.click('.tab[data-t="mes"]'); pg.wait_for_timeout(400)
-    t('sem cartão: aparece o atalho para cadastrar', pg.locator('#fatAdd').count() == 1)
-    antes = pg.evaluate(RES); pdf0 = pg.evaluate("relatorioAno(2027)")
-    pg.click('#fatAdd'); pg.wait_for_timeout(200); pg.fill('#cN', 'Cartão Azul'); pg.fill('#cD', '05'); pg.click('#cOk2'); pg.wait_for_timeout(300)
-    t('cartão cadastrado aparece no Mês', 'Fatura Cartão Azul' in pg.inner_text('.fats'))
-    t('vencida e sem marcar fica em vermelho (atrasada)', pg.locator('.fat.atr').count() == 1 and 'atrasada' in pg.inner_text('.fats'))
-    pg.click('[data-fat]'); pg.wait_for_timeout(200); pg.fill('#fV', '1.234,56'); pg.click('#fOk'); pg.wait_for_timeout(900)
-    S = json.loads(pg.evaluate("localStorage.getItem('essencial2')")); cid = S['cartoes'][0]['id']
-    fp = S.get('fatPg', {}).get('2026-12', {}).get(cid)
-    t('fatura guardada com o valor e a data', fp and abs(fp['v'] - 1234.56) < 0.01 and fp['em'] == '2026-12-09', fp)
-    t('linha mostra o valor pago e sai do vermelho', 'R$ 1.235' in pg.inner_text('.fats') and pg.locator('.fat.atr').count() == 0)
-    t('marcar a fatura não muda o saldo nem as contas do mês', pg.evaluate(RES) == antes, (antes, pg.evaluate(RES)))
-    t('caixa da fatura não conta como conta marcada', len(S['marcas'].get('2026-12', {})) == len(json.loads(pg.evaluate("localStorage.getItem('essencial2')"))['marcas'].get('2026-12', {})))
-    # PDF: faturas pagas numa parte própria, fora da soma
-    muda(pg, "S.fatPg['2027-01']={};S.fatPg['2027-01']['%s']={v:980,em:'2027-01-05'}" % cid); pg.click('.tab[data-t=\"mes\"]'); pg.wait_for_timeout(300)
-    h = pg.evaluate("relatorioAno(2027)")
-    t('PDF traz a parte das faturas pagas', 'Faturas dos cartões pagas' in h and 'Fatura Cartão Azul' in h)
-    tot = lambda html: re.search(r'Total de saídas</td>(.*?)</tr>', html).group(1)
-    t('PDF: total de saídas igual com ou sem faturas', tot(h) == tot(pdf0))
-    row = re.search(r'Fatura Cartão Azul</td>(.*?)</tr>', h).group(1); cells = re.findall(r'>([^<]*)</td>', row)
-    t('PDF: dez/26 com 1.235, jan com 980, total de 2027 com 980', cells[0] == '1.235' and cells[1] == '980' and '980' in cells[13:], cells)
-    # desmarcar
-    pg.click('[data-fat]'); pg.wait_for_timeout(200); pg.click('#fUn'); pg.wait_for_timeout(900)
-    S2 = json.loads(pg.evaluate("localStorage.getItem('essencial2')"))
-    t('desmarcar tira a fatura', not S2.get('fatPg', {}).get('2026-12', {}).get(cid))
-    # alterar o dia e tirar o cartão
-    pg.click('[data-fated]'); pg.wait_for_timeout(200); pg.fill('#cD', '20'); pg.click('#cOk2'); pg.wait_for_timeout(300)
-    t('mudar o vencimento para dia 20: deixa de estar atrasada', pg.locator('.fat.atr').count() == 0 and 'vence dia 20' in pg.inner_text('.fats'))
+    muda(pg, BASE)
+    # 1) exemplo do André: entrada 1.000, mercado 500 pago no cartão
+    t('dez: mercado no cartão não sai de dezembro (1.000 − 600 do restaurante = 400)', fim(pg, '2026-12') == 400, fim(pg, '2026-12'))
+    t('dez: sem fatura em dezembro', fat(pg, '2026-12') == 0)
+    t('jan: fatura de 500 (mercado de dez)', fat(pg, '2027-01') == 500, fat(pg, '2027-01'))
+    # conferência direta: dez = 1000 − 600 (restaurante débito) = 400; jan = 400 + 1000 − 600 − 500 = 300
+    t('conferência: dez 400, jan 300, fev 200', (fim(pg, '2026-12'), fim(pg, '2027-01'), fim(pg, '2027-02')) == (400, 300, 200), (fim(pg, '2026-12'), fim(pg, '2027-01'), fim(pg, '2027-02')))
+    # 2) lançar pela tela: supermercado 750 em 09/12 (sugere Mercado)
+    pg.click('.tab[data-t="mes"]'); pg.wait_for_timeout(400)
+    t('Mês mostra o bloco dos cartões', 'Cartões de crédito' in pg.inner_text('#app'))
+    t('linha paga no cartão aparece com o cartão e a fatura de jan', 'vai para a fatura de' in pg.inner_text('.gci'))
+    pg.click('#gcNovo'); pg.wait_for_timeout(250); pg.fill('#gV', '750'); pg.fill('#gO', 'Supermercado'); pg.wait_for_timeout(150)
+    t('sugere a linha Mercado pelo nome', pg.input_value('#gL') == 'merc', pg.input_value('#gL'))
+    t('mostra a fatura de 15/01/2027', '15/01/2027' in pg.inner_text('#gI'), pg.inner_text('#gI'))
+    pg.click('#gOk'); pg.wait_for_timeout(900)
+    S = json.loads(pg.evaluate("localStorage.getItem('essencial2')"))
+    t('gasto guardado', len(S['gastosC']) == 1 and S['gastosC'][0]['item'] == 'merc' and S['gastosC'][0]['valor'] == 750)
+    t('jan: fatura vira 750 (gastou mais que os 500 previstos)', fat(pg, '2027-01') == 750, fat(pg, '2027-01'))
+    t('dez continua 400 (não conta duas vezes)', fim(pg, '2026-12') == 400)
+    t('linha mostra que passou R$ 250', 'passou R$ 250' in pg.inner_text('#app'))
+    # 3) restaurante no cartão (linha de débito), compra antes do fechamento e parcelado fora do plano
+    muda(pg, "S.gastosC.push({id:'g2',valor:200,data:'2026-12-09',onde:'Restaurante',cid:'c1',parc:1,item:'rest'});S.gastosC.push({id:'g3',valor:100,data:'2026-12-03',onde:'Farmácia',cid:'c1',parc:1,item:null});S.gastosC.push({id:'g4',valor:1400,data:'2026-12-09',onde:'Viagem',cid:'c1',parc:10,item:null})")
+    t('dez: restaurante abate 200 (sobra 400 no débito)', abs(pg.evaluate("itensTudo('2026-12').find(i=>i.id==='rest').valor") - 400) < .01)
+    t('compra em 03/12 (antes do fechamento dia 05) cai na fatura de dez', fat(pg, '2026-12') == 100, fat(pg, '2026-12'))
+    t('jan: fatura 750 + 200 + 140 = 1.090', fat(pg, '2027-01') == 1090, fat(pg, '2027-01'))
+    t('fev: mercado de jan previsto 500 + parcela 140', fat(pg, '2027-02') == 640, fat(pg, '2027-02'))
+    t('out: última parcela; nov sem parcela', abs(fat(pg, '2027-10') - 640) < .01 and abs(fat(pg, '2027-11') - 500) < .01, (fat(pg, '2027-10'), fat(pg, '2027-11')))
+    t('saldo dez: 1.000 − 400 restaurante − 100 fatura = 500', fim(pg, '2026-12') == 500, fim(pg, '2026-12'))
+    t('saldo jan: 500 + 1.000 − 600 − 1.090 = −190', fim(pg, '2027-01') == -190, fim(pg, '2027-01'))
+    # 4) pagar a fatura de jan com valor diferente (anuidade 30 não lançada)
+    muda(pg, "S.marcas['2027-01']={fat_c1:{valor:1120,data:'2027-01-15',em:1}}")
+    t('marcar 1.120 na fatura: o saldo de jan usa o valor pago', fim(pg, '2027-01') == -220, fim(pg, '2027-01'))
+    pg.click('.tab[data-t="mes"]'); pg.wait_for_timeout(300)
+    pg.click('#mN'); pg.wait_for_timeout(300)
+    pg.click('[data-op="fat_c1"]'); pg.wait_for_timeout(300)
+    t('fatura mostra o que está nela', 'O que está nesta fatura' in pg.inner_text('.sheet') and 'Viagem 1/10' in pg.inner_text('.sheet'), pg.inner_text('.sheet')[:300])
+    pg.keyboard.press('Escape'); pg.evaluate("document.querySelectorAll('.sheet,.ov').forEach(x=>x.remove())")
+    # 5) cartão sem fechamento: vai para o mês seguinte
+    muda(pg, BASE + ";S.cartoes[0].fecha=undefined")
+    t('sem fechamento: fatura no mês seguinte', fat(pg, '2027-01') == 500)
+    # 6) tirar "pago no cartão": volta para o mês
+    muda(pg, BASE + ";S.itens[1].cartao=undefined")
+    t('mercado no débito: dez = 1.000 − 500 − 600 = −100 e sem fatura', fim(pg, '2026-12') == -100 and fat(pg, '2027-01') == 0, fim(pg, '2026-12'))
     pg.evaluate("localStorage.setItem('essencial2_modo','simples')"); pg.reload(); pg.wait_for_timeout(1000)
-    t('modo simples também mostra as faturas', pg.locator('.fats').count() == 1)
+    t('modo simples abre o Mês sem erro', pg.locator('#app').count() == 1)
     t('sem erros na página', not errs, errs)
     b.close()
 print(f'cartões: {ok} ok, {falhas} falhas')
