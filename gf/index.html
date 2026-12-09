@@ -456,7 +456,7 @@ window.gfLeitorLocal=gfLeitorLocal;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="09/12/2026 16:37";
+window.GF_WEB=true;window.GF_VERSAO="09/12/2026 16:40";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -806,7 +806,7 @@ function gfFeedback(tipo){const er=tipo==='erro'&&GF_ERRS.length;document.queryS
       const tec=w.querySelector('#fbI').checked?JSON.stringify({versao:versao(),tela:tab,mes,modo:modoSimples()?'simples':'completo',plano:window.GF_WEB?gfEstado().t:'claude',tela_px:innerWidth+'x'+innerHeight,ua:navigator.userAgent.slice(0,160),erros:GF_ERRS}):'';
       const b=w.querySelector('#fbOk');b.disabled=true;b.textContent='Enviando…';
       if(!window.GF_WEB){w.remove();toast('Nesta versão de teste o envio não funciona. Mande pelo chat.');return}
-      try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'gf-feedback',tipo:t,texto:tx||'(erro automático)',email:w.querySelector('#fbE').value.trim(),tecnico:tec}).toString()});if(!r.ok)throw 0;gfTk('gf_fb');GF_ERRS=[];w.remove();toast('Recebido. Obrigado por ajudar a melhorar.')}catch(e){b.disabled=false;b.textContent='Enviar';toast('Não consegui enviar agora. Tente de novo com internet.')}};
+      try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'gf-feedback',tipo:t,texto:tx||'(erro automático)',email:w.querySelector('#fbE').value.trim(),tecnico:tec}).toString()});if(!r.ok)throw 0;gfTk('gf_fb');GF_ERRS=[];w.remove();toast('Recebido. Obrigado por ajudar a melhorar.')}catch(e){try{const curto=('[GF '+t+'] '+(tx||'erro automático')+(tec?' | v '+versao()+' · '+tab+(GF_ERRS[0]?' · '+GF_ERRS[0].msg:''):'')).slice(0,200);const r2=await fetch('/.netlify/functions/track?e=fb',{method:'POST',body:curto});if(!r2.ok&&r2.status!==204)throw 0;gfTk('gf_fb');GF_ERRS=[];w.remove();toast('Recebido. Obrigado por ajudar a melhorar.')}catch(e2){b.disabled=false;b.textContent='Enviar';toast('Não consegui enviar agora. Tente de novo com internet.')}}};
     setTimeout(()=>{try{w.querySelector('#fbX').focus()}catch(e){}},60)})}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-fb]');if(!t)return;e.preventDefault();e.stopPropagation();gfFeedback(t.dataset.fb==='erro'?'erro':'')},true);
 /* PDF do ano: página "Para onde vai o gasto dos cartões" (todos os cartões somados, por grupo, do maior para o menor) */
