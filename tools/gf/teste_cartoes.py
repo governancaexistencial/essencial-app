@@ -86,6 +86,10 @@ with sync_playwright() as p:
     S8 = json.loads(pg.evaluate("localStorage.getItem('essencial2')"))
     t('lazer gasto 120 marcado ao fechar', S8['marcas']['2026-12'].get('laz', {}).get('valor') == 120)
     t('saldo real de dez: 0 + 0 − 120 (salário não marcado) = −120', abs(pg.evaluate("resumo('2026-12').fimReal") + 120) < .01, pg.evaluate("resumo('2026-12').fimReal"))
+    # 4d) cartão "mesmo mês" (plano já no mês da fatura) e parcelas antigas com primeira fatura fixa (v0)
+    muda(pg, BASE + ";S.cartoes[0].mesmo=true;S.gastosC=[{id:'pg_1',valor:300,data:'2026-12-01',onde:'Parcelas antigas · loja',cid:'c1',parc:3,item:null,v0:'2026-12',gr:'outros'}]")
+    t('mesmo mês: mercado de dez vai para a fatura de dez (saldo igual ao de débito)', fat(pg, '2026-12') == 600 and fim(pg, '2026-12') == round(1000 - 600 - 600, 2), (fat(pg, '2026-12'), fim(pg, '2026-12')))
+    t('parcelas antigas: 100 por fatura de dez a fev e nada em mar', fat(pg, '2027-02') == 600 and fat(pg, '2027-03') == 500, (fat(pg, '2027-02'), fat(pg, '2027-03')))
     # 5) cartão sem fechamento: vai para o mês seguinte
     muda(pg, BASE + ";S.cartoes[0].fecha=undefined")
     t('sem fechamento: fatura no mês seguinte', fat(pg, '2027-01') == 500)
