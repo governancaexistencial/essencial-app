@@ -34,7 +34,9 @@ with sync_playwright() as p:
     # 2) lançar pela tela: supermercado 750 em 09/12 (sugere Mercado)
     pg.click('.tab[data-t="mes"]'); pg.wait_for_timeout(400)
     t('Mês mostra o bloco dos cartões', 'Cartões de crédito' in pg.inner_text('#app'))
-    t('linha paga no cartão aparece com o cartão e a fatura de jan', 'vai para a fatura de' in pg.inner_text('.gci'))
+    lc=pg.locator('.item:has([data-gci])').first
+    t('linha paga no cartão aparece com o cartão e a fatura de jan', 'fatura de' in lc.inner_text() and lc.locator('[data-mk]').count()==1)
+    pg.evaluate("document.getElementById('cartDet')&&(document.getElementById('cartDet').open=true)"); pg.wait_for_timeout(100)
     pg.click('#gcNovo'); pg.wait_for_timeout(250); pg.fill('#gV', '750'); pg.fill('#gO', 'Supermercado'); pg.wait_for_timeout(150)
     t('sugere a linha Mercado pelo nome', pg.input_value('#gL') == 'merc', pg.input_value('#gL'))
     t('mostra a fatura de 15/01/2027', '15/01/2027' in pg.inner_text('#gI'), pg.inner_text('#gI'))
