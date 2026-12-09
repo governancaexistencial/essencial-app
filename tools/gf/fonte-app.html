@@ -376,6 +376,8 @@ async function lerHash(){const h=location.hash||'';if(!/[#&](casa|plano)=/.test(
 addEventListener('hashchange',()=>{if(window.GF_WEB)lerHash()});
 window.gfCasa={puxar:()=>cwPuxar()};
 function cwConviteSheet(){sheet(`<h2>Convidar mais uma pessoa</h2>${cwPapelH()}<div class="acts"><button class="btn" data-x>Cancelar</button><button class="btn pri" id="cwOk3">Criar o convite</button></div>`,w=>{cwPapelBind(w);w.querySelector('#cwOk3').onclick=()=>{const p=cwPapelLe(w);w.remove();cwConvite(p)}})}
+function gfTk(e){try{if(!window.GF_WEB||navigator.webdriver)return;const d=new Date(Date.now()-3*36e5).toISOString().slice(0,10);const m=JSON.parse(localStorage.getItem('essencial2_tk')||'{}');if(m[e]===d)return;m[e]=d;localStorage.setItem('essencial2_tk',JSON.stringify(m));const go=()=>fetch('/.netlify/functions/track?e='+e,{keepalive:true}).catch(()=>{});if(document.visibilityState==='visible'&&!document.prerendering)go();else{const f=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',f);go()}};document.addEventListener('visibilitychange',f)}}catch(x){}}
+try{if(window.GF_WEB){gfTk('gf_open');const d1=localStorage.getItem('essencial2_d1'),hj=new Date(Date.now()-3*36e5).toISOString().slice(0,10);if(!d1)localStorage.setItem('essencial2_d1',hj);else if(d1!==hj&&localStorage.getItem('essencial2')&&!/"exemplo":true/.test(localStorage.getItem('essencial2')))gfTk('gf_volta')}}catch(x){}
 function saveAgora(){if(!saveT||!saveFn)return;clearTimeout(saveT);saveT=null;try{saveFn()}catch(e){}}
 addEventListener('pagehide',saveAgora);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveAgora()});
 function save(){rcLimpa();if(S&&S.itens)S.itens.forEach(i=>{if(i.grupo==='cartoes')i.grupo='dividas'});clearTimeout(saveT);saveT=setTimeout(saveFn=async()=>{saveT=null;const body=JSON.stringify(S);try{localStorage.setItem('essencial2',body)}catch(e){}if(window.GF_WEB&&CW){cwEnviar();return}if(db&&CASA){try{casaEm=Date.now();await db.doc('casas/'+CASA).set({json:body,em:casaEm,por:me||'',dev:DEV,nome:nomeP(S.familia.eu)||''});return}catch(e){toast('Não consegui salvar na casa compartilhada: ficou neste aparelho.')}}if(db&&me&&store==='conta'){try{await db.doc('data/users/'+me+'/estado').set({json:body,em:Date.now()})}catch(e){store='local';toast('Sem permissão para salvar na conta: ficou salvo neste aparelho.')}}},500)}
@@ -709,7 +711,7 @@ function bindConv(t){const D=ob.d,s=STEPS[ob.i];
   if(t.id==='cvV'){lerConv();if(ob.i===0){ob=null}else{ob.i--;ob.volta=true}render();return true}
   if(t.id==='cvS'){ob.i++;render();window.scrollTo(0,0);return true}
   if(t.id==='cvOk'){lerConv();if(s==='nome'&&!D.nome){const e=$('#cvE');e.textContent='Coloque seu nome para continuar.';e.hidden=false;return true}ob.i++;render();window.scrollTo(0,0);return true}
-  if(t.id==='cvFim'){S=montar(D);setModo(D.modoApp||'simples');aplicaSaldoHoje(D);save();ob=null;tab='mes';mes=curKey;render();window.scrollTo(0,0);toast('Pronto. Quando pagar ou receber, toque no círculo.');return true}
+  if(t.id==='cvFim'){gfTk('gf_fim');S=montar(D);setModo(D.modoApp||'simples');aplicaSaldoHoje(D);save();ob=null;tab='mes';mes=curKey;render();window.scrollTo(0,0);toast('Pronto. Quando pagar ou receber, toque no círculo.');return true}
   const d=t.dataset,re=()=>{render();return true};
   if(d.mo){lerConv();D.modo=d.mo;return re()}
   if(d.te!=null){lerConv();D.temEmp=d.te==='1';ob.i++;return re()}
@@ -1129,7 +1131,7 @@ function abrirConta(id){const i=itensTudo(mes).find(x=>x.id===id);if(!i)return;c
     w.querySelector('#pOk').onclick=()=>{marcar(id,{valor:num(w.querySelector('#pV').value),data:w.querySelector('#pD').value,obs:w.querySelector('#pO').value.trim()});w.remove()};
     const u=w.querySelector('#pUn');if(u)u.onclick=()=>{w.remove();desmarcar(id)};const pa=w.querySelector('#pAte');if(pa)pa.onclick=()=>{w.remove();if(i.src==='div')formDiv(S.dividas.find(d=>d.id===i.ref));else formConta(S.itens.find(x=>x.id===id))};
     w.querySelector('#pEd').onclick=()=>{w.remove();if(i.src==='item')formConta(S.itens.find(x=>x.id===id));else if(i.src==='ass')formAss(S.assinaturas.find(a=>a.id===i.ref));else formDiv(S.dividas.find(d=>d.id===i.ref))}})}
-function marcar(id,ex,k=mes){S.marcas[k]=S.marcas[k]||{};const i=itensTudo(k).find(x=>x.id===id)||pendentes(addM(k,1)).find(x=>x.id===id&&x.orig===k);const ja=S.marcas[k][id];
+function marcar(id,ex,k=mes){if(S&&!S.exemplo)gfTk('gf_marca');S.marcas[k]=S.marcas[k]||{};const i=itensTudo(k).find(x=>x.id===id)||pendentes(addM(k,1)).find(x=>x.id===id&&x.orig===k);const ja=S.marcas[k][id];
   const m={valor:i?i.valor:0,data:hojeISO,...(ja||{}),...(ex||{}),por:S.familia.eu,em:Date.now()};
   const dref=i&&(i.src==='div'?i.ref:i.div),d=dref&&S.dividas.find(x=>x.id===dref);
   if(d){if(!ja&&+d.saldo>0){m.antes=d.saldo;m.dv=i.divV!=null?Math.min(+i.divV,+m.valor):+m.valor;d.saldo=Math.max(0,Math.round(((+d.saldo)*(1+(+d.juros||0)/100)-m.dv)*100)/100);if(!(+d.saldo>0))d.quitadaEm=k}
@@ -1328,7 +1330,7 @@ function exemplo(){const s=novo();s.exemplo=true;s.perfil={nome:'Ana',casa:'Fam�
 /* ===== PDF do ano: mês a mês como na planilha (entradas e saídas linha a linha, saldo, investimentos) + 15 anos ===== */
 function taxaLimite(){const d=(S.dividas||[]).find(x=>x.tipo==='cheque'&&+x.juros>0);return d?+d.juros:8}
 function abrirAno(){const ano=relAno();let html='';try{html=relatorioAno(ano)}catch(e){toast('Não consegui montar o PDF do ano.');return}
-  sheet(`<h2>PDF do ano ${ano}</h2><p style="margin-top:0">Mês a mês, como a planilha: entradas, saídas linha a linha, saldo em conta, investimentos e os próximos anos.</p><p class="note">Na tela que abrir, escolha "Salvar como PDF". No iPhone, toque em Compartilhar e depois em Imprimir.</p><div class="acts"><button class="btn" data-x>Fechar</button><button class="btn pri" id="anoOk">Abrir o PDF</button></div>`,w=>{w.querySelector('#anoOk').onclick=()=>{w.remove();imprimirHtml(html)}})}
+  sheet(`<h2>PDF do ano ${ano}</h2><p style="margin-top:0">Mês a mês, como a planilha: entradas, saídas linha a linha, saldo em conta, investimentos e os próximos anos.</p><p class="note">Na tela que abrir, escolha "Salvar como PDF". No iPhone, toque em Compartilhar e depois em Imprimir.</p><div class="acts"><button class="btn" data-x>Fechar</button><button class="btn pri" id="anoOk">Abrir o PDF</button></div>`,w=>{w.querySelector('#anoOk').onclick=()=>{gfTk('gf_pdf');w.remove();imprimirHtml(html)}})}
 function abrirAba(html){try{const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));const w=window.open(u,'_blank');if(!w)toast('Permita abrir janelas para ver o PDF.')}catch(e){toast('Não consegui abrir o PDF.')}}
 function imprimirHtml(html){try{const f=document.createElement('iframe');f.id='gfPrint';f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);const d=f.contentDocument;d.open();d.write(html);d.close();
     setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){abrirAba(html)}setTimeout(()=>f.remove(),60000)},400)}catch(e){abrirAba(html)}}
@@ -1445,7 +1447,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-q]'
   if(ob){bindConv(t);return}
   const d=t.dataset;
   if(d.pfa0){const x=PF.lista.find(y=>y.id===d.pfa0);if(x){sairCasaLocal();const n=JSON.parse(x.json);n.__pid=x.id;S={...novo(),...n};save();tab='mes';render()}return}
-  if(d.start){if(d.start==='casa'){window.GF_WEB?cwEntraManual():casaEntra();return}if(d.start==='conv'){ob={i:0,d:{modo:'eu',dia:'05'}};render()}else if(d.start==='ex'){S=exemplo();save();tab='inicio';render();toast('Família de exemplo: valores fictícios.')}else if(d.start==='up'){if(!sample)abrirUpload();else{const f=$('#fileIn');f.value='';f.click()}}else if(d.start==='imp')importar();else if(d.start==='gf')carregarGF();return}
+  if(d.start){if(d.start==='casa'){window.GF_WEB?cwEntraManual():casaEntra();return}if(d.start==='conv'){gfTk('gf_ini');ob={i:0,d:{modo:'eu',dia:'05'}};render()}else if(d.start==='ex'){gfTk('gf_ex');S=exemplo();save();tab='inicio';render();toast('Família de exemplo: valores fictícios.')}else if(d.start==='up'){gfTk('gf_up');if(!sample)abrirUpload();else{const f=$('#fileIn');f.value='';f.click()}}else if(d.start==='imp')importar();else if(d.start==='gf')carregarGF();return}
   if(t.id==='bComo'){comoFunciona();return}
   if(d.pfx&&!S){const x=PF.lista.find(y=>y.id===d.pfx);if(x)confirmar('Excluir o cadastro "'+esc(x.nome)+'"? Ele some deste celular.',()=>{PF.lista=PF.lista.filter(y=>y.id!==d.pfx);pfSave();render();toast('Cadastro excluído.')},'Excluir');return}
   if(!S)return;

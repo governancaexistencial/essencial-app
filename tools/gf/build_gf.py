@@ -77,7 +77,8 @@ troca("<li>Seus dados ficam numa área só sua, na sua conta. Nem quem criou o a
       "<li>Não tem conta nem cadastro. Suas contas ficam só neste celular, neste navegador: nem quem criou o app consegue ver.</li>"
       "<li>${window.GF_IA?'Faturas e extratos em PDF são lidos aqui no celular; foto vai para a leitura por inteligência artificial no nosso servidor e não fica guardada.':'Faturas, contas e extratos são lidos aqui no celular e não vão para servidor nenhum.'} Só o que você confirma entra no app. PDF com senha: a senha fica só no celular.</li>"
       "<li>Na casa compartilhada, as contas ficam guardadas cifradas no nosso servidor; só quem tem o link abre; nem nós conseguimos ler. Quem compartilhou pode remover uma pessoa a qualquer momento.</li>"
-      "<li>Se limpar o navegador ou trocar de celular, os dados não vão junto. Antes, toque em \"Copiar meus dados\" e guarde a cópia.</li>")
+      "<li>Se limpar o navegador ou trocar de celular, os dados não vão junto. Antes, toque em \"Copiar meus dados\" e guarde a cópia.</li>"
+      "<li>Contamos só números anônimos de uso (quantas pessoas abrem o app, terminam as perguntas e marcam contas), no máximo uma vez por dia em cada celular. Sem nome, sem valores e sem as suas contas.</li>")
 
 # ---------- leitura de faturas ----------
 troca("<p>Aqui o Claude lê a fatura ou o extrato e sugere contas, assinaturas e dívidas. Neste acesso a leitura não está disponível: abra o app pelo Claude, ou coloque tudo pela conversa.</p>",
