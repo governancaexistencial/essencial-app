@@ -48,10 +48,12 @@ with sync_playwright() as p:
     # 1) teste de 30 dias e trava depois
     c, pg, errs = novo(b, dt.datetime(2026, 12, 9, 9, 0))
     comecar(pg)
-    m = mais(pg); t('dia 1: Mais mostra o teste grátis com 30 dias', 'Teste grátis do Completo' in m and 'Faltam 30 dias' in m, m[:200])
+    m = mais(pg); t('dia 1: Mais mostra o teste grátis com 30 dias', 'Minha assinatura' in m and 'Teste grátis do Completo' in m and 'Faltam 30 dias' in m, m[:200])
+    pg.click('.tab[data-t="inicio"]'); pg.wait_for_timeout(300); t('dia 1: faixa no Início com dias e Assinar', pg.locator('.gfav').count() == 1 and '30 dias' in pg.inner_text('.gfav') and 'Assinar ou usar código' in pg.inner_text('.gfav'))
+    pg.click('.gfav'); pg.wait_for_timeout(300); t('a faixa abre a oferta com Tenho um código', pg.locator('#gfCod').count() == 1 and pg.locator('#gfPay').count() == 1); pg.click('.sheet [data-x]'); pg.wait_for_timeout(200)
     pg.click('.tab[data-t="plano"]'); pg.wait_for_timeout(400); t('no teste, o Plano abre', 'Faz parte do Completo' not in pg.inner_text('#app'))
     pular(pg, dt.datetime(2027, 1, 4, 9, 0))
-    pg.click('.tab[data-t="mes"]'); pg.wait_for_timeout(300); t('faltando 4 dias aparece o aviso suave', pg.locator('.gfav').count() == 1 and '4 dias' in pg.inner_text('.gfav'))
+    pg.click('.tab[data-t="mes"]'); pg.wait_for_timeout(300); t('faltando 4 dias a faixa avisa que acaba', pg.locator('.gfav.fim').count() == 1 and 'acaba em 4 dias' in pg.inner_text('.gfav'))
     pular(pg, dt.datetime(2027, 1, 9, 9, 0))
     pg.click('.tab[data-t="plano"]'); pg.wait_for_timeout(400); t('depois de 30 dias, o Plano fica no Completo', 'Faz parte do Completo' in pg.inner_text('#app'))
     pg.click('.tab[data-t="op"]'); pg.wait_for_timeout(400); t('depois de 30 dias, Propostas fica no Completo', 'Faz parte do Completo' in pg.inner_text('#app'))
@@ -62,6 +64,8 @@ with sync_playwright() as p:
     if pg.locator('#pOk').count(): pg.click('#pOk'); pg.wait_for_timeout(300)
     t('marcar conta funciona no grátis', pg.locator('.item .chk.on').count() == antes + 1, (antes, pg.locator('.item .chk.on').count()))
     m = mais(pg); t('Mais mostra Grátis', 'Grátis' in m and 'R$ 39,90' in m)
+    pg.click('.tab[data-t="inicio"]'); pg.wait_for_timeout(300); t('no grátis, o Início mostra a faixa do Completo', 'Ver o Completo' in pg.inner_text('.gfav'))
+    mais(pg)
     pg.click('#bAno'); pg.wait_for_timeout(300); t('PDF do ano abre a oferta', 'faz parte do Completo' in pg.inner_text('.sheet') and 'R$ 39,90' in pg.inner_text('.sheet'))
     t('oferta diz que não renova sozinho e tem 7 dias', 'não renova sozinho' in pg.inner_text('.sheet') and '7 dias' in pg.inner_text('.sheet'))
     # código errado e código vencido
