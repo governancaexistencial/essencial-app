@@ -83,6 +83,8 @@ with sync_playwright() as p:
             sai_fin = [i for i in st['itens'] if re.search(r'financ|parcela|presta', i.get('nome', ''), re.I)]
             sai += [(i['valor'], int(i.get('dia') or 1)) for i in sai_fin]
         falta_rec = sum(v for v, d in ent if d >= dia_hoje); falta_pag = sum(v for v, d in sai if d >= dia_hoje)
+        LIMR = re.compile(r'mercad|feira|restaur|combust|gasolin|lazer|farm|transporte', re.I)  # limites de gasto: o que sobra fica no caixa
+        falta_contas = sum(num(v) for n, (v, d) in F['fix'].items() if int(d) >= dia_hoje and not LIMR.search(n)) + (num(F['alu'][0]) if F['alu'] and int(F['alu'][1]) >= dia_hoje else 0) + (sum(i['valor'] for i in sai_fin if int(i.get('dia') or 1) >= dia_hoje) if F['mor'] == 'financiada' else 0)
         saldo = num(F['saldo'])
         t(f'{F["id"]}: Falta receber bate com a conta à parte', abs(frec - falta_rec) < 0.01, (frec, falta_rec))
         t(f'{F["id"]}: Falta pagar bate com a conta à parte', abs(fpag - falta_pag) < 0.01, (fpag, falta_pag, [(i['nome'], i['valor'], i.get('dia')) for i in st['itens']]))
@@ -127,7 +129,7 @@ with sync_playwright() as p:
         pg.screenshot(path=f'/tmp/fs/{F["id"]}-4-janeiro.png', full_page=True)
         jt = pg.inner_text('.wrap')
         mm = re.search(r'A pagar de meses anteriores · (R\$ [\d\.,]+)', jt)
-        t(f'{F["id"]}: pendente de janeiro = o que ficou sem pagar em dezembro (uma vez só)', mm and abs(num(mm.group(1)) - falta_pag) < 0.01, (mm and mm.group(1), falta_pag))
+        t(f'{F["id"]}: pendente de janeiro = contas sem pagar em dezembro, sem os limites de gasto (uma vez só)', mm and abs(num(mm.group(1)) - falta_contas) < 0.01, (mm and mm.group(1), falta_contas))
         t(f'{F["id"]}: janeiro mostra pendentes de dezembro', 'meses anteriores' in jt and 'era de dez/26' in jt, jt[:300])
         t(f'{F["id"]}: sem erros na página', not errs, errs)
         ctx.close()
