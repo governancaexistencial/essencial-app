@@ -222,6 +222,6 @@ function gfLeitorLocal(texto){
   if(J.anuidade&&bn)J.anuidade.banco=J.banco.nome;
   const cc=comprasCartao(lines);J.gastos=cc.gastos;J.dividas=cc.parc;
   return J}
-window.gfLeitorLocal=gfLeitorLocal;
+window.gfLeitorLocal=gfLeitorLocal;window.gfComprasCartao=comprasCartao;
 
 })();
