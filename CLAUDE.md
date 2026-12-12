@@ -16,6 +16,8 @@
 - Netlify: no máximo 1 publicação em produção por dia (até 24/12/2026), juntando tudo e publicando à noite, com aprovação do André.
 - ATENÇÃO (07/12/2026): os créditos do Netlify acabaram (123 publicações = 1.845 de 2.000 créditos; cada publicação custa 15; o resto quase não pesa). Créditos recompostos pelo André em 07/12 (1.500). Todo push no main sem [skip netlify] gasta 15 créditos: só 1 por noite, somando site e app, e Deploy Preview para testar.
 
+- CONGELAMENTO (12/12/2026, decisão do André: "Proteja o projeto"): Essencial GF sem novidades até 07/01/2027; só correção de erro ou pedido explícito do André, e no máximo 1 publicação por dia. Foco do projeto nesse período = cadastros na lista do livro. Detalhes na seção 15 do ESTRATEGIA.md (governanca-site).
+
 ## Registro de mudanças feitas direto no main
 
 - 30/11/2026 · 780e1be e 496382b (pedido do André, chat de desempenho):
