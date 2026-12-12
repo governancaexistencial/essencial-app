@@ -5,18 +5,19 @@ import http from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import casa from "../../netlify/functions/casa.mjs";
+import copia from "../../netlify/functions/copia.mjs";
 
 const PORTA = +process.argv[2] || 8766, RAIZ = path.resolve(".");
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".ico": "image/x-icon", ".svg": "image/svg+xml" };
 let offline = false; // para testar "sem internet": GET /__offline?on=1
 http.createServer(async (rq, rs) => {
-  const u = new URL(rq.url, "http://127.0.0.1:" + PORTA);
+  const u = new URL(rq.url, "http://" + (rq.headers.host || "127.0.0.1:" + PORTA));
   if (u.pathname === "/__offline") { offline = u.searchParams.get("on") === "1"; rs.end("ok"); return; }
-  if (u.pathname === "/.netlify/functions/casa") {
+  if (u.pathname === "/.netlify/functions/casa" || u.pathname === "/.netlify/functions/copia") {
     if (offline) { rq.socket.destroy(); return; }
     const chunks = []; for await (const c of rq) chunks.push(c);
     const req = new Request(u.href, { method: rq.method, headers: rq.headers, body: rq.method === "POST" ? Buffer.concat(chunks) : undefined });
-    const r = await casa(req);
+    const r = await (u.pathname.endsWith("copia") ? copia : casa)(req);
     rs.writeHead(r.status, Object.fromEntries(r.headers)); rs.end(Buffer.from(await r.arrayBuffer())); return;
   }
   if (u.pathname === "/.netlify/functions/ler") { rs.writeHead(200, { "content-type": "application/json" }); rs.end('{"ok":false}'); return; }

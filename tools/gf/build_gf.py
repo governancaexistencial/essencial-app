@@ -77,7 +77,8 @@ troca("<li>Seus dados ficam numa área só sua, na sua conta. Nem quem criou o a
       "<li>Não tem conta nem cadastro. Suas contas ficam só neste celular, neste navegador: nem quem criou o app consegue ver.</li>"
       "<li>${window.GF_IA?'Faturas e extratos em PDF são lidos aqui no celular; foto vai para a leitura por inteligência artificial no nosso servidor e não fica guardada.':'Faturas, contas e extratos são lidos aqui no celular e não vão para servidor nenhum.'} Só o que você confirma entra no app. PDF com senha: a senha fica só no celular.</li>"
       "<li>Na casa compartilhada, as contas ficam guardadas cifradas no nosso servidor; só quem tem o link abre; nem nós conseguimos ler. Quem compartilhou pode remover uma pessoa a qualquer momento.</li>"
-      "<li>Se limpar o navegador ou trocar de celular, os dados não vão junto. Antes, toque em \"Copiar meus dados\" e guarde a cópia.</li>"
+      "<li>Com a digital ou o rosto ativos, o app guarda uma cópia cifrada no nosso servidor para você recuperar tudo num celular novo. A chave fica só na sua conta Google ou Apple: nós não conseguimos ler.</li>"
+      "<li>Sem a digital ativa, se limpar o navegador ou trocar de celular, os dados não vão junto. Antes, toque em \"Copiar meus dados\" e guarde a cópia.</li>"
       "<li>Contamos só números anônimos de uso (quantas pessoas abrem o app, terminam as perguntas e marcam contas), no máximo uma vez por dia em cada celular. Sem nome, sem valores e sem as suas contas.</li>")
 
 # ---------- leitura de faturas ----------

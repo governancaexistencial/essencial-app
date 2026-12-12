@@ -39,7 +39,7 @@ with sync_playwright() as p:
         pg.clock.install(time=dt.datetime(2026, 12, 9, 8, 0))
         pg.goto("http://127.0.0.1:8766/gf/"); pg.wait_for_timeout(600)
         pg.click('[data-start="conv"]'); pg.wait_for_timeout(200); pg.fill('#cvN', F['nome']); pg.keyboard.press('Enter'); pg.wait_for_timeout(200)
-        if pg.locator('#cvPin').count(): pg.click('#cvS'); pg.wait_for_timeout(200)
+        if pg.locator('#cvPin, #cvPin0').count(): pg.click('#cvS'); pg.wait_for_timeout(200)
         pg.click(f'[data-mo="{F["modo"]}"]'); pg.wait_for_timeout(100)
         if F.get('outra'): pg.fill('#cvP', F['outra'])
         pg.click('#cvOk'); pg.wait_for_timeout(250)
