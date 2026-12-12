@@ -463,7 +463,7 @@ window.gfLeitorLocal=gfLeitorLocal;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="12/12/2026 16:40";
+window.GF_WEB=true;window.GF_VERSAO="12/12/2026 19:04";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -1374,6 +1374,7 @@ function vMes(){
   h+=`<button class="gestb" id="bGest"><span>☰ Gestão de contas</span><span class="mut">incluir, alterar, excluir ›</span></button>`;
   if(!VP&&!SIMP){const gc=gastosCard(mes,'Para onde vai o dinheiro em '+curto(mes));if(gc)h+=`<details class="gdet"><summary><span>▤ Por grupo</span><span class="mut">para onde vai o dinheiro ›</span></summary>${gc}</details>`}
   if(!VP){
+  h+=fatBloco(mes);
   if(r.P.length){const linP=p=>{const pg=p.pg,v=pg?+pg.valor:+p.valor,en=p.tipo==='entrada',pk=esc(p.orig+'|'+p.id);return `<div class="item${pg?'':' lt'}"><button class="chk${pg?' on':' atr'}" data-pk="${pk}" aria-label="${pg?'Desmarcar':'Marcar'} ${esc(p.nome)}">${pg?OK:'!'}</button><button class="nm" data-pk="${pk}"><span class="t">${esc(p.nome)}</span><span class="s${pg?'':' late'}">${pg?(en?'Recebido':'Pago')+' em '+curto(mes)+' · era de '+curto(p.orig):(en?'Não recebido':p.grupo==='guardar'?'Não guardado':'Não paga')+' · era de '+curto(p.orig)}</span></button><span class="val${en?' in':''}">${brl(v)}</span></div>`};
     const PR=r.P.filter(p=>p.tipo==='entrada'),PP=r.P.filter(p=>p.tipo!=='entrada'&&p.grupo!=='guardar'),PG=r.P.filter(p=>p.grupo==='guardar'),sm=a=>a.reduce((x,p)=>x+(p.pg?0:+p.valor||0),0);
     if(PR.length)h+=`<div class="sec" style="color:#2f7a4f">A receber de meses anteriores · ${brl(sm(PR))}</div><div class="card" style="border-color:#2f7a4f">${PR.map(linP).join('')}</div>`;
@@ -1696,6 +1697,32 @@ function conferirFatura(cid0){const C=S.cartoes||[],usados=[...new Set(ccLanc().
       const sv=()=>{S.fatConf=S.fatConf||{};S.fatConf[cid+'|'+V]={fat:f,app,em:Date.now(),por:S.familia.eu}};const ok=o.querySelector('#fcOk');if(ok)ok.onclick=()=>{sv();save();w.remove();toast('Fatura anotada.')};
       const l=o.querySelector('#fcL');if(l)l.onclick=()=>{sv();S.itens.push({id:uid(),nome:'Diferença da fatura '+ccNome(cid),tipo:'saida',grupo:'dividas',valor:d,dia:String((C.find(x=>x.id===cid)||{}).venc||''),inicio:V,fim:V,quem:'',por:S.familia.eu,criado:Date.now()});save();w.remove();render();toast('Diferença lançada em '+curto(V)+'.')}};inp.oninput=dif;dif()};
   sheet(`<h2>Conferir a fatura</h2><p class="mut" style="margin-top:-6px">Compare o que você marcou no cartão com o valor que veio na fatura.</p><div class="g2">${C.length?`<div><label for="fcC">Cartão</label><select id="fcC">${C.map(c=>`<option value="${esc(c.id)}"${c.id===cid?' selected':''}>${esc(c.banco)}</option>`).join('')}</select></div>`:''}<div><label for="fcM">Fatura que vence em</label><select id="fcM">${[-1,0,1,2].map(j=>{const v=addM(mes,j);return `<option value="${v}"${v===V?' selected':''}>${longo(v)}</option>`}).join('')}</select></div></div><div id="fcB"></div><div class="acts"><button class="btn ghost full" data-x>Fechar</button></div>`,w=>{const c=w.querySelector('#fcC');if(c)c.onchange=()=>{cid=c.value;draw(w)};w.querySelector('#fcM').onchange=e=>{V=e.target.value;draw(w)};draw(w)})}
+/* 12/12 (pedido do André): faturas dos cartões no Mês. A fatura prevista = linhas do plano pagas naquele cartão + parcelas antigas do cartão que vencem no mês.
+   Marcar a fatura marca essas linhas juntas (nada conta duas vezes); a diferença entre o valor pago e o previsto vira uma conta à parte (a mais) ou sai da linha de limite (a menos). */
+const r2=v=>Math.round(v*100)/100;
+function fatMes(k){const C=S.cartoes||[];if(!C.length||!SEM_CARTAO)return [];const L=itensDoMes(k),GP=gcPar();
+  return C.map(c=>{const its=L.filter(i=>i.cartao===c.id&&i.tipo==='saida'&&(!i.src||i.src==='item')&&i.conta!=='pj'),pa=r2(GP.filter(x=>/^pg_/.test(x.g.id)&&x.cid===c.id&&x.venc===k).reduce((a,x)=>a+x.v,0)),pg=((S.fatPg||{})[k]||{})[c.id];
+    const vl=i=>{const m=marca(k,i.id);return m&&!m.aberto&&m.valor!=null?+m.valor:+i.valor||0};return {c,its,pa,prev:r2(its.reduce((a,i)=>a+vl(i),0)+pa),pg}}).filter(f=>f.prev>0||f.pg)}
+function fatBloco(k){const F=fatMes(k);if(!F.length)return '';const dia=hoje.getDate();
+  return `<div class="sec">Faturas dos cartões</div><div class="card">${F.map(f=>{const pg=f.pg,late=!pg&&((k===curKey&&+f.c.venc&&+f.c.venc<dia)||k<curKey),nm=f.its.map(i=>i.nome.split(/[:·(]/)[0].trim()).concat(f.pa?['parcelas antigas']:[]).join(', ');
+    return `<div class="item${late?' lt':''}"><button class="chk${pg?' on':late?' atr':''}" data-fatc="${esc(f.c.id)}" aria-label="${pg?'Ver':'Marcar'} a fatura ${esc(f.c.banco)}">${pg?OK:late?'!':''}</button><button class="nm" data-fatc="${esc(f.c.id)}"><span class="t">Fatura ${esc(f.c.banco)}</span><span class="s${late?' late':''}">${late?'Atrasada · ':''}${f.c.venc?'Dia '+dd(String(f.c.venc)):'Sem dia'} · ${pg?'paga'+(pg.data?' em '+esc(pg.data.slice(8,10)+'/'+pg.data.slice(5,7)):''):esc(nm)}</span></button><span class="val">${brl(pg?pg.v:f.prev)}</span></div>`}).join('')}</div><p class="note" style="margin:-4px 4px 10px">Marcar a fatura marca junto as linhas pagas nesse cartão.</p>`}
+function fatPagar(f,k,V,data){const c=f.c;S.fatPg=S.fatPg||{};S.fatPg[k]=S.fatPg[k]||{};S.marcas[k]=S.marcas[k]||{};
+  f.its.forEach(i=>{const m=marca(k,i.id);if(m&&!m.aberto)return;S.marcas[k][i.id]={valor:m&&m.aberto?Math.max(+m.valor||0,+i.valor||0):+i.valor||0,data,cc:c.id,fat:c.id,por:S.familia.eu,em:Date.now()}});
+  if(f.pa>0){const pi=itensDoMes(k).find(i=>i.id==='fat_pa');if(pi){const m=marca(k,'fat_pa'),gs=(m&&m.gs?m.gs:[]).filter(g=>g.fat!==c.id);gs.push({v:f.pa,d:data,cc:c.id,fat:c.id});const v=r2(gs.reduce((a,g)=>a+g.v,0));const o={valor:v,data,gs,por:S.familia.eu,em:Date.now()};if(v<(+pi.valor||0)-0.5)o.aberto=true;S.marcas[k].fat_pa=o}}
+  const d=r2(V-f.prev);let difId=null;
+  if(d>0.5){difId=uid();S.itens.push({id:difId,nome:'Diferença da fatura '+c.banco,tipo:'saida',grupo:'dividas',valor:d,dia:String(c.venc||''),inicio:k,fim:k,quem:'',por:S.familia.eu,criado:Date.now(),difFat:c.id});S.marcas[k][difId]={valor:d,data,fat:c.id,por:S.familia.eu,em:Date.now()}}
+  else if(d<-0.5){const alvo=f.its.filter(i=>ehLimite(i)).concat(f.its.slice().sort((a,b)=>(+b.valor||0)-(+a.valor||0)));let resto=-d;for(const i of alvo){const m=S.marcas[k][i.id];if(!m||m.fat!==c.id||resto<=0)continue;const tira=Math.min(resto,+m.valor||0);m.valor=r2((+m.valor||0)-tira);resto=r2(resto-tira)}}
+  S.fatPg[k][c.id]={v:V,prev:f.prev,dif:d,difId,data,por:S.familia.eu,em:Date.now()};logH('Fatura '+c.banco+' de '+curto(k)+' paga: '+brl2(V),c.id);save();render();toast(Math.abs(d)<=0.5?'Fatura paga. As linhas do cartão foram marcadas.':d>0?'Fatura paga. '+brl2(d)+' a mais entrou como conta à parte.':'Fatura paga. '+brl2(-d)+' a menos ficou no caixa.')}
+function fatDesfazer(cid,k){const pg=((S.fatPg||{})[k]||{})[cid];if(!pg)return;const M=S.marcas[k]||{};S.marcasX=S.marcasX||{};S.marcasX[k]=S.marcasX[k]||{};
+  Object.keys(M).forEach(id=>{const m=M[id];if(m&&m.fat===cid&&id!=='fat_pa'){delete M[id];S.marcasX[k][id]=Date.now()}});
+  if(M.fat_pa&&M.fat_pa.gs){const gs=M.fat_pa.gs.filter(g=>g.fat!==cid);if(gs.length!==M.fat_pa.gs.length){if(!gs.length){delete M.fat_pa;S.marcasX[k].fat_pa=Date.now()}else{M.fat_pa.gs=gs;M.fat_pa.valor=r2(gs.reduce((a,g)=>a+g.v,0));M.fat_pa.aberto=true;M.fat_pa.em=Date.now()}}}
+  if(pg.difId)S.itens=S.itens.filter(i=>i.id!==pg.difId);delete S.fatPg[k][cid];logH('Fatura '+ccNome(cid)+' de '+curto(k)+' desmarcada',cid);save();render();toast('Fatura desmarcada.')}
+function fatura(cid,k=mes){const f=fatMes(k).find(x=>x.c.id===cid);if(!f)return;const pg=f.pg;
+  const lin=f.its.map(i=>{const m=marca(k,i.id);return `<div class="row"><span>${esc(i.nome)}${m&&!m.aberto&&m.fat!==cid?' <span class="mut">· já marcada</span>':''}</span><b class="val">${brl2(m&&!m.aberto&&m.valor!=null?+m.valor:+i.valor||0)}</b></div>`}).join('')+(f.pa?`<div class="row"><span>Parcelas antigas deste cartão</span><b class="val">${brl2(f.pa)}</b></div>`:'');
+  const tot=`<div class="row" style="border-top:1px solid #e6e1d6;padding-top:6px"><span><b>Previsto pelo plano</b></span><b class="val">${brl2(f.prev)}</b></div>`;
+  if(pg){sheet(`<h2>Fatura ${esc(f.c.banco)}</h2><p class="mut" style="margin-top:-6px">${longo(k)} · paga${pg.data?' em '+esc(pg.data.slice(8,10)+'/'+pg.data.slice(5,7)):''}</p>${lin}${tot}<div class="row"><span><b>Valor pago</b></span><b class="val">${brl2(pg.v)}</b></div>${Math.abs(pg.dif)>0.5?`<p class="mut">${pg.dif>0?'Veio '+brl2(pg.dif)+' a mais: entrou como "Diferença da fatura".':'Veio '+brl2(-pg.dif)+' a menos: ficou no caixa.'}</p>`:''}<div class="acts"><button class="btn ghost" data-x>Fechar</button><button class="btn del" id="fdX">Desmarcar a fatura</button></div>`,w=>{w.querySelector('#fdX').onclick=()=>{w.remove();fatDesfazer(cid,k)}});return}
+  sheet(`<h2>Fatura ${esc(f.c.banco)}</h2><p class="mut" style="margin-top:-6px">${longo(k)}${f.c.venc?' · vence dia '+dd(String(f.c.venc)):''}. Marcar a fatura marca junto estas linhas:</p>${lin}${tot}<div class="g2"><div><label for="fpV">Valor pago (R$)</label><input id="fpV" inputmode="decimal" value="${esc(fmtIn(f.prev))}"></div><div><label for="fpD">Pago em</label><input id="fpD" type="date" value="${hojeISO}"></div></div><div id="fpM"></div><div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn pri" id="fpOk">Marcar como paga</button></div>`,w=>{const inp=w.querySelector('#fpV'),o=w.querySelector('#fpM'),dif=()=>{const d=r2(num(inp.value)-f.prev);o.innerHTML=!inp.value.trim()||Math.abs(d)<=0.5?'':d>0?`<p class="late">${brl2(d)} a mais que o plano: entra como "Diferença da fatura" (gasto não previsto, juros ou anuidade).</p>`:`<p class="mut">${brl2(-d)} a menos que o plano: fica no caixa.</p>`};inp.oninput=dif;dif();
+    w.querySelector('#fpOk').onclick=()=>{const V=num(inp.value);if(!(V>=0)||!inp.value.trim()){inp.focus();return}w.remove();fatPagar(f,k,V,w.querySelector('#fpD').value||hojeISO)}})}
 /* posição na lista dentro do grupo: -1 primeiro, 0 pelo dia, 1 último (S.ordem[id]) */
 let cartAberto=false;document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='cartDet')cartAberto=e.target.open},true);
 const posL=i=>{const v=S&&S.ordem&&S.ordem[i.id];return v==null?500:+v};
@@ -2065,6 +2092,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-q]'
   if(d.t){tab=d.t;render();window.scrollTo(0,0);return}
   if(d.pk){pendente(d.pk);return}
   if(d.rsx!==undefined){const j=+d.rsx;confirmar('Tirar este resgate?',()=>{((S.resg||{})[mes]||[]).splice(j,1);save();render()},'Tirar');return}
+  if(d.fatc){fatura(d.fatc);return}
   if(d.mk){const mm=marca(mes,d.mk);if(mm&&mm.aberto){abrirConta(d.mk);return}mm?desmarcar(d.mk):marcar(d.mk);return}
   if(d.op){abrirConta(d.op);return}
   if(d.q){formConta(null,d.q);return}
