@@ -12,7 +12,8 @@ BASE = """S.itens=[{id:'sal',nome:'Salário',tipo:'entrada',grupo:'entradas',val
 {id:'alu',nome:'Aluguel',tipo:'saida',grupo:'moradia',valor:3500,dia:'10',inicio:'2026-12'},
 {id:'merc',nome:'Supermercado',tipo:'saida',grupo:'mercado',valor:3000,dia:'21',inicio:'2026-12',cartao:'c1'},
 {id:'pet',nome:'Pet',tipo:'saida',grupo:'outros',valor:400,dia:'21',inicio:'2026-12',cartao:'c1'},
-{id:'ass',nome:'Assinaturas',tipo:'saida',grupo:'lazer',valor:200,dia:'30',inicio:'2026-12',cartao:'c2'}];
+{id:'ass',nome:'Assinaturas',tipo:'saida',grupo:'lazer',valor:200,dia:'30',inicio:'2026-12',cartao:'c2'},
+{id:'gsob',nome:'Guardar a sobra',tipo:'saida',grupo:'guardar',valor:0,dia:'30',inicio:'2026-12',sobra:true}];
 S.assinaturas=[];S.dividas=[];S.bens=[];S.marcas={};S.fechados={};
 S.gastosC=[{id:'pg_1',valor:3000,data:'2026-11-10',onde:'Parcela antiga',cid:'c1',parc:10,item:null,v0:'2026-12'},
 {id:'pg_2',valor:500,data:'2026-11-10',onde:'Parcela antiga 2',cid:'c2',parc:5,item:null,v0:'2026-12'}];
@@ -43,8 +44,9 @@ with sync_playwright() as p:
     t('bloco "Faturas dos cartões" com os 2 cartões', 'Faturas dos cartões' in tx and 'Fatura Cartão Azul' in tx and 'Fatura Cartão Verde' in tx)
     t('fatura prevista = linhas + parcelas antigas (3.000 + 400 + 300 = 3.700)', pg.evaluate("fatMes('2026-12').find(f=>f.c.id==='c1').prev") == 3700)
     t('Cartão Verde: 200 + 100 = 300', pg.evaluate("fatMes('2026-12').find(f=>f.c.id==='c2').prev") == 300)
-    sai0 = R(pg, 'sai')
+    sai0 = R(pg, 'sai'); sob0 = pg.evaluate("itensTudo('2026-12').find(i=>i.id==='gsob').valor")
     pagar(pg, 'c1')
+    t('Guardar a sobra não muda ao pagar a fatura em parte', pg.evaluate("itensTudo('2026-12').find(i=>i.id==='gsob').valor") == sob0, sob0)
     t('marcar a fatura marca as linhas do cartão', M(pg, 'merc') == 3000 and M(pg, 'pet') == 400)
     t('parcelas antigas do cartão marcadas em parte (300 de 400)', M(pg, 'fat_pa') == 300 and pg.evaluate("JSON.parse(localStorage.getItem('essencial2')).marcas['2026-12'].fat_pa.aberto") is True)
     t('saldo real = − 3.700 (uma vez só)', R(pg, 'fimReal') == -3700, R(pg, 'fimReal'))
