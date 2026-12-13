@@ -45,7 +45,7 @@ with sync_playwright() as p:
     tx = pg.inner_text('#app')
     t('empresa em mês futuro: 2 cards, saldo inicial previsto', pg.locator('.s3.s2 > div').count() == 2 and 'Saldo inicial previsto' in tx and 'Já aconteceu' not in tx)
     pg.click('#bNova'); pg.wait_for_timeout(400)
-    t('Nova conta sem "No cartão" e valor com "Digite"', pg.locator('#cCC').count() == 0 and pg.get_attribute('#cV', 'placeholder') == 'Digite')
+    t('Nova conta: "Como paga" com "Na fatura do cartão" (12/12) e valor com "Digite"', pg.locator('#cCC option', has_text='Na fatura do Cartão Azul').count() == 1 and pg.get_attribute('#cV', 'placeholder') == 'Digite')
     t('sem erros na página', not errs, errs)
     b.close()
 print(f"sem cartão: {ok} ok, {falhas} falhas")
