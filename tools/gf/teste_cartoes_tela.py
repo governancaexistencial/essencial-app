@@ -64,7 +64,7 @@ with sync_playwright() as p:
     # investimentos
     pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="inv"]'); pg.wait_for_timeout(400)
     t('tela Investimentos com o valor do plano', 'Reserva' in pg.inner_text('#app') and 'Valor do plano' in pg.inner_text('#app'))
-    pg.click('[data-inv="inv1"]'); pg.wait_for_timeout(300); pg.fill('#ivV', '12000'); pg.fill('#ivT', '0,8'); pg.click('#ivOk'); pg.wait_for_timeout(600)
+    pg.click('[data-inv="inv1"]'); pg.wait_for_timeout(300); pg.fill('#ivV', '12000'); pg.fill('#ivT', '0,8'); pg.select_option('#ivM', '2026-12'); pg.click('#ivOk'); pg.wait_for_timeout(600)
     bem = J(pg)['bens'][0]
     t('valor atualizado com data e quem', bem['valor'] == 12000 and bem['valorMes'] == '2026-12' and bem.get('atu') and len(bem['hist']) == 1 and bem['hist'][0]['de'] == 10000)
     t('taxa nova a partir do mês seguinte', any(x.get('de') == '2027-01' and x['am'] == 0.8 for x in bem['taxas']) and bem.get('taxasMan'))
