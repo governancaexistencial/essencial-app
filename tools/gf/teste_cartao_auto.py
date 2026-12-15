@@ -59,7 +59,7 @@ with sync_playwright() as p:
     t('fev/27 = 240 (duas parcelas), mai/27 = 120', round(pg.evaluate(f"gcPar().filter(x=>x.cid==='{cid}'&&x.venc==='2027-02').reduce((a,x)=>a+x.v,0)")) == 240 and round(pg.evaluate(f"gcPar().filter(x=>x.cid==='{cid}'&&x.venc==='2027-05').reduce((a,x)=>a+x.v,0)")) == 120)
     t('histórico registra o cartão criado pela fatura', any('criado pela fatura' in h['txt'] for h in s.get('hist', [])))
     pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="cart"]'); pg.wait_for_timeout(400); sobe(pg)
-    t('na 2ª fatura acha o cartão já cadastrado', pg.locator('#saC').input_value() == cid)
+    t('na 2ª fatura reconhece o cartão e vai direto para o antes × depois', pg.locator('#saC').count() == 0 and pg.locator('#caOk').count() == 1 and 'Inter Gold' in pg.inner_text('.sheet h2'))
     pg.click('.sheet [data-x]'); pg.wait_for_timeout(300)
     t('sem erros na página', not errs, errs)
     b.close()
