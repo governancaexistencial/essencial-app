@@ -1,5 +1,5 @@
 """Subir a fatura de um cartão que ainda não existe (pedido do André em 13/12/2026): o app lê nome, vencimento, total e parcelas,
-propõe o cartão novo (ou acha o cadastrado) e só grava depois do antes × depois; cancelar não deixa o cartão. Dados fictícios.
+acha o cartão cadastrado e só grava depois do antes × depois; desde 18/12 (pedido do André) cartão não reconhecido dá erro e não cria nada. Dados fictícios.
 Rodar com: node tools/gf/servidor_teste.mjs 8766"""
 import datetime as dt, os, tempfile
 from playwright.sync_api import sync_playwright
@@ -43,24 +43,22 @@ with sync_playwright() as p:
     t('lê total, vencimento e nome', r[0]['total'] == 640 and r[1]['banco'] == 'Inter Gold' and r[1]['venc'] == 10 and r[1]['V'] == '2027-01', r)
     t('lê as 2 parcelas (03/10 e 02/04) e ignora a compra à vista', sorted((x['rest'], x['v']) for x in r[0]['parc']) == [(2, 120), (7, 120)], r[0]['parc'])
     sobe(pg)
-    t('propõe cartão novo com o nome lido', pg.locator('#saC').input_value() == '__novo' and pg.locator('#saB').input_value() == 'Inter Gold')
-    t('fatura vence em jan/27 (lido do PDF)', pg.locator('#saM').input_value() == '2027-01')
-    pg.click('#saOk'); pg.wait_for_timeout(500)
-    t('antes × depois do cartão novo', 'cartão novo' in pg.inner_text('.sheet'))
-    pg.click('.sheet [data-x]'); pg.wait_for_timeout(600)
-    t('cancelar não deixa o cartão', [c['banco'] for c in J(pg)['cartoes']] == ['Cartão Azul'], [c['banco'] for c in J(pg)['cartoes']])
-    sobe(pg); pg.click('#saOk'); pg.wait_for_timeout(500); pg.click('#caOk'); pg.wait_for_timeout(700)
-    s = J(pg); nv = [c for c in s['cartoes'] if c['banco'] == 'Inter Gold']
-    t('salvar cria o cartão com vencimento dia 10', len(nv) == 1 and int(nv[0]['venc']) == 10, s['cartoes'])
-    cid = nv[0]['id'] if nv else ''
+    t('cartão que não está no app: dá erro e não cria nada (pedido do André em 18/12)', 'Não consegui ler esta fatura com segurança' in pg.inner_text('.sheet') and 'Nada foi alterado' in pg.inner_text('.sheet') and pg.locator('#caOk').count() == 0)
+    pg.click('.sheet [data-x]'); pg.wait_for_timeout(400)
+    t('nenhum cartão criado', [c['banco'] for c in J(pg)['cartoes']] == ['Cartão Azul'], [c['banco'] for c in J(pg)['cartoes']])
+    pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('essencial2'));S.cartoes.push({id:'c2',banco:'Inter Gold',anuidade:0,fecha:3,venc:10,mesmo:true});localStorage.setItem('essencial2',JSON.stringify(S))})()")
+    pg.evaluate("sessionStorage.clear()"); pg.reload(); pg.wait_for_timeout(1000)
+    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="cart"]'); pg.wait_for_timeout(400); sobe(pg)
+    t('cartão cadastrado: reconhece e vai direto para o antes × depois', pg.locator('#saC').count() == 0 and pg.locator('#caOk').count() == 1 and 'Inter Gold' in pg.inner_text('.sheet h2'))
+    pg.click('#caOk'); pg.wait_for_timeout(700)
+    s = J(pg); cid = 'c2'
     t('fatura de jan/27 fechada em 640', (s.get('fatReal', {}).get('2027-01', {}).get(cid) or {}).get('v') == 640)
     fx = [g for g in s.get('gastosC', []) if g['cid'] == cid]
     t('parcelas que faltam viram as próximas faturas', sorted((g['parc'], g['valor']) for g in fx) == [(2, 240), (7, 840)], fx)
     t('fev/27 = 240 (duas parcelas), mai/27 = 120', round(pg.evaluate(f"gcPar().filter(x=>x.cid==='{cid}'&&x.venc==='2027-02').reduce((a,x)=>a+x.v,0)")) == 240 and round(pg.evaluate(f"gcPar().filter(x=>x.cid==='{cid}'&&x.venc==='2027-05').reduce((a,x)=>a+x.v,0)")) == 120)
-    t('histórico registra o cartão criado pela fatura', any('criado pela fatura' in h['txt'] for h in s.get('hist', [])))
-    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="cart"]'); pg.wait_for_timeout(400); sobe(pg)
-    t('na 2ª fatura reconhece o cartão e vai direto para o antes × depois', pg.locator('#saC').count() == 0 and pg.locator('#caOk').count() == 1 and 'Inter Gold' in pg.inner_text('.sheet h2'))
-    pg.click('.sheet [data-x]'); pg.wait_for_timeout(300)
+    t('vencimento do cartão continua dia 10', [int(c['venc']) for c in s['cartoes'] if c['id'] == cid] == [10])
+    r2 = pg.evaluate("t=>lerCabFatura(t).banco", "Fatura do cartao ITAU BLACK\nTotal lancamentos inter. em R$ 10,00\nVencimento 21/01/2027")
+    t('"inter." (internacionais) não vira banco Inter', r2.startswith('Itaú'), r2)
     t('sem erros na página', not errs, errs)
     b.close()
 print(f"cartão pela fatura: {ok} ok, {falhas} falhas")
