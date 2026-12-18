@@ -76,7 +76,9 @@ with sync_playwright() as p:
     # marcar num e ver no outro
     mes(A); ids = ids_mk(A)
     t("tem contas para marcar", len(ids) >= 6, len(ids))
-    A.click(f'[data-mk="{ids[0]}"]'); A.wait_for_timeout(1500)
+    A.click(f'[data-mk="{ids[0]}"]'); A.wait_for_timeout(300)
+    if A.locator('#gdOk').count(): A.click('#gdOk')
+    A.wait_for_timeout(1500)
     B.evaluate("gfCasa.puxar()"); B.wait_for_timeout(800)
     t("marcação do Ana chegou na Bia", ids[0] in marca_ids(B))
     t("aviso 'Atualizado por Ana'", "Atualizado por Ana" in toast_txt(B), toast_txt(B))

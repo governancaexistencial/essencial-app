@@ -62,6 +62,7 @@ with sync_playwright() as p:
     antes = pg.locator('.item .chk.on').count()
     pg.locator('.item:not(.lt) .chk:not(.on)').first.click(); pg.wait_for_timeout(300)
     if pg.locator('#pOk').count(): pg.click('#pOk'); pg.wait_for_timeout(300)
+    if pg.locator('#gdOk').count(): pg.click('#gdOk'); pg.wait_for_timeout(300)
     t('marcar conta funciona no grátis', pg.locator('.item .chk.on').count() == antes + 1, (antes, pg.locator('.item .chk.on').count()))
     m = mais(pg); t('Mais mostra Grátis', 'Grátis' in m and 'R$ 39,90' in m)
     pg.click('.tab[data-t="inicio"]'); pg.wait_for_timeout(300); t('no grátis, o Início mostra a faixa do Completo', 'Ver o Completo' in pg.inner_text('.gfav'))

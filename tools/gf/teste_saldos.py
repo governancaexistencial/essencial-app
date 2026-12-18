@@ -43,7 +43,7 @@ with sync_playwright() as p:
         t(f"{w} jan: saldo inicial real com data", "Saldo em 01/01/2027" in tx and "real: fim de dez/26" in tx, tx[:600])
         t(f"{w} jan: a receber de antes separado", "A receber de meses anteriores · R$ 10.000" in tx, tx[:900])
         t(f"{w} jan: a pagar de antes separado", "A pagar de meses anteriores · R$ 3.000" in tx)
-        t(f"{w} jan: a guardar de antes separado", "A guardar de meses anteriores · R$ 7.000" in tx)
+        t(f"{w} jan: o guardar de antes entra na linha do Guardar (18/12)", "A guardar de meses anteriores" not in tx and "inclui R$ 7.000" in tx)
         top = " ".join(pg.inner_text(".top").split())
         t(f"{w} jan: plano soma pendentes", "Plano R$ 20.000 R$ 6.000" in top and "recebimento" in top, top)
         jan_fechado = saldo_prev(tx)

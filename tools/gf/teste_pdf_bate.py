@@ -35,6 +35,7 @@ with sync_playwright() as p:
         pg.locator('.item .chk').nth(i).click(); pg.wait_for_timeout(250)
         if pg.locator('#pOk').count():
             pg.fill('#pV', str(100 + i)); pg.click('#pOk'); pg.wait_for_timeout(300)
+        if pg.locator('#gdOk').count(): pg.click('#gdOk'); pg.wait_for_timeout(300)
     confere("com marcações")
     # vai para janeiro com pendentes e paga uma
     pg.click('#mN'); pg.wait_for_timeout(400)

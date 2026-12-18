@@ -107,6 +107,7 @@ with sync_playwright() as p:
         pg.click('.tab[data-t="mes"]'); pg.wait_for_timeout(200)
         mk = pg.eval_on_selector_all("[data-mk]", "e=>e.map(x=>x.dataset.mk)")
         pg.click(f'[data-mk="{mk[0]}"]'); pg.wait_for_timeout(300)
+        if pg.locator('#gdOk').count(): pg.click('#gdOk'); pg.wait_for_timeout(300)
         t(f"{w} marcar conta", pg.is_visible(f'.chk.on[data-mk="{mk[0]}"]'))
         bts = pg.locator("button", has_text="Fechar o mês")
         if bts.count():
