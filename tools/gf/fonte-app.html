@@ -1285,7 +1285,7 @@ function projetar(S0,ini,n){const S={...S0,bens:(S0.bens||[]).slice()};const PJU
       if(lig){D[d.id]-=Math.min(lig,D[d.id])}else if(+d.parcela>0&&!(d.fim&&k>d.fim)&&!(d.desde&&k<d.desde)){const p=Math.min(+d.parcela,D[d.id]);D[d.id]-=p;sai+=p}
       if(d.fim&&k>=d.fim)D[d.id]=0});
     const sobra=ent-sai;if(dest){B[dest.id]+=sobra;if(sobra>0)base[dest.id]+=sobra;else base[dest.id]=Math.max(0,base[dest.id]+sobra);
-      /* 18/12: Guardar marcado com outro destino (Previdência, Safra da Arlete…) sai do destino da sobra e vai para o escolhido */
+      /* 18/12: Guardar marcado com outro destino (previdência, outro investimento…) sai do destino da sobra e vai para o escolhido */
       Object.entries(S0.marcas||{}).forEach(([k2,o])=>Object.entries(o||{}).forEach(([id,m])=>{if(!m||!m.bem||m.bem===dest.id||B[m.bem]==null)return;const it=k2===k&&(S0.itens||[]).find(x=>x.id===id&&x.grupo==='guardar');if(!(it||m.gx===k))return;const x=+m.valor||0;B[m.bem]+=x;base[m.bem]=(base[m.bem]||0)+x;B[dest.id]-=x;base[dest.id]=Math.max(0,base[dest.id]-x)}))}
     const cat={livres:0,prev:0,imoveis:0,carros:0,outros:0,dividas:0};
     (S.bens||[]).forEach(b=>{const c=b.tipo==='investimento'?'livres':b.tipo==='previdencia'?'prev':b.tipo==='imovel'?'imoveis':b.tipo==='carro'?'carros':'outros';cat[c]+=B[b.id]});
