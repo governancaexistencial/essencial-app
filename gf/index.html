@@ -463,7 +463,7 @@ window.gfLeitorLocal=gfLeitorLocal;window.gfComprasCartao=comprasCartao;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="19/12/2026 21:06";
+window.GF_WEB=true;window.GF_VERSAO="19/12/2026 21:15";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -2350,7 +2350,9 @@ function atualizarDoPlano(){try{const raw=typeof IMP==='string'?JSON.parse(IMP):
   const fica=meus.filter(i=>!P.itens.some(x=>x.nome===i.nome)),fic=new Set(fica.map(i=>i.id));
   const passado=ANT.filter(i=>!fic.has(i.id)&&(!i.inicio||i.inicio<=CK)).map(i=>({...i,fim:i.fim&&i.fim<CK?i.fim:CK}));
   const futuro=[];P.itens.forEach(x=>{if(x.fim&&x.fim<NX)return;if(!x.inicio||x.inicio<NX){const id=x.id+'_'+NX;Object.keys(S.marcas||{}).filter(k=>k>CK).forEach(k=>{const M=S.marcas[k];if(M[x.id]&&!M[id]){M[id]=M[x.id];delete M[x.id]}});x={...x,inicio:NX,id}}futuro.push(x)});
-  S={...S,itens:passado.concat(futuro,fica),bens:P.bens,dividas:P.dividas,eventos:P.eventos,premissas:P.premissas,assinaturas:assin,fonte:P.fonte,perfil:{...S.perfil,renda:P.perfil.renda,...(P.perfil.empresa?{empresa:P.perfil.empresa}:{})},...(P.pjIni&&!(S.pjIni&&S.pjIni.manual)?{pjIni:P.pjIni}:{})};
+  /* conta nova do plano só no mês atual (ex.: mensalidade antecipada) entra se o app ainda não tem conta com esse nome */
+  const soAgora=P.itens.filter(x=>x.inicio===CK&&x.fim===CK&&!ANT.some(i=>i.nome===x.nome));
+  S={...S,itens:passado.concat(soAgora,futuro,fica),bens:P.bens,dividas:P.dividas,eventos:P.eventos,premissas:P.premissas,assinaturas:assin,fonte:P.fonte,perfil:{...S.perfil,renda:P.perfil.renda,...(P.perfil.empresa?{empresa:P.perfil.empresa}:{})},...(P.pjIni&&!(S.pjIni&&S.pjIni.manual)?{pjIni:P.pjIni}:{})};
   if(P.cartoes&&P.cartoes.length){const C=S.cartoes||[],mp={},nz=t=>String(t||'').toLowerCase().trim();P.cartoes.forEach(c=>{const ja=C.find(x=>x.id===c.id)||C.find(x=>nz(x.banco)===nz(c.banco));if(ja){mp[c.id]=ja.id;if(!ja.fecha&&c.fecha)ja.fecha=c.fecha;if(!ja.venc&&c.venc)ja.venc=c.venc;if(ja.mesmo==null&&c.mesmo)ja.mesmo=c.mesmo}else{C.push(c);mp[c.id]=c.id}});S.cartoes=C;S.itens.forEach(i=>{if(i.cartao&&mp[i.cartao])i.cartao=mp[i.cartao]});if(P.gastosC)P.gastosC.forEach(g=>{if(mp[g.cid])g.cid=mp[g.cid]})}if(P.gastosC){S.gastosC=(S.gastosC||[]).filter(g=>!/^pg_/.test(g.id)).concat(P.gastosC)}
   save();render();toast('Plano atualizado do mês que vem em diante. Este mês ficou como estava.')}catch(e){toast('Não consegui atualizar.')}}
 function carregarGF(){try{const raw=typeof IMP==='string'?JSON.parse(IMP):IMP;const o=raw.full===2?expandir2(raw.S):raw.full?raw.S:expandir(raw);S={...novo(),...o};save();tab='mes';mes=curKey;render();toast('Plano oficial da família carregado.')}catch(e){toast('Não consegui carregar os dados.')}}
