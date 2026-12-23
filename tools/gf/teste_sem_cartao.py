@@ -35,7 +35,7 @@ with sync_playwright() as p:
     t('saldos = entradas − linhas − parcelas (dez 4.800, jan 9.600, out 53.100)', sald == [4800, 9600, 53100], sald)
     pg.click('.tab[data-t="mes"]'); pg.wait_for_timeout(400)
     tx = pg.inner_text('#app')
-    t('sem bloco de cartões nem "+ Gasto no cartão"', pg.locator('#gcNovo').count() == 0 and 'Cartões de crédito' not in tx and pg.locator('#fatAdd').count() == 0)
+    t('sem bloco de cartões nem "+ Gasto no cartão"', pg.locator('#gcNovo').count() == 0 and pg.locator('#fatAdd').count() == 0 and pg.locator('#cartDet').count() == 0)
     t('mês atual com 3 cards', pg.locator('.s3 > div').count() == 3)
     pg.click('[data-mk="merc"]'); pg.wait_for_timeout(700)
     t('marcar Supermercado conta no saldo real', round(pg.evaluate("resumo('2026-12').fimReal")) == -3000)
