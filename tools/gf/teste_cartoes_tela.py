@@ -53,7 +53,7 @@ with sync_playwright() as p:
     t('fatura fechada 4.000 × plano 3.700: diferença de 300 a pagar no Mês', len(dif) == 1 and dif[0]['valor'] == 300, dif)
     t('tela mostra "Atualizado em"', 'Atualizado em' in pg.inner_text('#app'))
     pg.click('.tab[data-t="mes"]'); pg.wait_for_timeout(400)
-    pg.click('button.nm[data-fatc="c1"]'); pg.wait_for_timeout(300)
+    pg.click('button.nm[data-op="fpa_c1"]'); pg.wait_for_timeout(300)
     t('marcar a fatura já sugere o valor da fatura fechada', pg.input_value('#fpV') in ('4000', '4000,00'), pg.input_value('#fpV'))
     pg.click('#fpOk'); pg.wait_for_timeout(600)
     s = J(pg); dif = [i for i in s['itens'] if i.get('difFat') == 'c1']
