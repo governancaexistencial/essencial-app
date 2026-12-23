@@ -30,7 +30,7 @@ PA = lambda pg, k: pg.evaluate(f"gcPar().filter(x=>x.cid==='c1'&&x.venc==='{k}')
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg, errs = abre(b, 2026, 12, 9)
-    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="cart"]'); pg.wait_for_timeout(400)
+    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('[data-go="fam"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="cart"]'); pg.wait_for_timeout(400)
     tx = pg.inner_text('#app')
     t('tela Cartões com o cartão e "Ainda não atualizado"', 'Cartão Azul' in tx and 'Ainda não atualizado' in tx)
     t('parcelas antes: 300 de dez a set', PA(pg, '2027-01') == 300 and PA(pg, '2027-09') == 300 and PA(pg, '2027-10') == 0)
@@ -62,7 +62,7 @@ with sync_playwright() as p:
     r = pg.evaluate("lerFaturaTexto('Resumo\\nTOTAL DA FATURA R$ 1.234,56\\nPagamento mínimo 200,00\\n10/11 LOJA X PARC 03/10 150,00\\n12/11 MERCADO BOM 80,00')")
     t('ler texto da fatura: total e parcelado (faltam 7 de 150)', r['total'] == 1234.56 and r['parc'] == [{'nome': r['parc'][0]['nome'], 'rest': 7, 'v': 150}], r)
     # investimentos
-    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="inv"]'); pg.wait_for_timeout(400)
+    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('[data-go="fam"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="inv"]'); pg.wait_for_timeout(400)
     t('tela Investimentos com o valor do plano', 'Reserva' in pg.inner_text('#app') and 'Valor do plano' in pg.inner_text('#app'))
     pg.click('[data-inv="inv1"]'); pg.wait_for_timeout(300); pg.fill('#ivV', '12000'); pg.fill('#ivT', '0,8'); pg.select_option('#ivM', '2026-12'); pg.click('#ivOk'); pg.wait_for_timeout(600)
     bem = J(pg)['bens'][0]

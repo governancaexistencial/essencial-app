@@ -67,7 +67,7 @@ with sync_playwright() as p:
     m = mais(pg); t('Mais mostra Grátis', 'Grátis' in m and 'R$ 39,90' in m)
     pg.click('.tab[data-t="inicio"]'); pg.wait_for_timeout(300); t('no grátis, o Início mostra a faixa do Completo', 'Ver o Completo' in pg.inner_text('.gfav'))
     mais(pg)
-    pg.click('#bAno'); pg.wait_for_timeout(300); t('PDF do ano abre a oferta', 'faz parte do Completo' in pg.inner_text('.sheet') and 'R$ 39,90' in pg.inner_text('.sheet'))
+    pg.click('#bRel'); pg.wait_for_timeout(200); pg.click('.sheet #bAno'); pg.wait_for_timeout(300); t('PDF do ano abre a oferta', 'faz parte do Completo' in pg.inner_text('.sheet') and 'R$ 39,90' in pg.inner_text('.sheet'))
     t('oferta diz que não renova sozinho e tem 7 dias', 'não renova sozinho' in pg.inner_text('.sheet') and '7 dias' in pg.inner_text('.sheet'))
     # código errado e código vencido
     pg.click('#gfCod'); pg.wait_for_timeout(200); pg.fill('#gfC', 'XYZ'); pg.click('#gfCok'); pg.wait_for_timeout(200)

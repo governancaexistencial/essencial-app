@@ -115,7 +115,7 @@ with sync_playwright() as p:
             pg.evaluate("document.querySelectorAll('.sheet').forEach(x=>x.remove())")
         t(f"{w} fechar o mês existe", bts.count() >= 1)
         # Mais: contatos e família
-        pg.click('.tab[data-t="mais"]'); pg.click('[data-go="cont"]'); pg.wait_for_timeout(300)
+        pg.click('.tab[data-t="mais"]'); pg.click('[data-go="fam"]'); pg.wait_for_timeout(300); pg.click('[data-go="cont"]'); pg.wait_for_timeout(300)
         larg(pg, f"{w} contatos"); textos(pg, f"{w} contatos"); foto(pg, f"contatos{w}")
         pg.click('.tab[data-t="mais"]'); pg.click('[data-go="fam"]'); pg.wait_for_timeout(300)
         larg(pg, f"{w} família"); textos(pg, f"{w} família"); foto(pg, f"familia{w}")
@@ -130,10 +130,10 @@ with sync_playwright() as p:
         pg.evaluate("document.querySelectorAll('.sheet').forEach(x=>x.remove())")
         # Resumo em 1 página
         pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(200)
-        if pg.locator("#bOne").count():
-            pg.click("#bOne"); pg.wait_for_timeout(500); larg(pg, f"{w} resumo"); textos(pg, f"{w} resumo"); foto(pg, f"resumo{w}")
+        if pg.locator("#bRel").count():
+            pg.click("#bRel"); pg.wait_for_timeout(200); pg.click(".sheet #bOne"); pg.wait_for_timeout(500); larg(pg, f"{w} resumo"); textos(pg, f"{w} resumo"); foto(pg, f"resumo{w}")
             pg.evaluate("document.querySelectorAll('.sheet').forEach(x=>x.remove())")
-        t(f"{w} resumo em 1 página existe", pg.locator("#bOne").count() == 1)
+        t(f"{w} relatórios em PDF existe", pg.locator("#bRel").count() == 1)
         t(f"{w} Mais: instalar", pg.locator("#bInst").count() >= 1)
         t(f"{w} Mais: mostra a versão", "Versão de " in pg.inner_text("body"))
         # Falar

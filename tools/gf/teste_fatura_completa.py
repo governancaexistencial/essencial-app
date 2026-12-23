@@ -56,7 +56,7 @@ with sync_playwright() as p:
     t('compras do mês (à vista) lidas, sem a parcelada', sorted(x['v'] for x in r[0]['avista']) == [100, 150, 250, 400], r[0]['avista'])
     t('reconhece o cartão e o mês', r[2] == 'cb' and r[1]['V'] == '2026-12', r[1:])
     sob0 = pg.evaluate("itensTudo('2026-12').find(i=>i.sobra).valor")
-    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="cart"]'); pg.wait_for_timeout(400)
+    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('[data-go="fam"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="cart"]'); pg.wait_for_timeout(400)
     t('um botão só para subir fatura (sem "Subir" em cada cartão)', pg.locator('#cartUp').count() == 1 and pg.locator('[data-csub]').count() == 0)
     with pg.expect_file_chooser() as fc: pg.click('#cartUp')
     fc.value.set_files(f); pg.wait_for_timeout(900)

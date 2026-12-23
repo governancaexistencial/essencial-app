@@ -60,7 +60,7 @@ with sync_playwright() as p:
         if pg2.locator('#cvSal').count(): pg2.fill('#cvSal','1.000');pg2.click('#cvOk');pg2.wait_for_timeout(250);continue
         pg2.click("#cvS" if pg2.locator("#cvS").count() else "#cvOk");pg2.wait_for_timeout(250)
     pg2.click('#cvFim');pg2.wait_for_timeout(3300);shot(pg2,'17. CLT: Mês sem seletor de empresa');t('CLT sem seletor',pg2.locator('[data-vpj]').count()==0)
-    pg2.click('.tab[data-t="mais"]');pg2.wait_for_timeout(300);pg2.click('#bEmp');pg2.wait_for_timeout(300)
+    pg2.click('.tab[data-t="mais"]');pg2.wait_for_timeout(300);(pg2.locator('#bEmp').count() or pg2.click('[data-go="fam"]')); pg2.wait_for_timeout(300); pg2.click('#bEmp');pg2.wait_for_timeout(300)
     pg2.fill('#eNm','Rita MEI');pg2.fill('#eNv','5.000');pg2.fill('#eNd','15');pg2.select_option('#eIt','fixo');pg2.fill('#eIv','76');pg2.fill('#ePv','0');shot(pg2,'18. Depois: Mais › Empresa (MEI)')
     pg2.click('#eOk');pg2.wait_for_timeout(500);pg2.click('.tab[data-t="mes"]');pg2.wait_for_timeout(400);shot(pg2,'19. Mês ganha Família | Empresa');t('empresa depois ganha seletor',pg2.locator('[data-vpj]').count()==2)
     t('sem erros na página',not errs,errs)

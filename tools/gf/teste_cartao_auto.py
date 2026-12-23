@@ -29,7 +29,7 @@ def abre(b):
     pg.goto('http://127.0.0.1:8766/gf/'); pg.wait_for_timeout(500); pg.click('[data-start="ex"]'); pg.wait_for_timeout(1500)
     pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('essencial2'));" + BASE + ";localStorage.setItem('essencial2',JSON.stringify(S));localStorage.setItem('essencial2_modo','completo')})()")
     pg.evaluate("sessionStorage.clear()"); pg.reload(); pg.wait_for_timeout(1000)
-    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="cart"]'); pg.wait_for_timeout(400)
+    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('[data-go="fam"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="cart"]'); pg.wait_for_timeout(400)
     return pg, errs
 def sobe(pg):
     with pg.expect_file_chooser() as fc: pg.click('#cartUp')
@@ -48,7 +48,7 @@ with sync_playwright() as p:
     t('nenhum cartão criado', [c['banco'] for c in J(pg)['cartoes']] == ['Cartão Azul'], [c['banco'] for c in J(pg)['cartoes']])
     pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('essencial2'));S.cartoes.push({id:'c2',banco:'Inter Gold',anuidade:0,fecha:3,venc:10,mesmo:true});localStorage.setItem('essencial2',JSON.stringify(S))})()")
     pg.evaluate("sessionStorage.clear()"); pg.reload(); pg.wait_for_timeout(1000)
-    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="cart"]'); pg.wait_for_timeout(400); sobe(pg)
+    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('[data-go="fam"]'); pg.wait_for_timeout(300); pg.click('button.lrow[data-go="cart"]'); pg.wait_for_timeout(400); sobe(pg)
     t('cartão cadastrado: reconhece e vai direto para o antes × depois', pg.locator('#saC').count() == 0 and pg.locator('#caOk').count() == 1 and 'Inter Gold' in pg.inner_text('.sheet h2'))
     pg.click('#caOk'); pg.wait_for_timeout(700)
     s = J(pg); cid = 'c2'

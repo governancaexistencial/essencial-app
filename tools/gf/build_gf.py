@@ -106,8 +106,8 @@ troca('<meta name="theme-color" content="#13254a">',
 h = h.replace("window.claude={use:", "if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/gf/sw.js',{scope:'/gf/'}).catch(()=>{}));\nwindow.claude={use:", 1)
 
 # ---------- "Instalar no celular" em Mais (some quando já está instalado) ----------
-troca('h+=`<button class="lrow" id="bOne">',
-      'h+=`${window.gfInstalado&&gfInstalado()?\'\':\'<button class="lrow" id="bInst"><span class="t"><b style="font-weight:600">Instalar no celular</b><br><span class="mut" style="font-size:12.5px">Ícone na tela inicial, abre como app</span></span></button>\'}<button class="lrow" id="bOne">')
+troca("h+=L('data-go=\"fam\"'",
+      "h+=(window.gfInstalado&&gfInstalado()?'':L('id=\"bInst\"','Instalar no celular','Ícone na tela inicial, abre como app'));h+=L('data-go=\"fam\"'")
 h = h.replace("window.claude={use:", r"""let gfInst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();gfInst=e});
 window.gfInstalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 async function gfInstalar(){if(gfInst){gfInst.prompt();try{const r=await gfInst.userChoice;if(r.outcome==='accepted')toast('Pronto: o Essencial GF está na sua tela inicial.')}catch(x){}gfInst=null;return}

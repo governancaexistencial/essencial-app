@@ -23,7 +23,7 @@ with sync_playwright() as p:
     else:
         pg.goto(URL); pg.wait_for_timeout(500); pg.click('[data-start="ex"]'); pg.wait_for_timeout(3000)
         pg.evaluate("localStorage.setItem('essencial2_modo','completo')"); pg.reload(); pg.wait_for_timeout(1000)
-        pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); pg.click('#bEmp'); pg.wait_for_timeout(300)
+        pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300); (pg.locator('#bEmp').count() or pg.click('[data-go="fam"]')); pg.wait_for_timeout(300); pg.click('#bEmp'); pg.wait_for_timeout(300)
         pg.fill('#eNm', 'Empresa Teste'); pg.fill('#eNv', '20.000'); pg.fill('#eNd', '30'); pg.fill('#eIv', '6'); pg.fill('#eCv', '500'); pg.fill('#eCd', '7'); pg.fill('#ePv', '1.500')
         pg.check('#eFu'); pg.click('#eOk'); pg.wait_for_timeout(500)
     tr = pg.evaluate(JS, 2027)
