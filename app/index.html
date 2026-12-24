@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Governança Existencial · App</title>
+<meta name="description" content="Devocional do dia, plano nos 4 pilares, o livro e desafios de investir. Grátis para começar.">
+<meta name="theme-color" content="#13254a">
+<meta name="claude:search" content="App de 1 minuto por dia para cuidar de Deus, Saúde, Família e Trabalho, com palavra do dia, ações por pilar, diagnóstico de 20 perguntas, jornada com os capítulos do livro e o Desafio Investir para imprimir. Tela de celular azul-marinho e dourado, com abas Hoje, Pilares, Jornada, Livro e Dinâmicas. Parecido com apps devocionais e de hábitos.">
+<style>
+*{-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}
+:root{--mar:#13254a;--ouro:#c9a24e;--ouro2:#e8c770;--creme:#f7f2e7;--txt:#1b2437;--mut:#525868;--deus:#c9a24e;--saude:#3f8a5c;--familia:#5b7fc4;--trabalho:#b5683a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0c1830;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+.app{max-width:430px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:100px;background:linear-gradient(180deg,#13254a 0,#27457a 240px,#3f5f93 400px,#cdbb94 620px,#f2e7cf 760px,#f7f2e7 860px,#f7f2e7 100%)}
+.sky{position:absolute;inset:0 0 auto 0;height:420px;overflow:hidden;pointer-events:none}
+.sun{position:absolute;right:-70px;top:-70px;width:220px;height:220px;opacity:.75;border-radius:50%;background:radial-gradient(circle,#ffe7a6 0%,#e8c770 36%,rgba(232,199,112,.3) 60%,rgba(232,199,112,0) 72%)}
+.top{position:relative;padding:20px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.pill{background:rgba(255,255,255,.16);border-radius:99px;padding:7px 14px;font-size:14px}
+.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:#13254a;color:var(--ouro2);padding:4px 9px;border-radius:99px}
+.hero{position:relative;padding:22px 22px 18px}
+.ola{font-size:17px;opacity:.9}
+.q{font-family:Georgia,serif;font-size:30px;line-height:1.15;margin-top:6px}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px -8px 0}
+.mood{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 2px;color:#fff;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.mood svg{display:block}.mood.on svg path[fill='#fff']{fill:#c9d6ec}.mood.on svg path[fill='#dfe5f1']{fill:#aab9d6}.mood.on svg [stroke='#fff']{stroke:#13254a}
+.resp .sem{font-size:12px;color:var(--mut);margin-top:6px}
+.mood.on{background:#fff;color:var(--mar);border-color:var(--ouro2);box-shadow:0 0 0 2px var(--ouro2);font-weight:700}
+.cards{position:relative;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.card{background:linear-gradient(160deg,#1b3463,#2a4c84);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 24px rgba(19,37,74,.18);border-radius:22px;padding:16px 18px;color:#fff}
+.card.claro{background:rgba(255,255,255,.9);color:var(--txt);border-color:rgba(201,162,78,.22)}
+.kick{font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;opacity:.95}
+.claro .kick{color:#6a521d}
+.kick a,.lk{color:inherit;font-size:13px;font-weight:600;text-decoration:none;background:none;border:0;padding:0}
+.verso{font-family:Georgia,serif;font-size:19px;line-height:1.45}
+.ref{font-size:13px;opacity:.85;margin-top:6px}
+.liga{font-size:15px;line-height:1.5;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25)}
+.claro .liga{border-color:#eadfc6}
+.frase{font-style:italic;margin-top:10px;font-size:15px;line-height:1.45}
+.assina{font-size:12px;opacity:.85;margin-top:4px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.b2{border-radius:12px;padding:11px 6px;font-size:13px;font-weight:600;border:0;background:rgba(255,255,255,.22);color:#fff}
+.claro .b2{background:#f3ead6;color:var(--mar)}
+.btn{display:block;width:100%;text-align:center;border-radius:14px;padding:14px;font-size:15px;font-weight:700;border:0;margin-top:12px}
+.btn.ouro{background:var(--mar);color:var(--ouro2)}
+.btn.claro{background:#f3ead6;color:var(--mar)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.acao{flex:0 0 220px;scroll-snap-align:start;background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;border:1px solid #eee3cc;color:var(--txt);text-align:left}
+.acao .pil{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;font-weight:800}
+.acao .t{font-size:16px;font-weight:700;line-height:1.3}
+.acao .d{font-size:13px;color:var(--mut);line-height:1.4;min-height:36px}
+.acao .ft{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.acao .pts{font-size:12px;color:#6a521d;font-weight:700}
+.ck{width:30px;height:30px;border-radius:9px;border:2px solid #c9b88f;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff}
+.acao.feito{background:#fbf3df;border-color:var(--ouro)}
+.acao.feito .ck{background:var(--ouro);border-color:var(--ouro)}
+.score{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.score .big{font-family:Georgia,serif;font-size:40px;color:var(--mar);line-height:1}
+.score .s{font-size:13px;color:var(--mut);line-height:1.4}
+.bar{height:8px;border-radius:9px;background:#efe6d1;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a24e,#e8c770);border-radius:9px;transition:width .4s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{border:1px solid #eee3cc;border-radius:18px;padding:12px;text-align:center;background:#fff}
+.pc svg.g{width:92px;height:92px;display:block;margin:4px auto 2px}
+.pc .n{font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.pc .s{font-size:12px;color:var(--mut);margin-top:2px}
+.ico{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px}
+.ico svg{width:17px;height:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.steps:before{content:'';position:absolute;left:12.5%;right:12.5%;top:17px;height:2px;background:#e2d4b3}
+.stp{position:relative;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap;letter-spacing:-.01em}
+.stp i{width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #e2d4b3;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:14px;color:#6a521d}
+.stp.on{color:var(--mar)}.stp.on i{background:var(--mar);border-color:var(--mar);color:var(--ouro2)}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;background:#fff;border:1px solid #eee3cc;border-radius:18px;padding:12px 14px 6px;box-sizing:border-box}
+.slide .pil{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;font-weight:800;margin-bottom:2px}
+.ar{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #f1e8d4;padding:11px 0;color:var(--txt)}
+.slide .pil+.ar{border-top:0}
+.ar .tx{flex:1;min-width:0}.ar .t{display:block;font-size:15px;font-weight:700;line-height:1.3}.ar .d{display:block;font-size:13px;color:var(--mut);line-height:1.35;margin-top:2px}
+.ar .pts{font-size:12px;color:#6a521d;font-weight:700;white-space:nowrap}
+.ar.feito .ck{background:var(--ouro);border-color:var(--ouro)}.ar.feito .t{color:#6a521d}
+.ck{flex:0 0 30px}
+.pstrip{gap:14px}.pslide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;box-sizing:border-box}
+.pdia{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 10px;margin-bottom:10px}
+.pdots b{background:rgba(255,255,255,.35)}.pdots b.on{background:var(--ouro2)}.pdots span{color:#fff;opacity:.85}
+.sem7{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:end}
+.sem7 .md{text-align:center;background:#fbf3df;border-radius:14px;padding:8px 12px}.sem7 .md b{display:block;font-family:Georgia,serif;font-size:30px;color:var(--mar);line-height:1}.sem7 .md small{font-size:11px;color:#6a521d;font-weight:700}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;align-items:end;height:86px}
+.bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;font-size:10px;color:var(--mut)}
+.bars i{display:block;width:100%;max-width:22px;border-radius:5px 5px 2px 2px;background:#e8dcbd;min-height:3px}.bars .hj i{background:var(--ouro)}.bars .hj{color:var(--mar);font-weight:800}
+.bars em{font-style:normal;font-size:10px;font-weight:700;color:#6a521d}
+.dq{margin-top:12px}.dq p{font-size:15px;line-height:1.4;color:var(--txt);margin:0}
+.sc5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.sc5 button{border:1.5px solid #e2d4b3;background:#fff;border-radius:12px;padding:10px 0;font-size:16px;font-weight:800;color:var(--mar)}.sc5 button.on{background:var(--mar);border-color:var(--mar);color:var(--ouro2)}
+.lg5{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:3px}
+.flow{position:fixed;inset:0;z-index:8;background:linear-gradient(170deg,#13254a,#1f3a6b 60%,#2c4f86);color:#fff;display:none;flex-direction:column;padding:calc(16px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+.flow.on{display:flex}
+.flow .fbar{display:flex;gap:5px}.flow .fbar i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.25)}.flow .fbar i.on{background:var(--ouro2)}
+.flow .ftop{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;font-size:13px;opacity:.85}
+.flow .fx{background:none;border:0;color:#fff;font-size:22px;line-height:1;padding:4px}
+.flow .fbody{flex:1;overflow-y:auto;padding-top:6px}
+.flow h2{font-family:Georgia,serif;font-weight:400;font-size:27px;line-height:1.2;margin:4px 0 12px}
+.flow .fcard{background:rgba(255,255,255,.94);color:var(--txt);border-radius:20px;padding:16px}
+.flow .fnext{margin-top:12px;background:var(--ouro2);color:var(--mar);border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:800;width:100%}
+.flow .fskip{background:none;border:0;color:#fff;opacity:.75;font-size:14px;margin-top:8px;width:100%;padding:6px}
+.flow .moods{margin:6px 0 0}
+.minuto{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:linear-gradient(120deg,#c9a24e,#e8c770);color:#13254a;border:0;border-radius:20px;padding:14px 16px;box-shadow:0 8px 22px rgba(201,162,78,.35)}
+.minuto b{display:block;font-size:17px}.minuto small{font-size:13px;opacity:.85}.minuto .pl{width:42px;height:42px;border-radius:50%;background:#13254a;color:#e8c770;display:flex;align-items:center;justify-content:center;font-size:18px}
+.dz{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}.dz i{aspect-ratio:1;border-radius:8px;background:#f3ead6;display:flex;align-items:center;justify-content:center;font-size:11px;font-style:normal;color:#6a521d;font-weight:700}.dz i.on{background:var(--ouro);color:#fff}.dz i.hj{outline:2px solid var(--mar)}
+.trilha{position:relative;margin-top:10px}
+.tparte{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6a521d}
+.tparte em{font-style:normal;background:var(--mar);color:var(--ouro2);border-radius:99px;padding:2px 8px;font-size:10px;letter-spacing:.04em}
+.tcap{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:8px 0;color:var(--txt);position:relative}
+.tcap .no{width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid #e2d4b3;display:flex;align-items:center;justify-content:center;font-weight:800;color:#6a521d;position:relative;z-index:1}
+.tcap.ok .no{background:var(--ouro);border-color:var(--ouro);color:#fff}.tcap.ag .no{background:var(--mar);border-color:var(--mar);color:var(--ouro2);box-shadow:0 0 0 4px rgba(201,162,78,.3)}
+.tcap b{display:block;font-size:15px;line-height:1.3}.tcap small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.trilha .ln{position:absolute;left:19px;top:30px;bottom:20px;width:2px;background:#eadfc6}
+.ttl{font-family:Georgia,serif;font-size:30px;color:#fff;padding:22px 6px 4px}
+.dia3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dia3 div,.dia3 button{background:#fbf3df;border:0;border-radius:14px;padding:12px 4px;text-align:center;color:var(--mar)}.dia3 b{display:block;font-family:Georgia,serif;font-size:26px;line-height:1.1}.dia3 small{font-size:11.5px;color:#6a521d;font-weight:700}
+.opt{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;width:100%;text-align:left;background:#fff;border:1.5px solid #e2d4b3;border-radius:14px;padding:10px 12px;margin-top:8px;color:var(--txt)}
+.opt .rd{width:20px;height:20px;border-radius:6px;border:2px solid #c9b88f;margin-top:2px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;box-sizing:border-box}.opt.on{border-color:var(--mar);box-shadow:0 0 0 1px var(--mar)}.opt.on .rd{background:var(--mar);border-color:var(--mar)}.opt.on .rd::after{content:'✓'}
+.opt .t{display:block;font-size:15px;font-weight:700;line-height:1.3}.opt .d{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.tagp{margin-left:auto;text-transform:none;letter-spacing:0;font-size:11px;background:#fbe3d4;color:#8c4a22;border-radius:99px;padding:3px 8px}
+.dots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:8px}
+.dots b{width:7px;height:7px;border-radius:9px;background:#e2d4b3;transition:all .25s}.dots b.on{width:20px;background:var(--ouro)}
+.dots span{font-size:12px;color:var(--mut);margin-left:6px}
+.metas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mt{border:1.5px solid #e2d4b3;background:#fff;border-radius:14px;padding:12px 4px;font-size:16px;font-weight:800;color:var(--mar)}
+.mt.on{background:var(--mar);border-color:var(--mar);color:var(--ouro2)}
+.prev{background:#fbf3df;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:1.5;color:#444b5c}
+.prev b{color:var(--mar)}
+.mini5{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:8px}.mini5 i{aspect-ratio:1;border-radius:4px;border:1px solid #e2d4b3;background:#fff;font-size:8px;font-style:normal;display:flex;align-items:center;justify-content:center;color:#6a521d}
+.chip{border:1.5px solid #e2d4b3;background:#fff;color:var(--txt);border-radius:99px;padding:9px 13px;font-size:14px;font-weight:600}
+.chip.on{background:var(--mar);border-color:var(--mar);color:var(--ouro2)}
+.li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #eee3cc;text-align:left;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:var(--txt)}
+.li:first-of-type{border-top:0}
+.li .ck{border-color:#c9b88f;flex:0 0 30px}
+.li.feito .ck{background:var(--ouro);border-color:var(--ouro)}
+.li b{font-size:15px;display:block}
+.li small{display:block;font-size:13px;color:var(--mut);margin-top:2px;line-height:1.4}
+.num{width:30px;height:30px;border-radius:50%;background:var(--mar);color:var(--ouro2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 30px}
+.pessoa{display:flex;gap:14px;align-items:center}
+.av{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8c770,#a8822f);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:28px;color:#fff;flex:0 0 62px}
+.mini{font-size:13px;color:var(--mut)}
+.din{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+.din::-webkit-scrollbar{display:none}
+.dica{flex:0 0 190px;background:#fbf6ea;border-radius:16px;padding:12px;border:1px solid #eee3cc}
+.dica .i{font-size:24px}
+.dica b{display:block;font-size:14px;margin-top:6px}
+.dica span{display:block;font-size:13px;color:var(--mut);margin-top:4px;line-height:1.4}
+.dyn{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;border:1px solid #eee3cc;background:#fff;width:100%;text-align:left;color:var(--txt);margin-top:8px}
+.dyn .th{width:52px;height:52px;border-radius:14px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(135deg,#13254a,#2d4f8a)}
+.dyn b{display:block;font-size:15px}
+.dyn small{font-size:13px;color:var(--mut)}
+.soon{margin-left:auto;font-size:11px;background:#f3e6c6;color:#6a521d;border-radius:99px;padding:4px 8px;white-space:nowrap}
+.fecho{text-align:center;color:#6a521d;font-family:Georgia,serif;font-size:18px;padding:22px 0 6px}
+.nota{text-align:center;color:var(--mut);font-size:12px;padding:0 24px 10px;line-height:1.5}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:rgba(255,255,255,.97);border-top:1px solid #eadfc6;display:flex;justify-content:space-around;padding:8px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#555a68;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px}
+nav button .i{display:block}
+nav button.on{color:#6a521d;font-weight:700}
+.sheet{position:fixed;inset:0;background:rgba(12,24,48,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.sheet .box{background:#fff;color:var(--txt);width:100%;max-width:430px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto}
+.sheet h3{font-family:Georgia,serif;font-size:22px;margin-bottom:6px}
+.sheet p{font-size:15px;line-height:1.5;color:#444b5c;margin-top:8px}
+.sheet label{display:block;font-size:13px;font-weight:600;color:#6b5a2e;margin:12px 0 5px}
+.sheet input,.sheet select{width:100%;padding:12px;border:1.5px solid #e2d4b3;border-radius:12px;font-size:16px;font-family:inherit;background:#fff;color:var(--txt)}
+.full{position:fixed;inset:0;z-index:12;background:var(--creme);color:var(--txt);display:none;flex-direction:column;justify-content:center;padding:34px 28px;text-align:center}
+.full.on{display:flex}
+.full .fv{font-family:Georgia,serif;font-size:27px;line-height:1.45;color:var(--mar)}
+.full .fr{color:#6a521d;font-weight:600;margin-top:16px;font-size:15px}
+.full .fs{font-size:13px;color:var(--mut);margin-top:22px;letter-spacing:.04em}
+.full .acts{position:absolute;left:20px;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resp{margin:14px -8px 0;padding:14px;border-radius:18px;background:rgba(255,255,255,.92);color:var(--txt);display:none;flex-direction:column;box-sizing:border-box}
+.resp.on{display:flex}
+.respb{display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:#1d3260;color:#fff;font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer}
+.resp .vv{margin:10px 0 12px!important}
+.resp b{font-size:16px}
+.resp ul{margin:8px 0 0 18px;font-size:14px;line-height:1.55;color:#444b5c}
+.resp .vv{font-family:Georgia,serif;font-size:15px;color:var(--mar);margin-top:10px;font-style:italic}
+.respira{width:120px;height:120px;border-radius:50%;margin:16px auto 8px;background:radial-gradient(circle,#e8c770,#c9a24e);transform:scale(.6);transition:transform 4s ease-in-out}
+.cofre{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:12px}
+.q2{aspect-ratio:1;border-radius:7px;border:1.5px solid #e2d4b3;background:#fff;color:var(--mar);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:2px}
+.q2.on{background:var(--ouro);border-color:var(--ouro);color:#fff;text-decoration:line-through}
+.prog{font-size:14px;color:var(--mut);margin-top:8px;display:flex;justify-content:space-between}
+@media print{body{background:#fff}.app,nav,.sheet,.full{display:none!important}#print{display:block!important}@page{size:A4 portrait;margin:10.5mm 10mm}}
+#print{display:none;color:#13254a;font-family:Inter,Arial,sans-serif}
+#print .pg{box-sizing:border-box;width:190mm;height:276mm;border:1.6mm solid #c9a24e;border-radius:6mm;padding:9mm 10mm 8mm;display:flex;flex-direction:column;background:#fffdf8;page-break-after:always;overflow:hidden}
+#print .hd{display:flex;align-items:center;gap:3.5mm;padding-bottom:4mm;border-bottom:.3mm solid #e2d4b3}
+#print .hd .r{margin-left:auto;text-align:right;font-size:8.5pt;color:#6b5a2e;line-height:1.4}
+#print .pt{font-family:Georgia,serif;font-size:30pt;margin-top:5mm;line-height:1.05}
+#print .po{font-family:Georgia,serif;font-size:15pt;color:#6a521d;margin-top:1.5mm;font-style:italic}
+#print .ps{font-size:10.5pt;color:#444b5c;margin-top:3mm}
+#print .ps b{color:#13254a}
+#print .como{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:4mm}
+#print .como div{background:#f6eedb;border-radius:3mm;padding:2.5mm 3mm;font-size:9pt;line-height:1.35}
+#print .como b{display:block;font-size:10pt;color:#6a521d}
+#print .pgw{flex:1;display:flex;align-items:center;justify-content:center;margin:4mm 0}
+#print .pgrid{display:grid;gap:1.6mm}
+#print .pq{box-sizing:border-box;border:.35mm solid #c9a24e;border-radius:1.6mm;display:flex;align-items:center;justify-content:center;font-weight:700;background:#fff;color:#13254a}
+#print .pf{display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:end;border-top:.3mm solid #e2d4b3;padding-top:4mm}
+#print .pm{font-family:Georgia,serif;font-style:italic;font-size:12pt;line-height:1.4}
+#print .pv{font-size:9pt;color:#6b5a2e;margin-top:1.5mm;line-height:1.4}
+#print .lin{font-size:9.5pt;margin-top:3.5mm;display:grid;grid-template-columns:1fr 1fr;gap:2mm 6mm;color:#444b5c}
+#print .lin span{border-bottom:.3mm solid #c9b88f;padding-bottom:1mm}
+#print .qr{width:27mm;height:27mm}
+#print .qrt{font-size:8pt;text-align:center;margin-top:1mm;line-height:1.35}
+
+.selo{white-space:nowrap;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 11px;font:700 12px/1 inherit;font-family:inherit;letter-spacing:.02em}
+.selo.pro{background:#13254a;color:#e8c770;border-color:#e8c770}
+.opt2{display:grid;grid-template-columns:40px 1fr 26px;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid #e2d4b3;border-radius:16px;padding:10px 12px;margin-top:8px;color:var(--txt);font-family:inherit;min-height:64px}
+.opt2.on{border-color:var(--mar)}
+.opt2 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#f1e7cf}
+.opt2 .tx{min-width:0}.opt2 b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.opt2 small{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt2 .ck2{width:24px;height:24px;border-radius:7px;border:2px solid #c9b88f;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.opt2.on .ck2{background:var(--mar);border-color:var(--mar)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row2 .btn{margin-top:0}
+.btn.cl2{background:rgba(255,255,255,.14);color:#fff}
+.b3{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:11px 6px;font:700 14px inherit;font-family:inherit}
+#devo .row2{grid-template-columns:1fr 1fr 1fr}
+.dv{font-family:Georgia,serif;font-size:27px;line-height:1.35;margin-top:18px}
+.dr{font-size:13px;opacity:.85;margin-top:10px}
+.dp{font-size:18px;line-height:1.6;margin:0 0 14px}
+.dbox{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px;margin-bottom:12px;font-size:16px;line-height:1.5}
+.dbox textarea{width:100%;box-sizing:border-box;border-radius:12px;border:0;padding:10px;font:15px/1.4 inherit;font-family:inherit;color:var(--txt)}
+.dias7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.dia{background:#fbf6ea;border:1px solid #eadfc3;border-radius:12px;padding:8px 0;font-family:inherit;color:var(--txt)}
+.dia b{display:block;font-size:16px}.dia small{font-size:11px;color:var(--mut)}
+.dia.hj{background:#13254a;color:#fff;border-color:#13254a}.dia.hj small{color:#e8c770}
+.big2{font-size:30px;font-weight:800;color:var(--mar);margin:2px 0}
+.mes6{display:flex;align-items:flex-end;gap:6px;height:96px;margin-top:6px}
+.mes6 div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.mes6 i{display:block;background:var(--ouro);border-radius:5px 5px 2px 2px;margin:2px 0 4px}.mes6 em{font-style:normal;font-size:9.5px;display:block}
+.pl2{border:2px solid #e2d4b3;border-radius:16px;padding:12px 14px;margin-top:10px}
+.pl2.on{border-color:#c9a24e;box-shadow:0 0 0 2px #e8c770}
+.pl2 ul{margin:6px 0 0 18px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.k2{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6a521d}
+.prc{font-size:26px;font-weight:800;color:var(--mar);margin-top:4px}.prc small{font-size:13px;font-weight:600;color:var(--mut)}
+.evt{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.evt th{font-weight:600;color:var(--mut);text-align:center;padding:4px}.evt td{text-align:center;padding:5px 2px;border-top:1px solid #eee3cb}.evt td:first-child{text-align:left}
+.li.off b{color:#4a4f5c}.li.off small{color:#5f6470}.li.off .ck{color:#5f6470!important;border-style:dashed}
+#aviso{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));background:#13254a;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;z-index:30;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;text-align:center}
+#aviso.on{opacity:1;transform:none}
+.hist{max-height:240px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="sky"><div class="sun"></div></div>
+  <div class="top"><span class="pill" id="hoje"></span><span style="display:flex;gap:6px"><button class="selo" id="selo" data-act="plano">Teste</button><button class="selo" data-act="ajustes" aria-label="Ajustes">⚙</button></span></div>
+
+  <section class="hero" id="sec-hoje" data-tab="hoje">
+    <div class="ola" id="ola"></div>
+    <div class="q">Como você está hoje?</div>
+    <div class="mini" style="color:#fff;opacity:.85;margin-top:6px">Toque no tempo que mais parece com o seu dia</div>
+    <div class="moods" id="moods"></div>
+    <div id="moodLn"></div>
+    <div class="resp" id="resp"></div>
+    <button class="respb" data-act="respirar">Pausa para respirar · 1 minuto</button>
+    
+  </section>
+
+  <div class="cards">
+    <div class="ttl" data-tab="devo">Devocional</div><div class="ttl" data-tab="jornada">Pilares e jornada</div><div class="ttl" data-tab="livro">O livro</div><div class="ttl" data-tab="invest">Investir</div>
+    <div class="card claro" id="sec-stats" data-tab="hoje" style="order:1;padding:10px"></div>
+    <div class="card" id="sec-devoH" data-tab="hoje"></div>
+    <div class="card claro" id="sec-plano" data-tab="hoje"></div>
+    <div class="card claro" id="sec-livroH" data-tab="hoje"></div>
+    <div class="card claro" id="sec-invH" data-tab="hoje"></div>
+    <div class="card claro" id="sec-inicio" data-tab="hoje" style="display:none;order:60"></div>
+    <div class="card claro" id="sec-des" data-tab="jornada" style="order:8"></div>
+
+    <div class="card" id="sec-palavra" data-tab="nenhuma" style="display:none">
+      <div class="kick"><span>☀️ Palavra do dia</span><button class="lk" data-act="hist">Dias anteriores ›</button></div>
+      <div class="pstrip" id="pStrip" style="display:flex"></div>
+      <div class="dots pdots" id="pDots"></div>
+      <div class="row3"><button class="b2" data-act="full">Tela cheia</button><button class="b2" data-act="share">Compartilhar</button><button class="b2" data-act="story">Story</button></div>
+    </div>
+
+    <div class="card claro" id="sec-acoes" data-tab="jornada" style="order:3">
+      <div class="kick"><span>✓ Ações de hoje · mudam todo dia</span><span id="ptsDia" class="mini"></span></div>
+      <div class="sem7" id="sem7"></div>
+      <div class="mini" id="ptsTxt" style="margin-top:8px"></div>
+      <div class="strip" id="acoes" style="margin-top:12px"></div>
+      <div class="dots" id="acDots"></div>
+    </div>
+
+    <div class="card claro" id="sec-pilares" data-tab="jornada" style="order:1">
+      <div class="kick"><span>◎ Seu diagnóstico</span><span class="mini" id="testeData"></span></div>
+      <div class="grid2" id="gauges"></div>
+      <button class="btn ouro" data-act="teste">Refazer o diagnóstico dos 4 pilares</button>
+    </div>
+
+    <div class="card claro" id="sec-jornada" data-tab="jornada" style="order:2">
+      <div class="kick"><span>↗ Sua fase e os passos de hoje</span></div>
+      <div class="steps" id="fases"></div>
+      <p style="font-size:14px;line-height:1.5;margin-top:10px;color:#444b5c" id="faseTxt"></p>
+      <div id="faseAcoes" style="margin-top:6px"></div>
+    </div>
+
+    <div class="card claro" data-tab="jornada" style="order:4">
+      <div class="kick"><span>✦ Princípio do dia</span><button class="lk" data-act="princ">Ver todos ›</button></div>
+      <div style="font-family:Georgia,serif;font-size:21px" id="prT"></div>
+      <p style="font-size:15px;line-height:1.5;color:#444b5c;margin-top:6px" id="prD"></p>
+      <p style="font-size:14px;margin-top:8px"><b>Hoje:</b> <span id="prA"></span></p>
+    </div>
+
+    <div class="card claro" data-tab="devo" style="order:6">
+      <div class="kick"><span>📖 Lição da semana</span><span class="mini">Casa de Davi</span></div>
+      <div class="pessoa"><div class="av">D</div><div><div style="font-family:Georgia,serif;font-size:22px">Davi</div><div class="mini">O pastor que virou rei</div></div></div>
+      <p style="font-size:15px;line-height:1.5;color:#444b5c;margin-top:10px">Começou cuidando das ovelhas, foi fiel no pequeno e chegou ao trono. Errou, reconheceu e voltou a Deus. Ensina que a base vem antes do trono.</p>
+      <p class="frase" style="color:var(--mar)">“…o homem vê o que está diante dos olhos, porém o SENHOR olha para o coração.” <span class="mini" style="font-style:normal">1 Samuel 16:7</span></p>
+      <p style="font-size:14px;margin-top:10px"><b>Para ler esta semana:</b> 1 Samuel 16 e 17 · Salmo 23 · Salmo 51</p>
+      <p style="font-size:14px;margin-top:6px"><b>Para viver:</b> antes de uma decisão grande, pergunte se está olhando só o que aparece ou o coração.</p>
+      <p class="mini" style="margin-top:10px">Próximas semanas: Salomão · Ezequias · Josias</p>
+    </div>
+
+    <div class="card claro" data-tab="devo" style="order:7">
+      <div class="kick"><span>📜 Os 10 mandamentos</span><span class="mini">Êxodo 20</span></div>
+      <div id="mand"></div>
+      <button class="btn claro" data-act="mand">Ver os 10, com uma dica para cada</button>
+    </div>
+
+    <div class="card claro" id="sec-livroM" data-tab="livro" style="order:1"></div>
+    <div class="card claro" id="sec-evol" data-tab="livro" style="order:2"></div>
+    <div class="card claro" id="sec-metodo" data-tab="nenhuma" style="display:none">
+      <div class="kick"><span>📘 O método na prática</span><span class="mini" id="tProg"></span></div>
+      <p style="font-size:14px;line-height:1.5;color:#444b5c">O livro em 12 capítulos e 12 ferramentas para praticar. A sua fase da jornada é a parte do livro em que você está.</p>
+      <div class="bar"><i id="tBar" style="width:0"></i></div>
+      <div class="trilha" id="trilha"></div>
+    </div>
+
+    <div class="card" id="sec-devoT" data-tab="devo" style="order:1"></div>
+    <div class="card claro" id="sec-dias" data-tab="devo" style="order:2"></div>
+    <div class="card claro" id="sec-series" data-tab="devo" style="order:3"></div>
+    <div class="card claro" id="sec-leit" data-tab="devo" style="order:4"></div>
+    <div class="card claro" id="sec-guard" data-tab="devo" style="order:5"></div>
+    <div class="card claro" data-tab="devo" style="order:8"><div class="kick"><span>🌬️ Pausa para respirar</span><span class="mini">1 minuto</span></div><p style="font-size:14px;color:#444b5c">Inspire 4 segundos, solte devagar. Ajuda a acalmar antes de orar.</p><button class="btn claro" data-act="respirar">Respirar comigo</button></div>
+    <div class="card claro" id="sec-livro" data-tab="livro" style="order:4">
+      <div class="kick"><span>📖 Do livro</span><span class="mini">em construção</span></div>
+      <div id="leituras"></div><div class="mini" style="margin:14px 0 4px;font-weight:700;color:#6a521d">Frases para compartilhar</div><div id="trechos"></div>
+    </div>
+
+    <div class="card claro" id="sec-inv" data-tab="invest" style="order:1"></div>
+    <div class="card claro" id="sec-din" data-tab="nenhuma" style="display:none">
+      <div class="kick"><span>🎯 Dinâmicas</span><span class="mini">para fazer juntos</span></div>
+      <button class="dyn" data-act="cofre"><div class="th">🪙</div><div><b>Desafio Investir</b><small id="cofreMini">Escolha a meta e marque um quadrinho a cada valor investido</small></div></button>
+      <button class="dyn" data-act="soon"><div class="th">🍽️</div><div><b>Mesa da família</b><small>Uma pergunta por noite no jantar</small></div><span class="soon">Em breve</span></button>
+      <button class="dyn" data-act="soon"><div class="th">✉️</div><div><b>Carta de gratidão</b><small>Para quem te ajudou a chegar aqui</small></div><span class="soon">Em breve</span></button>
+      <button class="dyn" data-act="soon"><div class="th">🪜</div><div><b>Poste a poste</b><small>Fatie um desafio grande em etapas</small></div><span class="soon">Em breve</span></button>
+    </div>
+
+    <div class="card claro" id="sec-fin" data-tab="invest" style="order:2">
+      <div class="kick"><span>🌱 Dinheiro é consequência</span><span class="mini">dicas da semana</span></div>
+      <div class="din" id="dicas"></div>
+      <div id="gfBox"></div>
+    </div>
+
+    <div class="fecho" style="order:98">Pra frente e pra cima!</div>
+    <div class="nota" style="order:99">Governança Existencial · versículos na Almeida Revista e Corrigida · tudo fica só neste celular · <span id="verTxt"></span></div>
+  </div>
+</div>
+
+<nav id="nav">
+  <button class="on" data-go="hoje"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Hoje</span></button>
+  <button data-go="devo"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg><span>Devocional</span></button>
+  <button data-go="jornada"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Jornada</span></button>
+  <button data-go="livro"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Livro</span></button>
+  <button data-go="invest"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.8-1.5-1.2-2.8-1.2-1.7 0-2.8.8-2.8 2s1.1 1.7 2.8 2 2.8.9 2.8 2.1-1.2 2-2.8 2c-1.4 0-2.4-.5-2.9-1.3M12 6.5v11"/></svg><span>Investir</span></button>
+</nav>
+
+<div class="flow" id="flow"></div>
+<div class="flow" id="devo"></div>
+<div class="sheet" id="sheet"><div class="box"><h3 id="shT"></h3><div id="shB"></div><button class="btn ouro" id="shX">Fechar</button></div></div>
+<div class="full" id="full"><div class="fv" id="fV"></div><div class="fr" id="fR"></div><div class="fs">GOVERNANÇA EXISTENCIAL · @governancaexistencial</div><div class="acts"><button class="btn claro" id="fX" style="margin:0">Fechar</button><button class="btn ouro" id="fS" style="margin:0">Compartilhar</button></div></div>
+<div id="print"></div>
+
+
+<script>
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem('ge_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ge_'+k,JSON.stringify(v))}catch(e){}}};
+const hojeD=new Date(),dkOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),dk=dkOf(hojeD),DIA=Math.floor(Date.UTC(hojeD.getFullYear(),hojeD.getMonth(),hojeD.getDate())/864e5);
+$('hoje').textContent=hojeD.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','').replace(/^./,c=>c.toUpperCase())+', '+hojeD.getDate()+' de '+hojeD.toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+
+/* Ícones dos pilares: círculo na cor do pilar (mesmas cores do teste do site) */
+const IC={deus:'<path d="M12 3v18M7 8h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+ saude:'<path d="M12 20s-7-4.4-7-9.5A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.5C19 15.6 12 20 12 20z" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 12h2l1-2 2 4 1-2h2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ familia:'<path d="M4 11l8-6 8 6M6 10v9h12v-9" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M10 19v-5h4v5" fill="none" stroke="#fff" stroke-width="2"/>',
+ trabalho:'<rect x="4" y="8" width="16" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 8V6h6v2M4 13h16" fill="none" stroke="#fff" stroke-width="2"/>'};
+const P=[{k:'deus',n:'Deus',c:'#c9a24e',t:'#7d5f17',s:'fé e direção'},{k:'saude',n:'Saúde',c:'#3f8a5c',t:'#2b6a43',s:'corpo e sono'},{k:'familia',n:'Família',c:'#5b7fc4',t:'#3b5ea3',s:'presença'},{k:'trabalho',n:'Trabalho',c:'#b5683a',t:'#8c4a22',s:'entrega e valor'}];
+const ico=(k,sz)=>{const p=P.find(x=>x.k===k);return `<span class="ico" style="background:${p.c};${sz?`width:${sz}px;height:${sz}px;flex-basis:${sz}px`:''}"><svg viewBox="0 0 24 24">${IC[k]}</svg></span>`};
+
+/* 1 · Como você está hoje: sempre ajudar, nunca piorar */
+/* 5 carinhas, da mais feliz para a mais triste. Recomendações mudam toda segunda-feira (3 semanas por ciclo) */
+const M=[
+ {k:'feliz',e:'<circle cx="16" cy="16" r="6" fill="#f2cf6b"/><g stroke="#f2cf6b" stroke-width="2" stroke-linecap="round"><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/></g>',n:'Feliz',t:'Aproveite e transborde.',r:['Mande uma mensagem de incentivo para alguém.','Use a energia na tarefa mais importante.','Guarde este momento: anote o que te fez bem.','Elogie alguém da sua equipe pelo nome.','Planeje algo bom com a família.','Comece a tarefa que você vinha adiando.','Ajude alguém a dar um passo que você já deu.','Ligue para quem você não vê há tempo.','Anote uma conquista da semana.'],v:['“Este é o dia que fez o SENHOR; regozijemo-nos e alegremo-nos nele.” Salmos 118:24','“Entrega o teu caminho ao SENHOR; confia nele, e ele tudo fará.” Salmos 37:5','“Bendize, ó minha alma, ao SENHOR, e não te esqueças de nenhum de seus benefícios.” Salmos 103:2']},
+ {k:'grato',e:'<circle cx="12" cy="12" r="5" fill="#f2cf6b"/><g stroke="#f2cf6b" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.5M2.5 12h2.5M5.3 5.3l1.8 1.8M18.7 5.3l-1.8 1.8"/></g><path d="M12 27h12a4.6 4.6 0 0 0 .4-9.2 6.4 6.4 0 0 0-12.2 1.4A3.9 3.9 0 0 0 12 27z" fill="#fff"/>',n:'Grato',t:'Que bom! Gratidão faz a base crescer.',r:['Escreva 3 coisas boas de hoje.','Conte uma delas para alguém da família.','Agradeça a Deus por elas ao dormir.','Agradeça a alguém que te ajudou este ano.','Veja uma foto antiga: quanto você andou.','Faça uma gentileza sem contar para ninguém.','Diga a alguém de casa por que é grato.','Anote uma oração que foi respondida.','Doe algo que você não usa a quem precisa.'],v:['“O SENHOR é o meu pastor; nada me faltará.” Salmos 23:1','“Bendize, ó minha alma, ao SENHOR, e não te esqueças de nenhum de seus benefícios.” Salmos 103:2','“Este é o dia que fez o SENHOR; regozijemo-nos e alegremo-nos nele.” Salmos 118:24']},
+ {k:'cansado',e:'<path d="M7 24h14a5 5 0 0 0 .4-10 7 7 0 0 0-13.3 1.6A4.2 4.2 0 0 0 7 24z" fill="#dfe5f1"/><path d="M13 27h12a4 4 0 0 0 .3-8 5.6 5.6 0 0 0-10.6 1.3A3.4 3.4 0 0 0 13 27z" fill="#fff"/>',n:'Cansado',t:'Seu corpo pede cuidado. Tudo bem.',r:['Beba água e pare 10 minutos sem tela.','Escolha só a tarefa mais importante de hoje.','Durma no horário esta noite.','Caminhe 10 minutos depois do almoço.','Diga não a um compromisso que pode esperar.','Desligue o celular 30 min antes de deitar.','Peça ajuda: dividir também é cuidar.','Faça uma refeição com calma, sem tela.','Reserve um descanso no fim de semana.'],v:['“Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.” Salmos 46:1','“Em paz também me deitarei e dormirei, porque só tu, SENHOR, me fazes habitar em segurança.” Salmos 4:8','“Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.” Mateus 11:28']},
+ {k:'ansioso',e:'<g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 11h15a3.5 3.5 0 1 0-3.5-3.5"/><path d="M4 17h21a3.5 3.5 0 1 1-3.5 3.5"/><path d="M4 23h10"/></g>',n:'Ansioso',t:'Respire. Um passo de cada vez.',r:['Escreva a preocupação e o 1º passo.','Converse com alguém de confiança.','Liste 3 tarefas e faça só a primeira.','Separe o que depende e o que não depende.','Diminua as notícias e as redes por hoje.','Entregue a Deus o que não é seu controlar.','Caminhe 10 minutos, atento à respiração.','Divida o maior problema em partes pequenas.','Pedir ajuda não é fraqueza: é sabedoria.'],v:['“Entrega o teu caminho ao SENHOR; confia nele, e ele tudo fará.” Salmos 37:5','“Confia no SENHOR de todo o teu coração e não te estribes no teu próprio entendimento.” Provérbios 3:5','“Em paz também me deitarei e dormirei, porque só tu, SENHOR, me fazes habitar em segurança.” Salmos 4:8'],resp:1},
+ {k:'triste',e:'<path d="M8 19h14a5 5 0 0 0 .4-10 7 7 0 0 0-13.3 1.6A4.2 4.2 0 0 0 8 19z" fill="#dfe5f1"/><g stroke="#9fc3f0" stroke-width="2.2" stroke-linecap="round"><path d="M11 23l-1.5 3.5M16 23l-1.5 3.5M21 23l-1.5 3.5"/></g>',n:'Triste',t:'Você não está sozinho.',r:['Fale hoje com alguém de confiança.','Saia ao ar livre, nem que por 5 minutos.','Escreva o que sente, sem se julgar.','Faça uma coisa simples de que você gosta.','Aceite um convite de alguém querido.','Cuide do básico: água, comida e sono.'],fixa:'Pesou demais? Ligue 188 (CVV), de graça.',v:['“Perto está o SENHOR dos que têm o coração quebrantado.” Salmos 34:18','“O SENHOR é o meu pastor; nada me faltará.” Salmos 23:1','“Sara os quebrantados de coração e lhes ata as suas feridas.” Salmos 147:3']}];
+const SEM=Math.floor((Date.UTC(hojeD.getFullYear(),hojeD.getMonth(),hojeD.getDate())/864e5-4)/7); /* semanas desde uma segunda-feira */
+function recs(m,w){const n=m.fixa?2:3,c=Math.floor(m.r.length/n),k=((w%c)+c)%c,a=m.r.slice(k*n,k*n+n);if(m.fixa)a.push(m.fixa);return{r:a,v:m.v[((w%m.v.length)+m.v.length)%m.v.length]}}
+function moods(){const sel=LS.get('mood_'+dk,null);$('moods').innerHTML=M.map(m=>`<button class="mood${sel===m.k?' on':''}" data-mood="${m.k}"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">${m.e}</svg>${m.n}</button>`).join('');
+ const m=M.find(x=>x.k===sel),r=$('resp');$('moodLn').innerHTML='';if(!m){r.classList.remove('on');return}
+ r.innerHTML=respHtml(m);r.classList.add('on');respAltura()}
+function respHtml(m,w){const x0=recs(m,w==null?SEM:w);return `<b>${m.t}</b><ul>${x0.r.map(x=>`<li>${x}</li>`).join('')}</ul><div class="vv vv2">${x0.v}</div><div class="sem" style="margin-top:auto">Dicas da semana · mudam toda segunda</div>`}
+/* bloco sempre do mesmo tamanho: mede a maior resposta e fixa a altura */
+function respAltura(){const r=$('resp');if(!r.classList.contains('on'))return;const t=document.createElement('div');t.className='resp on';t.style.cssText='position:absolute;visibility:hidden;left:0;width:'+r.getBoundingClientRect().width+'px';r.parentNode.appendChild(t);let h=0;M.forEach(m=>{t.innerHTML=respHtml(m);h=Math.max(h,t.getBoundingClientRect().height)});t.remove();r.style.height=Math.ceil(h)+'px'}
+addEventListener('resize',respAltura);
+
+/* 2 · Palavra do dia + histórico de 7 dias (linha de Davi, ARC) */
+const W=[
+ {v:'Se o SENHOR não edificar a casa, em vão trabalham os que edificam; se o SENHOR não guardar a cidade, em vão vigia a sentinela.',r:'Salmos 127:1 · Salomão, filho de Davi',l:'Salomão construiu o templo que o pai sonhou, e mesmo assim escreveu que nenhuma obra fica de pé sem Deus no alicerce. Antes da primeira reunião, entregue a Ele o dia.',f:'Na arquitetura da vida, a altura do seu prédio é sempre proporcional à profundidade de seus alicerces.'},
+ {v:'Confia no SENHOR de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.',r:'Provérbios 3:5-6 · Salomão',l:'Decisão grande pede orientação grande. Antes de responder aquele e-mail difícil, pare um minuto e peça direção.',f:'A inteligência te coloca na mesa; a sabedoria te mantém nela.'},
+ {v:'O SENHOR é o meu pastor; nada me faltará.',r:'Salmos 23:1 · Davi',l:'Davi escreveu isso depois de cuidar de ovelhas no campo. Quem cuida bem do pequeno descansa na provisão de Deus.',f:'O topo é apenas a soma das entregas bem-feitas que você realizou quando ninguém estava aplaudindo.'},
+ {v:'Sobre tudo o que se deve guardar, guarda o teu coração, porque dele procedem as saídas da vida.',r:'Provérbios 4:23 · Salomão',l:'Hoje, proteja o que entra no seu coração: notícias, conversas e pressa. A base começa aí.',f:'A família não quer o seu crachá; ela quer a sua essência.'},
+ {v:'Entrega o teu caminho ao SENHOR; confia nele, e ele tudo fará.',r:'Salmos 37:5 · Davi',l:'Faça a sua parte com excelência e solte o que não depende de você. É assim que se corre uma maratona.',f:'Os problemas não são muros para paralisá-lo; são degraus para elevá-lo.'},
+ {v:'Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.',r:'Salmos 46:1',l:'Na semana pesada, lembre: você não governa sozinho. Peça ajuda a Deus e a quem caminha com você.',f:'Sem saúde, não há governo; há apenas sobrevivência.'},
+ {v:'Confia ao SENHOR as tuas obras, e teus pensamentos serão estabelecidos.',r:'Provérbios 16:3 · Salomão',l:'Comece o projeto do dia entregando a obra a Deus. Depois, mãos à obra.',f:'Fechar ciclos é libertador.'}];
+let wi=0;
+const diaN=i=>{if(i===0)return'Hoje';if(i===1)return'Ontem';const d=new Date(hojeD);d.setDate(d.getDate()-i);return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','')};
+/* Palavra: 7 dias para o lado; abre sempre em Hoje (à direita), arrastar para a direita volta aos dias anteriores */
+function palavras(){palavra(0)}
+function pDots(){}
+function palavra(i){wi=i;const w=W[i];$('pStrip').innerHTML=`<div class="pslide" style="flex-basis:100%"><span class="pdia">${diaN(i)}</span><div class="verso">“${w.v}”</div><div class="ref">${w.r} · Almeida Revista e Corrigida</div><div class="liga"><b>No seu dia:</b> ${w.l}</div><div class="frase">“${w.f}”</div><div class="assina">Governança Existencial · Princípios de alta performance</div></div>`;$('pDots').innerHTML=i===0?'':`<button class="lk" data-wi="0" style="color:#fff;font-weight:700">‹ Voltar para hoje</button>`}
+
+/* 3 · Ações do dia: 2 por pilar, pontos e bônus */
+const AP={
+ deus:[['Entregue o dia primeiro','5 minutos de oração antes de abrir o celular.'],['Leia um salmo','Anote uma frase para levar com você hoje.'],['Agradeça por 3 coisas','Antes de dormir, diga a Deus pelo que você é grato.'],['Ore por alguém','Escolha uma pessoa e ore por ela pelo nome.'],['Decida com calma','Antes da decisão grande do dia, pare 1 minuto e peça direção.'],['Leia um provérbio','Um capítulo de Provérbios, o do dia do mês.']],
+ saude:[['Mova o corpo','Uma caminhada de 30 minutos já muda o dia.'],['Durma no horário','Defina a hora de deitar e proteja como uma reunião.'],['Beba água','Uma garrafa na mesa e termine antes do almoço.'],['Pausa longe da tela','10 minutos sem celular no meio da tarde.'],['Coma com calma','Uma refeição sem pressa e sem tela.'],['Alongue-se','5 minutos ao acordar ou antes de dormir.']],
+ familia:[['Refeição sem celular','Todos à mesa, telas fora, perguntando como foi o dia.'],['Faça um combinado','Negocie tempo com quem você ama, como negocia orçamentos.'],['Ligue para seus pais','Uma ligação curta, só para saber como estão.'],['Elogie em casa','Diga a alguém da família algo que você admira nele.'],['15 minutos inteiros','Brinque ou converse sem olhar o celular.'],['Bilhete de carinho','Deixe uma mensagem para alguém encontrar.']],
+ trabalho:[['Entregue algo grande','A tarefa mais importante do dia, entregue antes do almoço.'],['Leve solução, não só problema','Chegue com o cenário e uma proposta.'],['Feche uma caixinha','Termine algo que estava aberto há dias.'],['Ensine alguém','Passe 15 minutos ajudando alguém do time a crescer.'],['Agradeça a um colega','Reconheça uma entrega pelo nome.'],['Planeje amanhã','Antes de sair, escreva as 3 prioridades de amanhã.']]};
+const A=[];P.forEach(p=>{const L=AP[p.k],k=((DIA%3)+3)%3;A.push([p.k,...L[k*2]],[p.k,...L[k*2+1]])});
+/* Pontos: um padrão só. Cada coisa feita no dia vale 10 (ação, passo da jornada, leitura, ferramenta do livro) */
+function diaFeitos(){return LS.get('dia_'+dk,[])}
+function tudo(){[acoes,jornada,inicio,seuDia,planoCard,desafio,trilha,leituraDia].forEach(f=>{try{f()}catch(e){console.log(f.name,e)}});try{tudoV2()}catch(e){}}
+/* pontos de cada dia vêm só da lista do dia (dia_AAAA-MM-DD); conserta o histórico de exemplo das versões antigas */
+function consertaHist(){const H=LS.get('hist',{}),N={};Object.keys(H).forEach(k=>{const L=LS.get('dia_'+k,null),A0=LS.get('acoes_'+k,null);if(L)N[k]=L.length*10;else if(A0&&A0.length)N[k]=A0.length*10});LS.set('hist',N)}
+function marcaDia(id,on){const L=diaFeitos(),i=L.indexOf(id);if(on&&i<0)L.push(id);if(!on&&i>=0)L.splice(i,1);LS.set('dia_'+dk,L);const H=LS.get('hist',{});H[dk]=L.length*10;LS.set('hist',H)}
+function ptsDoDia(){return (LS.get('hist',{})[dk])||0}
+function acoes(){const F=LS.get('acoes_'+dk,[]);
+ const sc=$('acoes').scrollLeft;
+ $('acoes').innerHTML=P.map(p=>`<div class="slide"><div class="pil" style="color:${p.t}">${ico(p.k,26)}${p.n}<span class="mini" style="margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600">${A.filter((a,i)=>a[0]===p.k&&F.includes(i)).length} de 2</span></div>${A.map((a,i)=>a[0]!==p.k?'':`<button class="ar${F.includes(i)?' feito':''}" data-acao="${i}"><span class="ck">${F.includes(i)?'✓':''}</span><span class="tx"><span class="t">${a[1]}</span><span class="d">${a[2]}</span></span><span class="pts">+10</span></button>`).join('')}</div>`).join('');
+ $('acoes').scrollLeft=sc;acDots();
+ const H=LS.get('hist',{});H[dk]=ptsDoDia();
+ $('ptsDia').textContent=F.length+' de 8 hoje';
+ const dias=[6,5,4,3,2,1,0].map(n=>{const d=new Date(hojeD);d.setDate(d.getDate()-n);const k=dkOf(d);return{n,k,v:H[k],l:n===0?'hoje':d.toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3)}});
+ const com=dias.filter(d=>d.v!=null),med=com.length?Math.round(com.reduce((a,d)=>a+d.v,0)/com.length):0;
+ let seq=0;for(let n=H[dk]>0?0:1;n<400;n++){const d=new Date(hojeD);d.setDate(d.getDate()-n);if(H[dkOf(d)]>0)seq++;else break}
+ const mx=Math.max(10,...dias.map(d=>d.v||0));$('sem7').innerHTML=`<div class="md"><small>MÉDIA 7 DIAS</small><b>${med}</b><small>pontos</small></div><div class="bars">${dias.map(d=>`<div class="${d.n===0?'hj':''}"><em>${d.v!=null?d.v:''}</em><i style="height:${d.v?Math.max(4,d.v/mx*60):3}px"></i>${d.l}</div>`).join('')}</div>`;
+ $('ptsTxt').innerHTML='<b>Hoje: '+H[dk]+' pontos.</b> Cada ação feita vale 10 pontos, também os passos da jornada, as leituras e as ferramentas do livro.'+(seq>1?' · '+seq+' dias seguidos':'')}
+function marcarAcao(i){const F=LS.get('acoes_'+dk,[]);const on=!F.includes(i);if(on)F.push(i);else F.splice(F.indexOf(i),1);LS.set('acoes_'+dk,F);marcaDia('a'+i,on);tudo()}
+
+function acDots(){const el=$('acoes'),w=el.clientWidth||1,k=Math.round(el.scrollLeft/(w-26));$('acDots').innerHTML=P.map((p,i)=>`<b class="${i===k?'on':''}"></b>`).join('')+`<span>${P[Math.min(3,k)].n} · ${Math.min(4,k+1)} de 4 · role para o lado</span>`}
+
+/* 4 · Pilares + teste (o mesmo do site: nota de 1 a 10) */
+const DIAG={deus:'Muita gente decide tudo só com a inteligência. Volte a consultar a Deus antes das decisões grandes.',saude:'Na correria, o corpo paga a conta primeiro. Sono e movimento antes de tudo.',familia:'Quem mais te ama não pode ficar só com o que sobra do seu tempo.',trabalho:'Entrega antes do título: termine o que começou e sirva alguém do time.'};
+/* Diagnóstico completo: as mesmas 20 perguntas do site (governancaexistencial.com.br/imersao) */
+const DG={"deus": {"n": "Deus", "c": "#c9a24e", "q": ["Começo o dia entregando a Deus os meus planos, antes de abrir o celular.", "Antes de uma decisão importante, paro para orar e buscar direção.", "Tenho um tempo fixo na semana para a Palavra ou para a minha comunidade de fé.", "Pratico a gratidão, mesmo nos dias difíceis.", "Minhas decisões seguem os meus valores, mesmo quando ninguém está olhando."], "f": "A inteligência te coloca na mesa; a sabedoria te mantém nela.", "v": ["Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.", "Salmos 37:5 · ARC"], "a": {"Precisa de atenção": [["Entregue o dia primeiro", "Cinco minutos de oração antes de abrir o celular."], ["Um salmo por dia", "Leia com calma, sem pressa. Comece pelo Salmo 23."], ["Pare antes de decidir", "Pergunte: isso fortalece ou quebra a minha base?"]], "Em construção": [["Agende o encontro", "Coloque na agenda um horário fixo semanal com Deus."], ["Tenha conselheiros leais", "Gente que diz a verdade, não só o que você quer ouvir."], ["Três gratidões", "Antes de dormir, escreva três motivos para agradecer."]], "Base firme": [["Ore por alguém", "Pergunte a uma pessoa próxima como pode orar por ela."], ["Testemunhe", "Conte a alguém o que Deus tem feito na sua vida."], ["Mantenha a constância", "Fé firme se cultiva todos os dias, também nos tempos bons."]]}, "nq": ""}, "saude": {"n": "Saúde", "c": "#3f8a5c", "q": ["Durmo o suficiente para acordar descansado na maioria dos dias.", "Movimento o corpo (caminhada, treino ou esporte) pelo menos três vezes por semana.", "Faço as refeições com atenção, sem pular por causa da correria.", "Meus exames de rotina estão em dia.", "Tenho pausas de verdade para descansar a mente."], "f": "Sem saúde, não há governo; há apenas sobrevivência.", "v": ["Inútil vos será levantar de madrugada, repousar tarde, comer o pão de dores, pois assim dá ele aos seus amados o sono.", "Salmos 127:2 · ARC"], "a": {"Precisa de atenção": [["Durma no horário", "Defina a hora de deitar e proteja-a como uma reunião."], ["Mova o corpo hoje", "Uma caminhada de 20 minutos já muda o dia."], ["Marque o exame adiado", "Aquele que você vem empurrando há meses."]], "Em construção": [["Treino na agenda", "Coloque três treinos na semana, com dia e hora."], ["Prepare na véspera", "Deixe as refeições do dia seguinte encaminhadas."], ["Pausa sem tela", "Dez minutos longe do celular no meio do dia."]], "Base firme": [["Treine junto", "Convide alguém da família para treinar com você."], ["Planeje o ano", "Revise os exames deste ano e marque os do próximo."], ["Proteja o descanso", "Também nas semanas de pico, quando é mais difícil."]]}, "nq": ""}, "familia": {"n": "Família", "c": "#5b7fc4", "q": ["Faço ao menos uma refeição por dia com a família, sem celular na mesa.", "Quem eu amo recebe o meu melhor tempo, não só o que sobra.", "Converso de verdade com quem mora comigo e ouço mais do que falo.", "Cumpro os combinados com a família como cumpro os do trabalho.", "Minha família vê, na prática, que vem antes do trabalho."], "f": "A família não é a área que você sacrifica pela alta performance; é o motor que gera a alta performance.", "v": ["Se o Senhor não edificar a casa, em vão trabalham os que edificam.", "Salmos 127:1 · ARC"], "a": {"Precisa de atenção": [["Mesa sem celular", "Hoje, uma refeição com todos à mesa e as telas fora."], ["Pergunte e ouça", "\"Como posso estar mais presente?\" Depois, só escute."], ["Bloqueie a agenda", "Reserve nesta semana um horário fixo só para a família."]], "Em construção": [["Faça um combinado", "Negocie tempo com quem você ama, como negocia orçamentos."], ["Programa escolhido por eles", "Um passeio simples no fim de semana."], ["Trabalho fica na porta", "Ao chegar, trinta minutos de presença total."]], "Base firme": [["Bilhete de gratidão", "Escreva para alguém da sua casa."], ["Passe adiante", "Conte uma história ou ensine um valor a quem você ama."], ["Agenda da família primeiro", "Depois, a do trabalho."]]}, "nq": "Se você mora sozinho, pense nas pessoas mais próximas."}, "trabalho": {"n": "Trabalho", "c": "#b5683a", "q": ["Sei por que faço o que faço e vejo propósito no meu trabalho.", "Entrego o que prometo, no prazo e com qualidade.", "Levo soluções, não só problemas, ao meu líder e aos colegas.", "Ajudo outras pessoas a crescer, ensinando o que eu sei.", "Consigo encerrar o expediente e estar presente fora dele."], "f": "O topo é apenas a soma das entregas bem-feitas que você realizou quando ninguém estava aplaudindo.", "v": ["Viste um homem diligente na sua obra? Perante reis será posto; não será posto perante os de baixa sorte.", "Provérbios 22:29 · ARC"], "a": {"Precisa de atenção": [["Comece pelo que importa", "Liste as três entregas que mais geram valor e comece por elas."], ["Leve solução", "Nunca leve um problema sem ao menos uma proposta."], ["Feche uma caixinha por dia", "Terminar o que começou é libertador."]], "Em construção": [["Peça retorno", "Pergunte ao seu líder, com sinceridade, o que melhorar."], ["Ensine algo seu", "Compartilhe com um colega o que só você sabe."], ["Hora de encerrar", "Defina quando o dia de trabalho termina e cumpra."]], "Base firme": [["Seja mentor", "Acompanhe alguém que está começando."], ["Cuide do ritmo", "Confira se ele respeita a sua base: fé, saúde e família."], ["Excelência silenciosa", "Sirva bem também quando ninguém estiver aplaudindo."]]}, "nq": ""}};
+const DGF='Escolha uma ação e comece hoje. Deus guia cada passo de quem se dispõe a caminhar. Refaça o diagnóstico em 30 dias e veja o quanto avançou.';
+const DGA='Este diagnóstico é uma reflexão pessoal. Não substitui orientação médica, psicológica ou financeira.';
+const dnv=n=>n<=50?'Precisa de atenção':n<=75?'Em construção':'Base firme';
+const notas=()=>LS.get('notas100',{deus:80,saude:50,familia:75,trabalho:70});
+const dtBR=x=>x.em.split('-').reverse().join('/')+(x.hr?' às '+x.hr:'');
+const ultCompleto=()=>{const H=LS.get('diagHist',[]);for(let i=H.length-1;i>=0;i--)if(H[i].tipo==='completo')return H[i];return null};
+function pilares(){const N=notas(),H=LS.get('diagHist',[]),u=H.length?H[H.length-1]:null;$('testeData').textContent=u?((u.tipo==='completo'?'Completo':'Rápido')+' · '+u.em.split('-').reverse().slice(0,2).join('/')+(u.hr?' '+u.hr:'')):'Exemplo · faça o seu';
+ $('gauges').innerHTML=P.map(p=>{const v=N[p.k],r=36,c=2*Math.PI*r,a=c*.75,f=a*v/100;return `<button class="pc" data-pil="${p.k}"><svg class="g" viewBox="0 0 92 92"><circle cx="46" cy="46" r="${r}" fill="none" stroke="#efe6d1" stroke-width="8" stroke-dasharray="${a} ${c}" stroke-linecap="round" transform="rotate(135 46 46)"/><circle cx="46" cy="46" r="${r}" fill="none" stroke="${p.c}" stroke-width="8" stroke-dasharray="${f} ${c}" stroke-linecap="round" transform="rotate(135 46 46)"/><text x="46" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="#1b2437" font-family="Inter,system-ui,sans-serif">${v}</text></svg><div class="n">${ico(p.k,24)}${p.n}</div><div class="s">${dnv(v)}</div></button>`}).join('')}
+function teste(){const u=ultCompleto();abrir('Diagnóstico dos 4 pilares','<p>Veja onde está a sua base hoje e por onde começar. O resultado fica só no seu celular.</p>'+(u?`<div style="background:#fbf3df;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:1.45">✓ <b>Você fez o diagnóstico completo em ${dtBR(u)}.</b><br>${u.r?'As suas respostas estão guardadas neste celular. <button class="lk" id="tVer" style="color:#6a521d;font-weight:700;font-size:14px">Ver minhas respostas ›</button>':'Este foi feito numa versão anterior do app, que guardava só as notas. Refaça uma vez para guardar também as respostas.'}</div>`:'')+'<button class="btn ouro" id="tC">Diagnóstico completo · 20 perguntas · 4 min</button><button class="btn claro" id="tR">Teste rápido · 4 notas · 1 min</button>'+(LS.get('diagHist',[]).length?'<button class="btn claro" id="tH">Minha evolução</button>':''),()=>{$('tC').onclick=diagCompleto;$('tR').onclick=testeRapido;if($('tH'))$('tH').onclick=evolucao;if($('tVer'))$('tVer').onclick=()=>respostas(ultCompleto())})}
+function testeRapido(){const N=notas();
+ const u=ultCompleto();abrir('Teste rápido','<p>Dê uma nota de 1 a 10 para cada pilar hoje.</p>'+(u?`<div style="background:#fbf3df;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:1.45">Você já tem o diagnóstico completo de ${dtBR(u)}. O teste rápido <b>não apaga</b> as suas respostas: ele só cria uma nota nova, e você pode desfazer depois.</div>`:'')+P.map(p=>`<label style="display:flex;align-items:center;gap:8px">${ico(p.k,24)} ${p.n} <span class="mini" style="font-weight:400">· ${p.s}</span></label><select id="t_${p.k}">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option${n===Math.round(N[p.k]/10)?' selected':''}>${n}</option>`).join('')}</select>`).join('')+'<button class="btn ouro" id="tOk">Ver meu resultado</button><p class="mini" style="margin-top:10px">Para um retrato mais certo, faça o diagnóstico completo.</p>',()=>{$('tOk').onclick=()=>{const n={};P.forEach(p=>n[p.k]=+$('t_'+p.k).value*10);if(!u){salvarDiag(n,'rápido');return}abrir('Atualizar as notas?',`<p>As notas do teste rápido vão aparecer nos seus pilares no lugar das notas do diagnóstico completo de ${dtBR(u)}. As respostas do completo continuam guardadas.</p><button class="btn ouro" id="qSim">Sim, atualizar as notas</button><button class="btn claro" id="qNao">Não, manter o diagnóstico completo</button>`,()=>{$('qSim').onclick=()=>salvarDiag(n,'rápido');$('qNao').onclick=()=>$('sheet').classList.remove('on')})}})}
+function diagCompleto(){if(!precisa('O diagnóstico completo'))return;const R={};let h='<p>Responda pensando nas últimas semanas. Não existe resposta certa. <b>1 = nunca, 5 = sempre.</b></p><div class="mini" id="dProg" style="position:sticky;top:-22px;background:#fff;padding:8px 0;z-index:2;font-weight:700">0 de 20 respondidas</div>';
+ P.forEach(p=>{const g=DG[p.k];h+=`<div style="display:flex;align-items:center;gap:8px;margin-top:16px;font-weight:800;color:${p.t}">${ico(p.k,24)}${p.n}</div>`+(g.nq?`<p class="mini" style="margin-top:4px">${g.nq}</p>`:'');g.q.forEach((q,j)=>{h+=`<div class="dq"><p>${q}</p><div class="sc5" data-q="${p.k}${j}">${[1,2,3,4,5].map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div><div class="lg5"><span>Nunca</span><span>Sempre</span></div></div>`})});
+ h+='<p class="mini" id="dErr" style="color:#b5683a;display:none;margin-top:10px">Responda as 20 perguntas para ver o resultado.</p><button class="btn ouro" id="dVer">Ver meu diagnóstico</button>';
+ abrir('Diagnóstico completo',h,()=>{document.querySelectorAll('.sc5').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;R[g.dataset.q]=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('dProg').textContent=Object.keys(R).length+' de 20 respondidas'});
+  $('dVer').onclick=()=>{if(Object.keys(R).length<20){$('dErr').style.display='block';return}const n={};P.forEach(p=>{let s=0;for(let j=0;j<5;j++)s+=R[p.k+j];n[p.k]=Math.round((s-5)/20*100)});salvarDiag(n,'completo',R)}})}
+/* Fase da jornada sugerida pelo diagnóstico */
+function faseSug(n){const fr=P.filter(p=>p.k!=='trabalho'&&n[p.k]<=50).map(p=>p.n);if(fr.length)return['Fundação',fr.join(' e ')+(fr.length>1?' pedem':' pede')+' atenção. Deus, Saúde e Família são a base: ela vem antes de tudo.'];if(n.trabalho<=50)return['Construção','A base está de pé; agora é construir no trabalho com fidelidade no pequeno.'];if(Object.values(n).some(v=>v<=75))return['Blindagem','A base está firme; agora é proteger saúde, família, tempo e reserva.'];return['Legado','Base firme nos 4 pilares: hora de servir e multiplicar.']}
+/* Comece aqui: para quem entrou agora */
+let abaAt='hoje';
+function inicio(){const el=$('sec-inicio'),H=LS.get('diagHist',[]),f=LS.get('faseDef',null),ok=[H.length>0,!!f,!!plano()];
+ if((ok.every(Boolean)&&LS.get('inicioOk',0))||abaAt!=='hoje'){el.style.display='none';if(abaAt!=='hoje')return;return}
+ el.style.display='block';
+ const it=[['Faça o diagnóstico','20 perguntas, 4 minutos. Mostra onde está a sua base.','teste'],['Veja a sua fase da jornada',f?('Sugerida: '+f):'O diagnóstico indica por onde começar.','jornadaV'],['Monte o seu plano do dia','1 ação por pilar e 2 passos da jornada, em 1 minuto.','minuto']];
+ el.innerHTML=`<div class="kick"><span>🧭 Comece por aqui</span><span class="mini">${ok.filter(Boolean).length} de 3</span></div>`+it.map((x,i)=>`<button class="li${ok[i]?' feito':''}" data-act="${x[2]}"><span class="ck" style="${ok[i]?'':'color:#6a521d;font-weight:800'}">${ok[i]?'✓':i+1}</span><span><b>${x[0]}</b><small>${x[1]}</small></span></button>`).join('')+(ok.every(Boolean)?'<button class="btn ouro" data-act="inicioOk">Pronto! Agora é 1 minuto por dia</button>':'')}
+function salvarDiag(n,tipo,resp){const fs=faseSug(n);LS.set('faseDef',fs[0]);LS.set('faseMot',fs[1]);LS.set('fase',fs[0]);setTimeout(()=>{jornada();inicio()},0);const H=LS.get('diagHist',[]),ant=H.length?H[H.length-1]:null;const hr=new Date().toTimeString().slice(0,5);H.push({em:dk,hr,tipo,n,r:resp||null});LS.set('diagHist',H.slice(-24));LS.set('notas100',n);pilares();
+ const ger=Math.round(P.reduce((a,p)=>a+n[p.k],0)/4),lo=P.reduce((a,p)=>n[p.k]<n[a.k]?p:a,P[0]),g=DG[lo.k],nv=dnv(n[lo.k]);
+ abrir('Seu diagnóstico',`<div style="display:flex;align-items:center;gap:14px;margin-top:4px"><div style="font-family:Georgia,serif;font-size:46px;color:var(--mar);line-height:1">${ger}</div><div class="mini">nota geral de 0 a 100<br><b style="color:var(--txt)">${dnv(ger)}</b></div></div>
+ ${P.map(p=>`<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700"><span style="display:flex;align-items:center;gap:6px">${ico(p.k,20)}${p.n}</span><span>${n[p.k]}${ant?` <small class="mini">${n[p.k]-ant.n[p.k]>=0?'+':''}${n[p.k]-ant.n[p.k]}</small>`:''}</span></div><div class="bar"><i style="width:${n[p.k]}%;background:${p.c}"></i></div><div class="mini" style="margin-top:2px">${dnv(n[p.k])}</div></div>`).join('')}
+ <div style="margin-top:18px;padding:14px;border-radius:14px;background:#13254a;color:#fff"><div class="mini" style="color:#e8c770;font-weight:700">SUA FASE DA JORNADA</div><div style="font-family:Georgia,serif;font-size:24px;margin-top:4px">${fs[0]}</div><div style="font-size:14px;margin-top:4px;opacity:.9">${fs[1]}</div></div><div style="margin-top:12px;padding:14px;border-radius:14px;background:#fbf3df"><b>Comece por ${lo.n} · ${nv}</b>${g.a[nv].map(x=>`<p style="margin-top:8px"><b>${x[0]}.</b> ${x[1]}</p>`).join('')}<p class="frase" style="color:var(--mar);margin-top:10px">“${g.v[0]}” <span class="mini" style="font-style:normal">${g.v[1]}</span></p></div>
+ <p>${DGF}</p><p class="mini">${DGA}</p>${ant?'<button class="btn claro" id="dEv">Ver minha evolução</button>':''}`,()=>{if($('dEv'))$('dEv').onclick=evolucao})}
+function evolucao(){const H=LS.get('diagHist',[]);abrir('Minha evolução',`<p>Cada diagnóstico fica guardado só neste celular, com data e hora. Refaça a cada 30 dias.</p>`+H.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<div class="li" style="cursor:default;display:block"><b>${dtBR(x)} · ${x.tipo==='completo'?'diagnóstico completo':'teste rápido'}</b><small>${P.map(p=>p.n+' '+x.n[p.k]).join(' · ')}</small><div style="display:flex;gap:14px;margin-top:6px">${x.r?`<button class="lk" data-ev="v${i}" style="color:#6a521d;font-weight:700">Ver respostas ›</button>`:''}${i===H.length-1&&H.length>1?`<button class="lk" data-ev="d${i}" style="color:#b5683a;font-weight:700">Desfazer este</button>`:''}</div></div>`).join(''),()=>{document.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{const k=b.dataset.ev,i=+k.slice(1),H2=LS.get('diagHist',[]);if(k[0]==='v'){respostas(H2[i]);return}H2.pop();LS.set('diagHist',H2);const ul=H2[H2.length-1];LS.set('notas100',ul.n);const fs=faseSug(ul.n);LS.set('faseDef',fs[0]);LS.set('fase',fs[0]);pilares();jornada();inicio();evolucao()})})}
+function respostas(x){if(!x||!x.r){abrir('Minhas respostas','<p>Este diagnóstico foi feito numa versão anterior do app, que guardava só as notas, não as respostas.</p><button class="btn ouro" id="rRef">Refazer o diagnóstico completo</button>',()=>{$('rRef').onclick=diagCompleto});return}const L=['','Nunca','Raramente','Às vezes','Quase sempre','Sempre'];abrir('Minhas respostas',`<p class="mini">Diagnóstico completo de ${dtBR(x)} · 1 = nunca, 5 = sempre</p>`+P.map(p=>`<div style="display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:800;color:${p.t}">${ico(p.k,22)}${p.n} · ${x.n[p.k]}</div>`+DG[p.k].q.map((q,j)=>`<div style="display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 0;border-top:1px solid #eee3cc;font-size:14px;line-height:1.4"><span>${q}</span><b style="white-space:nowrap;color:var(--mar)">${x.r[p.k+j]} · ${L[x.r[p.k+j]]}</b></div>`).join('')).join(''))}
+
+/* 5 · Jornada: a pessoa escolhe a fase de foco e recebe ações */
+const J={"Fundação": ["Valores, fé e família como base.", [["Escreva seus 3 princípios inegociáveis", "Os valores que você não troca por nada."], ["Converse com a família sobre o que importa", "Uma conversa curta, sem celular."], ["Revise uma decisão recente", "Ela respeitou os seus valores?"], ["Entregue a Deus os seus planos", "Antes de abrir o celular."], ["Devolva algo que não é seu", "Um crédito, um tempo ou uma informação."], ["Durma no horário", "Proteja o descanso como uma reunião."]]], "Construção": ["Fidelidade no pequeno.", [["Entregue algo bem-feito, mesmo sem ninguém ver", "A qualidade aparece no detalhe."], ["Ensine algo que só você sabe", "15 minutos com alguém do time."], ["Feche uma caixinha aberta", "Termine algo parado há dias."], ["Leve uma solução junto com o problema", "Chegue com uma proposta."], ["Peça um retorno sincero", "Pergunte a quem lidera você o que melhorar."], ["Encerre o expediente no horário", "E esteja presente em casa."]]], "Blindagem": ["Proteger saúde, família, tempo e reserva.", [["Marque o exame que você vem adiando", "Saúde vem antes da agenda."], ["Comece o Desafio Investir", "Um quadrinho para a sua reserva."], ["Proteja um horário da família", "Coloque na agenda e cumpra."], ["Diga não a um compromisso", "O que rouba a sua base pode esperar."], ["Revise as contas do mês com calma", "20 minutos, sem pressa."], ["Faça um combinado de tempo", "Com quem você ama."]]], "Legado": ["Servir e deixar algo maior que você.", [["Ajude alguém a dar o próximo passo", "20 minutos do seu tempo."], ["Agradeça quem te ajudou a chegar aqui", "Uma mensagem já basta."], ["Escreva para quem vem depois", "Uma carta ou um bilhete."], ["Passe uma responsabilidade adiante", "Para alguém crescer."], ["Conte o que Deus tem feito", "Para alguém próximo."], ["Ensine um valor a quem você ama", "Com uma história sua."]]]};
+function jornada(){const f=LS.get('fase','Construção'),D=LS.get('faseFeitas',[]),L=J[f][1],c=Math.floor(L.length/2),k=((DIA%c)+c)%c,tot=D.filter(x=>x.split('|')[1]===f).length;
+ $('fases').innerHTML=Object.keys(J).map((k,i)=>`<button class="stp${k===f?' on':''}" data-fase="${k}"><i>${i+1}</i>${k}</button>`).join('');
+ const fd=LS.get('faseDef',null);$('faseTxt').innerHTML=J[f][0]+(fd?(fd===f?'<br><span class="mini" style="color:#6a521d;font-weight:700">Sugerida pelo seu diagnóstico</span>':'<br><span class="mini">O diagnóstico sugeriu '+fd+'</span>'):'<br><span class="mini">Faça o diagnóstico para saber a sua fase.</span>');
+ const hj=[0,1].map(n=>{const j=k*2+n,id=dk+'|'+f+'|'+j;return{t:L[j][0],d:L[j][1],id,on:D.includes(id)}});
+ $('faseAcoes').innerHTML=`<div class="kick" style="margin:8px 0 0"><span>Passos de hoje</span><span class="mini">${hj.filter(x=>x.on).length} de 2</span></div>`+hj.map((x,n)=>`<button class="ar${x.on?' feito':''}" data-fa="${x.id}"${n===0?' style="border-top:0"':''}><span class="ck">${x.on?'✓':''}</span><span class="tx"><span class="t">${x.t}</span><span class="d">${x.d}</span></span><span class="pts">+10</span></button>`).join('')+`<div class="mini" style="margin-top:4px">${tot} ${tot===1?'passo dado':'passos dados'} na ${f} · <button class="lk" data-go2="livro" style="color:#6a521d;font-weight:700;text-decoration:underline">ver no livro ›</button></div>`;try{trilha()}catch(e){}}
+
+/* 6 · Princípios */
+const PR=[['Sabedoria','A inteligência te coloca na mesa; a sabedoria te mantém nela.','Antes de decidir, ouça alguém mais experiente.'],['Servir','Quem te remunera e te ensina merece o seu melhor.','Faça algo a mais por alguém, sem esperar troca.'],['Fé','Decisões grandes pedem orientação grande.','Ore antes da decisão mais importante do dia.'],['Coragem','A coragem da conversa dura.','Tenha a conversa que você vem adiando, com respeito.'],['Amor','O amor na gestão não reduz a sua firmeza; garante que ela seja justa.','Elogie alguém pelo nome, em público.'],['Fidelidade no pequeno','O topo é a soma das entregas bem-feitas quando ninguém está aplaudindo.','Termine bem uma tarefa pequena hoje.'],['Cuidar do que não é seu como se fosse','Eu gastaria esse dinheiro se saísse da minha conta?','Antes de gastar o dinheiro da empresa, faça essa pergunta.'],['Jogo limpo','Se a fofoca não foi dita na sua cara, ela simplesmente não existe.','Corte uma fofoca na origem hoje.'],['Poste a poste','Fatiar o desafio e ir etapa a etapa.','Divida o seu maior desafio em 3 partes.']];
+function princ(){const p=PR[hojeD.getDate()%PR.length];$('prT').textContent=p[0];$('prD').textContent='“'+p[1]+'”';$('prA').textContent=p[2]}
+
+/* 7 · 10 mandamentos (Êxodo 20, ARC, forma curta) com dicas */
+const MD=[['Não terás outros deuses diante de mim.','Deus primeiro na agenda, antes de qualquer meta.'],['Não farás para ti imagem de escultura.','Nem cargo nem dinheiro no lugar de Deus.'],['Não tomarás o nome do SENHOR, teu Deus, em vão.','Palavra com respeito e promessa cumprida.'],['Lembra-te do dia do sábado, para o santificar.','Um dia de descanso, fé e família por semana.'],['Honra a teu pai e a tua mãe.','Ligue para eles esta semana.'],['Não matarás.','Cuide da vida; palavras também ferem.'],['Não adulterarás.','Fidelidade protege a base da família.'],['Não furtarás.','Cuide do que não é seu como se fosse.'],['Não dirás falso testemunho contra o teu próximo.','Corte a fofoca na origem.'],['Não cobiçarás.','Gratidão pelo que você já tem.']];
+function mand(){const i=hojeD.getDate()%10;$('mand').innerHTML=`<div class="li" style="border:0"><span class="num">${i+1}</span><span><b>${MD[i][0]}</b><small>Dica de hoje: ${MD[i][1]}</small></span></div>`}
+
+/* 8 · Trechos do livro (frases aprovadas) */
+const T=[['deus','A inteligência te coloca na mesa; a sabedoria te mantém nela.'],['saude','Sem saúde, não há governo; há apenas sobrevivência.'],['familia','A família não é a área que você sacrifica pela alta performance; é o motor que gera a alta performance.'],['trabalho','O topo é apenas a soma das entregas bem-feitas que você realizou quando ninguém estava aplaudindo.'],['familia','Negocie tempo com quem você ama com a mesma voracidade com que negocia orçamentos.'],['trabalho','O líder constrói celeiros no dia de sol para governar no dia da tempestade.']];
+
+/* Livro: 3 trechos para ler (rascunho em revisão, texto do livro) */
+const LV=[{"id": "base", "pil": "deus", "parte": "Introdução", "t": "A base que sustenta a carreira", "min": 2, "p": ["O mundo corporativo idolatra o topo da montanha, mas raramente revela o que ficou pelo caminho na subida. Por trás das apresentações de resultados e dos sorrisos nos eventos de negócios, esconde-se uma realidade silenciosa: o custo invisível do falso sucesso.", "Qual é o valor real de ser ovacionado se, ao abrir a porta de casa no fim de um dia exaustivo, você se depara com um casamento frio, filhos que cresceram sem a sua presença e uma saúde desgastada pelo estresse?", "A premissa que rege toda esta obra é direta: a carreira não sustenta a base; é a base que permite sustentar a carreira.", "A alma que assina um contrato de alto risco na diretoria é exatamente a mesma que se senta à mesa de jantar com os filhos ou que dobra os joelhos no oculto para pedir sabedoria. Se a base, estruturada nos pilares de Deus, Saúde e Família, estiver frágil, qualquer palácio construído sobre ela vira pó na primeira rajada de vento.", "Conquistar o mercado destruindo o próprio lar não é vitória; é falência com grife."], "r": "Se a sua carreira fosse um prédio, os alicerces de hoje aguentariam o próximo andar?", "a": "Escolha o pilar mais fraco e faça uma ação por ele ainda hoje."}, {"id": "lapis", "pil": "deus", "parte": "Parte I · A Fundação", "t": "O Teste do Lápis", "min": 2, "p": ["Costumo lembrar com clareza de um episódio formador que chamo de “O Teste do Lápis”. Certo dia, ao voltar das aulas, encontrei dentro do meu estojo um lápis que não era meu. Poderia ter sido um engano corriqueiro, um objeto trocado na pressa da carteira ao lado.", "A orientação que recebi em casa foi clara e transformadora: tudo o que chega às suas mãos e não lhe pertence deve ser devolvido. Para os meus pais, o valor do objeto era irrelevante; o que estava em jogo era o meu caráter.", "Aquele ato simples de assumir o engano e devolver o lápis me ensinou cedo que a ética não mora nas teorias, mas nas escolhas do dia a dia.", "A verdadeira integridade não é uma performance ensaiada para os momentos de aplauso; ela se manifesta naquilo que você faz com o que não é seu quando ninguém está observando.", "O caráter não muda conforme a conveniência da ocasião. Ele é a parede mestra de toda Governança Existencial."], "r": "Existe hoje algum “lápis” nas suas mãos que não é seu: um crédito, um tempo, uma informação?", "a": "Escreva os 3 princípios que você nunca vai negociar, aconteça o que acontecer."}, {"id": "mesa", "pil": "familia", "parte": "Parte I · A Fundação", "t": "A mesa sem “foi bom”", "min": 2, "p": ["A mesa de jantar da nossa casa era um lugar sagrado, onde a superficialidade não tinha vez. Não havia espaço para esconder emoções.", "Ao fim de cada dia de trabalho e estudo, a pergunta da minha mãe, “Como foi o seu dia?”, não aceitava um simples “foi bom” ou “foi normal”. Ela lia o nosso cansaço nos ombros e nos ajudava a olhar cada acontecimento com responsabilidade: se o dia foi ruim, o que deu errado? Qual foi a sua parte nisso? O que você vai fazer de diferente amanhã?", "Esse exercício diário, firme e amoroso, formou a minha mente para recusar o raso, também no trabalho. Quem aprendeu na mesa de casa a encarar a verdade não aceita desculpas fáceis nem narrativas prontas: vai direto à causa dos problemas.", "Encarar a verdade de frente, por mais desconfortável que seja, é o único ponto de partida para quem tem a responsabilidade de definir uma direção.", "Hoje, na nossa mesa, eu e a minha esposa fazemos com a nossa filha as mesmas perguntas: qual foi a sua maior alegria hoje? E a sua maior preocupação?"], "r": "Na sua mesa, as conversas passam do “foi bom”?", "a": "Hoje à mesa, sem celular, pergunte: qual foi a sua maior alegria do dia?"}];
+function leituras(){const F=LS.get('lidos',[]);$('leituras').innerHTML=`<div class="mini" style="margin:2px 0 8px;font-weight:700;color:#6a521d">Leia um trecho · ${F.length} de ${LV.length} lidos</div>`+LV.map((l,i)=>`<button class="li" data-lv="${i}">${ico(l.pil)}<span><b>${l.t}</b><small>${l.parte} · ${l.min} min de leitura${F.includes(l.id)?' · ✓ lido':''}</small></span></button>`).join('')+'<p class="mini" style="margin-top:8px">O livro está sendo escrito. Previsão: 2027. <a href="https://governancaexistencial.com.br/imersao" style="color:#6a521d;font-weight:700">Entrar na lista do livro ›</a></p>'}
+function ler(i){if(i>0&&!completo()){oferta('Os trechos do livro');return}const l=LV[i];abrir(l.t,`<div class="mini" style="text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:#6a521d">${l.parte} · rascunho em revisão</div>${l.p.map(x=>`<p style="font-family:Georgia,serif;font-size:18px;line-height:1.6;color:#1b2437">${x}</p>`).join('')}<div style="background:#fbf3df;border-radius:14px;padding:14px;margin-top:14px"><b>Para pensar</b><p style="margin-top:6px">${l.r}</p><b style="display:block;margin-top:10px">Para fazer hoje</b><p style="margin-top:6px">${l.a}</p></div><button class="btn ouro" id="lvOk">Li este trecho · +10</button>`,()=>{$('lvOk').onclick=()=>{const F=LS.get('lidos',[]);if(!F.includes(l.id)){F.push(l.id);LS.set('lidos',F);marcaDia('l'+l.id,true);tudo()}leituras();$('sheet').classList.remove('on')}})}
+
+/* Meu minuto de hoje: fluxo em cartões com "Continuar" (referência: Daily Refresh do YouVersion) */
+let fi=0;
+function focoPil(){const n=notas();return P.reduce((a,p)=>n[p.k]<n[a.k]?p:a,P[0])}
+function togFa(id){const D=LS.get('faseFeitas',[]);const on=!D.includes(id);if(on)D.push(id);else D.splice(D.indexOf(id),1);LS.set('faseFeitas',D);marcaDia('f'+id,on);tudo()}
+function passosHoje(){const f=LS.get('fase','Construção'),L=J[f][1],c=Math.floor(L.length/2),k=((DIA%c)+c)%c;return [0,1].map(n=>({t:L[k*2+n][0],d:L[k*2+n][1],id:dk+'|'+f+'|'+(k*2+n),f}))}
+
+/* Plano do dia: no minuto a pessoa escolhe 1 ação por pilar; ao longo do dia marca o que fez */
+function plano(){return LS.get('plano_'+dk,null)}
+function selP(pl,k){const v=pl&&pl[k];return v==null?[]:Array.isArray(v)?v:[v]}
+function planoItens(){const pl=plano();if(!pl)return[];const F=LS.get('acoes_'+dk,[]),it=[];P.forEach(p=>selP(pl,p.k).forEach(i=>it.push({tipo:'a',i,p,t:A[i][1],d:A[i][2],on:F.includes(i)})));const D=LS.get('faseFeitas',[]);passosHoje().forEach(x=>it.push({tipo:'f',id:x.id,t:x.t,d:'Jornada · '+x.f,on:D.includes(x.id)}));return it}
+function linhaPlano(x,n){return x.tipo==='a'?`<button class="ar${x.on?' feito':''}" data-acao="${x.i}"${n===0?' style="border-top:0"':''}><span class="ck">${x.on?'✓':''}</span><span class="tx"><span class="t">${x.t}</span><span class="d">${x.p.n} · ${x.d}</span></span><span class="pts">+10</span></button>`:`<button class="ar${x.on?' feito':''}" data-fa="${x.id}"><span class="ck">${x.on?'✓':''}</span><span class="tx"><span class="t">${x.t}</span><span class="d">${x.d}</span></span><span class="pts">+10</span></button>`}
+function planoCard(){const el=$('sec-plano');if(!el)return;const it=planoItens();
+ if(!it.length){el.innerHTML=`<div class="kick"><span>✓ Seu plano de hoje</span></div><p style="font-size:15px;line-height:1.5;color:#444b5c">Em 1 minuto você escolhe uma ação para cada pilar. Depois, é só marcar o que fez ao longo do dia.</p><button class="btn ouro" data-act="minuto">Montar meu plano · 1 minuto</button>`;return}
+ const f=it.filter(x=>x.on).length,H=LS.get('hist',{});let seq=0;for(let n=H[dk]>0?0:1;n<400;n++){const d=new Date(hojeD);d.setDate(d.getDate()-n);if(H[dkOf(d)]>0)seq++;else break}
+ el.innerHTML=`<div class="kick"><span>✓ Seu plano de hoje</span><span class="mini">${f} de ${it.length} feitos</span></div>`+it.map(linhaPlano).join('')+`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="mini">Cada ação feita vale 10 pontos.</span><button class="lk" data-act="minuto" style="color:#6a521d;font-weight:700">Rever o minuto ›</button></div>`}
+function flow(){fi=0;flowFi=-1;$('flow').classList.add('on');document.body.style.overflow='hidden';flowR()}
+function flowFim(){$('flow').classList.remove('on');document.body.style.overflow='';desafio();minBtn();acoes()}
+let flowFi=-1;function flowR(){const fb0=document.querySelector('#flow .fbody'),keep=fb0&&flowFi===fi?fb0.scrollTop:0;flowFi=fi;flowR0();const fb=document.querySelector('#flow .fbody');if(fb)fb.scrollTop=keep}
+function flowR0(){const st=['Tempo','Palavra','Seu plano','Jornada','Pronto'],el=$('flow'),w=W[0],fp=focoPil(),F=LS.get('acoes_'+dk,[]),D=LS.get('faseFeitas',[]),sel=LS.get('mood_'+dk,null);
+ let b='';
+ if(fi===0){b=`<h2>Como está o seu tempo por dentro hoje?</h2><div class="moods">${M.map(m=>`<button class="mood${sel===m.k?' on':''}" data-fm="${m.k}"><svg viewBox="0 0 32 32" width="30" height="30">${m.e}</svg>${m.n}</button>`).join('')}</div>${sel?(()=>{const m=M.find(x=>x.k===sel),x0=recs(m,SEM);return `<div class="fcard" style="margin-top:14px"><b>${m.t}</b><ul style="margin:8px 0 0 18px;font-size:14px;line-height:1.55;color:#444b5c">${x0.r.map(r=>`<li>${r}</li>`).join('')}</ul><button class="btn claro" data-act="respirar" style="margin-top:10px;padding:11px">${m.resp?'Respirar comigo · 1 minuto':'Pausa para respirar · 1 minuto'}</button></div>`})():''}`}
+ if(fi===1){b=`<h2>A palavra de hoje</h2><div class="fcard"><div class="verso" style="color:var(--mar)">“${w.v}”</div><div class="ref" style="color:#6b5a2e">${w.r} · ARC</div><div class="liga" style="color:#444b5c"><b>No seu dia:</b> ${w.l}</div></div><button class="fskip" data-act="share" style="opacity:1;font-weight:700">Compartilhar esta palavra ›</button>`}
+ if(fi===2){const pl=plano()||{};b=`<h2>Escolha as ações de hoje</h2><p style="opacity:.9;margin:-4px 0 12px;font-size:14px">Pelo menos 1 por pilar. Se fizer as 2, melhor ainda.</p>`+P.map(p=>{const ids=A.map((a,i)=>i).filter(i=>A[i][0]===p.k);return `<div class="fcard" style="margin-bottom:10px;padding:12px 14px"><div class="pil" style="color:${p.t};display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase">${ico(p.k,24)}${p.n}${p.k===fp.k?'<span class="tagp">pede mais cuidado</span>':''}</div>${ids.map(i=>`<button class="opt${selP(pl,p.k).includes(i)?' on':''}" data-pl="${p.k}:${i}"><span class="rd"></span><span class="tx"><span class="t">${A[i][1]}</span><span class="d">${A[i][2]}</span></span></button>`).join('')}</div>`}).join('')}
+ if(fi===3){const ps=passosHoje();b=`<h2>Seus 2 passos na ${ps[0].f}</h2><p style="opacity:.9;margin:-4px 0 12px;font-size:14px">${J[ps[0].f][0]} Eles também entram no seu plano.</p><div class="fcard">${ps.map((x,n)=>`<div class="ar"${n===0?' style="border-top:0"':''}><span class="ico" style="background:#13254a;color:#e8c770;font-weight:800">${n+1}</span><span class="tx"><span class="t">${x.t}</span><span class="d">${x.d}</span></span></div>`).join('')}</div>`}
+ if(fi===4){const H=LS.get('hist',{}),M2=LS.get('minDias',[]);if(!M2.includes(dk)){M2.push(dk);LS.set('minDias',M2)}const dd=desDia(),it=planoItens();b=`<h2>Seu plano de hoje está pronto</h2><p style="opacity:.9;margin:-4px 0 12px;font-size:14px">Marque o que fizer ao longo do dia. Ele fica na tela Hoje.</p><div class="fcard">${it.map(linhaPlano).join('')}</div><div class="fcard" style="margin-top:10px;text-align:center"><b>Desafio 21 dias: dia ${dd.feitos} de 21</b><div class="bar"><i style="width:${100*dd.feitos/21}%"></i></div><div class="mini" style="margin-top:8px">${H[dk]||0} pontos hoje · cada ação feita vale 10</div></div><button class="fskip" data-act="convidar" style="opacity:1;font-weight:700">Convidar alguém para fazer junto ›</button>`}
+ el.innerHTML=`<div class="fbar">${st.map((x,i)=>`<i class="${i<=fi?'on':''}"></i>`).join('')}</div><div class="ftop"><span>${fi+1} de 5 · ${st[fi]}</span><button class="fx" data-fl="x" aria-label="Fechar">✕</button></div><div class="fbody">${b}</div><button class="fnext" data-fl="n">${fi<4?(fi===0&&!sel?'Pular e continuar ›':'Continuar ›'):'Voltar ao início'}</button>${fi>0&&fi<4?'<button class="fskip" data-fl="b">‹ Voltar</button>':''}`}
+document.addEventListener('click',e=>{const t=e.target.closest('#flow button');if(!t)return;const d=t.dataset;if(!d.act)e.stopImmediatePropagation();
+ if(d.fl==='x'){flowFim();return}if(d.fl==='n'){if(fi===2){const pl=plano()||{};P.forEach(p=>{if(!selP(pl,p.k).length)pl[p.k]=[A.findIndex(a=>a[0]===p.k)]});LS.set('plano_'+dk,pl)}if(fi<4){fi++;flowR()}else flowFim();return}if(d.fl==='b'){fi=Math.max(0,fi-1);flowR();return}
+ if(d.pl){const [k,i0]=d.pl.split(':'),i=+i0,pl=plano()||{},a=selP(pl,k).slice(),j=a.indexOf(i);if(j>=0)a.splice(j,1);else a.push(i);a.sort((x,y)=>x-y);pl[k]=a;LS.set('plano_'+dk,pl);t.classList.toggle('on',j<0);return}
+ if(d.fm){LS.set('mood_'+dk,d.fm);moods();flowR();return}if(d.fa2){marcarAcao(+d.fa2);flowR();return}if(d.ff){togFa(d.ff);flowR();return}if(d.acao){marcarAcao(+d.acao);flowR();return}if(d.fa){togFa(d.fa);flowR();return}});
+/* Desafio 21 dias (referência: Pray40 do Hallow, com começo e fim) */
+function desDia(){const M2=LS.get('minDias',[]),ini=LS.get('desIni',dk);if(!LS.get('desIni',null))LS.set('desIni',ini);return{feitos:M2.filter(x=>x>=ini).length,ini}}
+function desafio(){const dd=desDia(),M2=LS.get('minDias',[]),i0=new Date(dd.ini+'T12:00:00');let h='';for(let n=0;n<21;n++){const d=new Date(i0);d.setDate(d.getDate()+n);const k=dkOf(d);h+=`<i class="${M2.includes(k)?'on':''}${k===dk?' hj':''}">${n+1}</i>`}
+ $('sec-des').innerHTML=`<div class="kick"><span>🏁 Desafio 21 dias</span><span class="mini">${dd.feitos} de 21</span></div><div class="mini"><b style="color:var(--txt)">Hoje melhor que ontem.</b> Faça o seu minuto todos os dias. Perdeu um dia? Tudo bem, continue no seguinte.</div><div class="dz">${h}</div><button class="btn claro" data-act="convidar">Convidar alguém para fazer junto</button>`}
+function seuDia(){if(!$('sec-dia'))return;const H=LS.get('hist',{}),dd=desDia(),D7=[];for(let n=0;n<7;n++){const d=new Date(hojeD);d.setDate(d.getDate()-n);const v=H[dkOf(d)];if(v!=null)D7.push(v)}const med=D7.length?Math.round(D7.reduce((a,b)=>a+b,0)/D7.length):0;
+ $('sec-dia').innerHTML=`<div class="kick"><span>Seu dia</span><span class="mini">toque para ver</span></div><div class="dia3"><button data-tab2="pilares"><b>${H[dk]||0}</b><small>pontos hoje</small></button><button data-tab2="pilares"><b>${med}</b><small>média 7 dias</small></button><button data-tab2="din"><b>${dd.feitos}/21</b><small>desafio</small></button></div>`}
+function minBtn(){try{planoCard()}catch(e){}}
+
+/* Trilha do método: as 4 partes do livro, 12 capítulos e 12 ferramentas (ordem dos capítulos por parte a confirmar com a editora) */
+const CAPS=[{"n": 1, "parte": "Fundação", "t": "Onde tudo começou", "f": "Termômetro da Retirada", "e": "Caráter se forma no pequeno: o que você faz com o que não é seu.", "p": "Escreva os 3 princípios que você nunca vai negociar. Se um ambiente pede para quebrá-los, é hora de avaliar a sua permanência.", "fr": "A integridade não negocia atalhos.", "lv": "lapis"}, {"n": 2, "parte": "Fundação", "t": "A mesa que define a direção", "f": "Inversão de Cadeiras", "e": "Crescer sem pisar em ninguém, com verdade e jogo limpo.", "p": "Diante de um problema hoje, pergunte: como o meu líder agiria? E como o meu liderado se sentiria?", "fr": "Se a fofoca não foi dita na sua cara, ela simplesmente não existe.", "lv": "mesa"}, {"n": 3, "parte": "Fundação", "t": "O valor do trabalho silencioso", "f": "Lente do Valor Acumulado", "e": "O topo se constrói nas entregas que ninguém aplaude.", "p": "Anote o que você aprendeu hoje fazendo algo que ninguém viu.", "fr": "O topo é apenas a soma das entregas bem-feitas que você realizou quando ninguém estava aplaudindo.", "lv": null}, {"n": 4, "parte": "Construção", "t": "Do chão de loja à cadeira de governo", "f": "Número e pessoa", "e": "O líder entrega resultado e cuida de gente ao mesmo tempo.", "p": "Olhe hoje um número do seu trabalho e converse com uma pessoa do time.", "fr": "Quem ambiciona apenas o título perde o propósito.", "lv": null}, {"n": 5, "parte": "Construção", "t": "Alinhamento com a liderança", "f": "Painel de Confiabilidade", "e": "Ser o braço direito: cuidar do que é dos outros com alma.", "p": "Liste 3 compromissos com o seu líder nesta semana e cumpra o primeiro hoje.", "fr": "Nunca leve um problema para a liderança sem ao menos uma proposta de solução.", "lv": null}, {"n": 6, "parte": "Construção", "t": "O escudo da liderança na crise", "f": "Filtro Transmutador", "e": "Na crise, o líder protege a equipe e devolve direção.", "p": "Na próxima pressão: absorva o caos, filtre o medo e devolva só a direção.", "fr": "Absorva o caos, filtre o medo e devolva apenas direção.", "lv": null}, {"n": 7, "parte": "Blindagem", "t": "A arte de escolher a sua mesa", "f": "Tríade Saúde, Família e Deus", "e": "Inteligência te leva à mesa; sabedoria te mantém nela.", "p": "Dê uma nota de 1 a 10 para Deus, Saúde e Família. Abaixo de 7, faça uma ação por esse pilar hoje.", "fr": "A inteligência te coloca na mesa; a sabedoria te mantém nela.", "lv": null}, {"n": 8, "parte": "Blindagem", "t": "Simplicidade e coragem de executar", "f": "Método Neemias", "e": "Decidir rápido, fatiar o desafio e fechar caixinhas.", "p": "Divida o seu maior projeto em partes e feche uma hoje.", "fr": "A complexidade é o esconderijo dos vaidosos; a simplicidade é a arma de quem entrega.", "lv": null}, {"n": 9, "parte": "Blindagem", "t": "A blindagem do caixa", "f": "Ritual da Tríade Financeira", "e": "O caixa é o oxigênio, na empresa e em casa.", "p": "Reserve 20 minutos nesta semana para olhar o dinheiro da casa, com calma.", "fr": "O líder constrói celeiros no dia de sol para governar no dia da tempestade.", "lv": null}, {"n": 10, "parte": "Blindagem", "t": "O coração do líder e a família", "f": "Matriz do Combinado", "e": "A família é o motor, não a área sacrificada.", "p": "Faça hoje um combinado de tempo com quem você ama.", "fr": "A família não quer o seu crachá; ela quer a sua essência.", "lv": null}, {"n": 11, "parte": "Legado", "t": "A armadilha da prosperidade", "f": "Bússola do Retorno", "e": "O sucesso testa o coração.", "p": "Pergunte: esta conquista me aproxima ou me afasta de casa?", "fr": "A crise testa a sua resiliência; o sucesso testa o seu coração.", "lv": null}, {"n": 12, "parte": "Legado", "t": "Liderança servidora e legado", "f": "Matriz de Multiplicação", "e": "Formar sucessores: fazer para, fazer com, deixar fazer.", "p": "Escolha uma tarefa para ensinar e faça junto com alguém hoje.", "fr": "O líder de legado não forma seguidores; ele liberta gigantes.", "lv": null}];
+function trilha(){const okc=LS.get('capOk',[]),fase=LS.get('fase','Construção'),prox=CAPS.find(c=>c.parte===fase&&!okc.includes(c.n))||CAPS.find(c=>!okc.includes(c.n));let h='<div class="ln"></div>',pt='';
+ CAPS.forEach(c=>{if(c.parte!==pt){pt=c.parte;h+=`<div class="tparte">Parte ${['Fundação','Construção','Blindagem','Legado'].indexOf(pt)+1} · ${pt}${pt===fase?'<em>sua fase</em>':''}</div>`}
+  const ok=okc.includes(c.n),ag=prox&&prox.n===c.n;h+=`<button class="tcap${ok?' ok':''}${ag?' ag':''}" data-cap="${c.n}"><span class="no">${ok?'✓':c.n}</span><span><b>${c.t}</b><small>Ferramenta: ${c.f}${ag?' · comece por aqui':''}</small></span><span style="color:#c9b88f;font-size:20px">›</span></button>`});
+ $('trilha').innerHTML=h;$('tProg').textContent=okc.length+' de 12';$('tBar').style.width=(100*okc.length/12)+'%'}
+function cap(n){if(n>1&&!completo()){oferta('O livro');return}const c=CAPS.find(x=>x.n===n),okc=LS.get('capOk',[]),ok=okc.includes(n),lv=c.lv?LV.findIndex(x=>x.id===c.lv):-1;
+ abrir('Capítulo '+c.n+' · '+c.t,`<div class="mini" style="text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:#6a521d">Parte ${['Fundação','Construção','Blindagem','Legado'].indexOf(c.parte)+1} · ${c.parte}</div><p style="font-size:16px"><b>A ideia:</b> ${c.e}</p><div style="background:#13254a;color:#fff;border-radius:14px;padding:14px;margin-top:12px"><div class="mini" style="color:#e8c770;font-weight:700">FERRAMENTA · ${c.f.toUpperCase()}</div><p style="color:#fff;margin-top:6px">${c.p}</p></div><p class="frase" style="color:var(--mar);margin-top:14px">“${c.fr}”</p><div class="assina" style="color:#6a521d">Governança Existencial · Princípios de alta performance</div>${lv>=0?`<button class="btn claro" id="cLer">Ler o trecho: ${LV[lv].t}</button>`:'<p class="mini" style="margin-top:12px">Trecho deste capítulo: em breve, quando o texto for aprovado.</p>'}<button class="btn ouro" id="cOk2">${ok?'Praticado ✓ · desmarcar':'Pratiquei esta ferramenta · +10'}</button>`,()=>{if($('cLer'))$('cLer').onclick=()=>ler(lv);$('cOk2').onclick=()=>{const L=LS.get('capOk',[]);const on=!L.includes(n);if(on)L.push(n);else L.splice(L.indexOf(n),1);LS.set('capOk',L);marcaDia('c'+n,on);tudo();$('sheet').classList.remove('on')}})}
+function aba(t,fica){t={pilares:'jornada',din:'invest',ler:'devo'}[t]||t;abaAt=t;document.querySelectorAll('[data-tab]').forEach(e=>{e.style.display=e.dataset.tab===t&&e.dataset.int!=='fora'?'':'none'});if(t==='hoje')inicio();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));try{sessionStorage.setItem('ge_aba',t)}catch(e){}if(!fica)window.scrollTo(0,0);if(t==='pilares'){acoes()}}
+function respirar(){abrir('Respire comigo','<div class="respira" id="rb"></div><p style="text-align:center" id="rt">Inspire…</p>',()=>{let n=0;const b=$('rb'),tx=$('rt');const ciclo=()=>{if(!$('rb'))return;const f=n%2===0;b.style.transform=f?'scale(1)':'scale(.6)';tx.textContent=f?'Inspire… 4 segundos':'Solte o ar devagar… 4 segundos';n++;if(n<16)setTimeout(ciclo,4000);else tx.textContent='Muito bem. Volte quando precisar.'};setTimeout(ciclo,100)});}
+function saudar(){const h=new Date().getHours(),n=LS.get('nome','');$('ola').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+(n?', '+n:'')}
+function boasVindas(){const bvSel=interesses().slice();abrir('Bem-vindo à Governança Existencial','<p>Alguns minutos por dia para cuidar de Deus, Saúde, Família e Trabalho. Tudo fica só no seu celular.</p><label>Como você quer ser chamado?</label><input id="bvN" maxlength="24" placeholder="Seu primeiro nome" autocomplete="given-name"><label>O que você quer encontrar aqui?</label><div id="bvI"></div><label>Que horas você quer o lembrete?</label><div class="metas" id="bvH">'+['06:30','07:00','08:00','12:30','21:00'].map((h,i)=>`<button class="mt${i===1?' on':''}" data-h="${h}">${h.replace(':00','h').replace(':30','h30')}</button>`).join('')+'<button class="mt" data-h="">Sem lembrete</button></div><p class="mini" style="margin-top:8px">No app instalado, o lembrete chega como aviso no celular.</p><button class="btn ouro" id="bvOk">Começar</button>',()=>{bindInt($('bvI'),bvSel);$('bvI').innerHTML=intHtml(bvSel);let h='07:00';$('bvH').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;h=b.dataset.h;document.querySelectorAll('#bvH .mt').forEach(x=>x.classList.toggle('on',x===b))};$('bvOk').onclick=()=>{LS.set('nome',$('bvN').value.trim());LS.set('hora',h);LS.set('int',bvSel);LS.set('bv',1);saudar();$('sheet').classList.remove('on');tudoV2();aba('hoje')}})}
+/* Leitura do dia: um provérbio pelo dia do mês e um salmo por dia, para ler na sua Bíblia */
+function leituraDia(){const pv=hojeD.getDate(),sl=((DIA%150)+150)%150+1,ok=diaFeitos().includes('r'+dk);
+ $('sec-leit').innerHTML=`<div class="kick"><span>📖 Leitura de hoje</span><span class="mini">muda todo dia</span></div><div class="ar" style="border-top:0;cursor:default"><span class="ico" style="background:#7d5f17;color:#fff;font-weight:800">Pv</span><span class="tx"><span class="t">Provérbios ${pv}</span><span class="d">Um capítulo por dia, o do dia do mês. Sabedoria para decidir.</span></span></div><div class="ar" style="cursor:default"><span class="ico" style="background:#13254a;color:#e8c770;font-weight:800">Sl</span><span class="tx"><span class="t">Salmo ${sl}</span><span class="d">Para orar e agradecer.</span></span></div><p class="mini" style="margin-top:6px">Leia na sua Bíblia, na Almeida Revista e Corrigida.</p><button class="btn ${ok?'claro':'ouro'}" data-act="lido">${ok?'Lido hoje ✓':'Li a leitura de hoje · +10'}</button>`}
+function trechos(){$('trechos').innerHTML=T.slice(0,4).map((t,i)=>`<button class="li" data-tr="${i}">${ico(t[0])}<span><b style="font-family:Georgia,serif;font-weight:400;font-size:16px">“${t[1]}”</b><small>Tela cheia · compartilhar</small></span></button>`).join('')}
+
+/* 9 · Finanças: dicas sem valores da pessoa + conexão com o Essencial GF */
+const DI=[['☕','O café de todo dia','Anote por uma semana o que você gasta com pequenos hábitos. Só olhar já ajuda.'],['🌱','Comece com pouco','Investir R$ 10 ou R$ 50 por mês já cria o hábito. O valor cresce depois.'],['⏳','Espere 24 horas','Antes de uma compra que não estava no plano, durma uma noite.'],['✂️','Assinatura esquecida','Confira se paga algo que não usa e cancele hoje.'],['🏦','Guarde primeiro','Quando o dinheiro entrar, separe a reserva antes de gastar.']];
+function fin(){$('dicas').innerHTML=DI.map(d=>`<div class="dica"><div class="i">${d[0]}</div><b>${d[1]}</b><span>${d[2]}</span></div>`).join('');
+ $('gfBox').innerHTML='<div class="li" style="border:0;margin-top:8px"><span class="ico" style="background:#13254a">⏳</span><span><b>Conexão com o Essencial GF · em breve</b><small>Quem usa o Essencial GF vai ver aqui só um resumo, sem valores.</small></span></div>';
+ const L=cofres();$('cofreMini').textContent=L.length?(L.length===1?'1 desafio · ':L.length+' desafios · ')+'toque para ver, editar ou criar':'Escolha a meta e marque um quadrinho a cada valor investido'}
+
+/* 10 · Desafio do cofrinho */
+function valores(meta,n,tipo){const S=tipo==='cres'?n*(n+1)/2:tipo==='imp'?n*n:n,u=meta/S;const v=[];let soma=0;for(let k=1;k<=n;k++){let x=Math.max(1,Math.round((tipo==='cres'?k:tipo==='imp'?2*k-1:1)*u));if(tipo!=='igual'&&v.length&&x<=v[v.length-1])x=v[v.length-1]+1;v.push(x);soma+=x}v[n-1]+=meta-soma;return v}
+const METAS=[5000,10000,25000,50000,100000];
+function nAuto(meta){const r=meta<=10000?100:meta<=25000?150:200;return Math.max(10,Math.min(r,Math.floor((Math.sqrt(8*meta+1)-1)/2)))}
+function cofres(){let L=LS.get('cofres',null);if(!L){L=[];const o=LS.get('cofre',null);if(o){o.id='c1';o.obj=String(o.obj).replace(/^Guardar /,'Investir ');L.push(o)}LS.set('cofres',L)}return L}
+function cofreDe(id){return cofres().find(c=>c.id===id)}
+function salvaCofre(c){const L=cofres(),i=L.findIndex(x=>x.id===c.id);if(i<0)L.push(c);else L[i]=c;LS.set('cofres',L);fin()}
+function novoCofre(){const n=cofres().length;if(n>=MAX_COFRES){aviso('Você já tem '+MAX_COFRES+' desafios. Exclua um para criar outro.');return}if(n>=1&&!precisa('Mais de 1 desafio'))return;cofreNovo()}
+function cofreLista(){aba('invest');$('sheet').classList.remove('on');investir()}
+function cofreListaVelha(){const L=cofres();if(!L.length){cofreNovo();return}
+ abrir('Desafio Investir',`<p>Os seus desafios. Toque para marcar, imprimir, enviar, editar ou excluir.</p>`+L.map(c=>{const g=c.on.reduce((a,i)=>a+c.v[i],0);return `<button class="li" data-cf="${c.id}" style="display:block;text-align:left"><b>🪙 ${c.obj}</b><small>${brl(g)} de ${brl(c.meta)} · ${c.on.length} de ${c.v.length} quadrinhos</small><div class="bar" style="margin-top:6px"><i style="width:${100*g/c.meta}%"></i></div></button>`}).join('')+'<button class="btn ouro" id="cfNovo">+ Novo desafio</button>',()=>{document.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>cofre(b.dataset.cf));$('cfNovo').onclick=()=>cofreNovo()})}
+function cofreNovo(id){const ed=id?cofreDe(id):null;let meta=ed?ed.meta:10000,t=ed?ed.t:'cres';const pre=METAS.includes(meta);
+ abrir(ed?'Editar desafio':'Novo Desafio Investir','<p>'+(ed?'Mude o nome ou a meta.':'Escolha quanto quer investir. O app monta os quadrinhos para você.')+'</p><label>Quanto você quer investir?</label><div class="metas" id="cMs">'+METAS.map(v=>`<button class="mt${v===meta?' on':''}" data-m="${v}">${(v/1000).toLocaleString('pt-BR')} mil</button>`).join('')+`<button class="mt${pre?'':' on'}" data-m="0">Outro</button></div><input id="cMo" inputmode="numeric" placeholder="Digite o valor, ex.: 15000" style="display:${pre?'none':'block'};margin-top:8px" value="${pre?'':meta}"><label>Para quê? (opcional)</label><input id="cO" placeholder="Ex.: reserva da família, presente para alguém" maxlength="40" value="${ed?String(ed.obj).replace(/"/g,''):''}"><div class="prev" id="cPv"></div><details style="margin-top:10px"><summary class="mini">Prefere quadrinhos todos iguais?</summary><select id="cT" style="margin-top:8px"><option value="cres"${t==='cres'?' selected':''}>Crescente: 1, 2, 3… (mais fácil no começo)</option><option value="igual"${t==='igual'?' selected':''}>Todos iguais</option></select></details><button class="btn ouro" id="cOk">${ed?'Salvar':'Criar meu desafio'}</button>${ed?'<button class="btn claro" id="cVolta">Cancelar</button>':''}`,()=>{
+  const pv=()=>{const n=nAuto(meta),v=valores(meta,n,t),mn=Math.min(...v),mx=Math.max(...v);$('cPv').innerHTML=meta>=100?`<b>${n} quadrinhos</b>, ${t==='igual'?'de '+brl(v[0])+' cada':'de '+brl(mn)+' a '+brl(mx)}, somando <b>${brl(meta)}</b>.<br>Marcando 1 por dia, você termina em cerca de ${Math.max(1,Math.round(n/30))} meses.<div class="mini5">${v.slice(0,10).map(x=>`<i>${x}</i>`).join('')}</div>`:'Digite o valor que você quer investir (a partir de R$ 100).'};
+  $('cMs').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;document.querySelectorAll('#cMs .mt').forEach(x=>x.classList.toggle('on',x===b));const o=b.dataset.m==='0';$('cMo').style.display=o?'block':'none';if(o){$('cMo').focus();meta=+String($('cMo').value).replace(/\D/g,'')||0}else meta=+b.dataset.m;pv()};
+  $('cMo').oninput=()=>{meta=+String($('cMo').value).replace(/\D/g,'')||0;pv()};
+  $('cT').onchange=()=>{t=$('cT').value;pv()};pv();
+  if($('cVolta'))$('cVolta').onclick=()=>cofre(id);
+  $('cOk').onclick=()=>{if(!meta||meta<100){$('cMo').style.display='block';$('cMo').focus();return}const obj=$('cO').value.trim()||('Investir '+brl(meta));
+   if(ed){const muda=meta!==ed.meta||t!==ed.t;const gravar=()=>{const c=Object.assign({},ed,{obj});if(muda){c.meta=meta;c.t=t;c.v=valores(meta,nAuto(meta),t);c.on=[];c.h=[]}salvaCofre(c);tudoV2();cofre(c.id)};if(muda&&ed.on.length){perguntar('Mudar a meta?','Mudar a meta ou o formato refaz os quadrinhos e apaga as '+ed.on.length+' marcações.','Sim, mudar',gravar,()=>cofreNovo(id));return}gravar();return}
+   const c={id:'c'+Date.now(),obj,meta,t,v:valores(meta,nAuto(meta),t),on:[],h:[],criado:dk};salvaCofre(c);tudoV2();cofre(c.id)}})}
+function cofre(id){const c=cofreDe(id);if(!c){cofreLista();return}const g=c.on.reduce((a,i)=>a+c.v[i],0);
+ abrir('🪙 '+c.obj,`<div class="prog"><span>Investido <b style="color:var(--txt)">${brl(g)}</b> de ${brl(c.meta)}</span><span>${c.on.length} de ${c.v.length}</span></div><div class="bar"><i style="width:${100*g/c.meta}%"></i></div><p class="mini" style="margin-top:8px">Toque no quadrinho quando investir aquele valor. Não precisa ser em ordem.</p><div class="cofre" id="cg">${c.v.map((x,i)=>`<button class="q2${c.on.includes(i)?' on':''}" data-q="${i}">${x.toLocaleString('pt-BR')}</button>`).join('')}</div><div class="row3" style="grid-template-columns:1fr 1fr"><button class="btn claro" id="cP" style="margin:0">🖨️ Imprimir ou PDF</button><button class="btn claro" id="cE" style="margin:0">📤 Enviar a folha</button><button class="btn claro" id="cEd" style="margin:0">✎ Editar</button><button class="btn claro" id="cX" style="margin:0;color:#b5683a">Excluir</button></div><div class="mini" style="margin-top:14px;font-weight:700;color:#6a521d">Histórico · dia e hora de cada toque</div><div class="hist">${(c.h||[]).length?(c.h||[]).map((x,k)=>`<div class="li" style="cursor:default"><span style="flex:1"><b>${x.on?'+ ':'− '}${brl(x.v)}${x.on?'':' (desmarcado)'}</b><small>${dtHr(x.em)}</small></span>${k===(c.h||[]).findIndex(y=>y.i===x.i)?`<button class="lk" data-hx="${k}" style="color:${c.on.includes(x.i)?'#a4552d':'#6a521d'};font-weight:700">${c.on.includes(x.i)?'desfazer':'marcar de novo'}</button>`:''}</div>`).join(''):'<p class="mini">Cada toque num quadrinho fica guardado aqui, com dia e hora.</p>'}</div><button class="btn claro" id="cL">‹ Todos os desafios</button>`,()=>{
+  $('cg').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=+b.dataset.q,cc=cofreDe(id),on=!cc.on.includes(i);cofreMarca(cc,i,on);if(on&&cc.on.length===cc.v.length)setTimeout(()=>abrir('Desafio concluído! 🎉','<p>Você investiu '+brl(cc.meta)+'. Pra frente e pra cima!</p>'),200);salvaCofre(cc);tudoV2();cofre(id)};
+  document.querySelectorAll('[data-hx]').forEach(b=>b.onclick=()=>{const cc=cofreDe(id),x=(cc.h||[])[+b.dataset.hx];if(!x)return;const on=!cc.on.includes(x.i);perguntar(on?'Marcar de novo?':'Desfazer esta marcação?',brl(x.v)+(on?' volta a contar como investido.':' deixa de contar como investido.'),on?'Sim, marcar':'Sim, desfazer',()=>{cofreMarca(cc,x.i,on);salvaCofre(cc);tudoV2();cofre(id)},()=>cofre(id))});
+  $('cP').onclick=()=>{if(precisa('A folha A4'))imprimir(id)};$('cE').onclick=()=>{if(precisa('Enviar a folha'))enviarFolha(id)};$('cEd').onclick=()=>cofreNovo(id);$('cL').onclick=cofreLista;
+  $('cX').onclick=()=>perguntar('Excluir o desafio?','“'+c.obj+'” some deste celular.','Sim, excluir',()=>{LS.set('cofres',cofres().filter(x=>x.id!==id));fin();tudoV2();cofreLista()},()=>cofre(id))})}
+/* Funciona também em links de teste que bloqueiam impressão, download e compartilhar: mostra a imagem para salvar */
+function perguntar(tit,txt,sim,fn,voltar){abrir(tit,'<p>'+txt+'</p><button class="btn ouro" id="pqS">'+sim+'</button><button class="btn claro" id="pqN">Cancelar</button>',()=>{$('pqS').onclick=fn;$('pqN').onclick=voltar||(()=>$('sheet').classList.remove('on'))})}
+function mostrarImagem(cv,tit,txt,nome,imp){const u=cv.toDataURL('image/png');abrir(tit,`<img src="${u}" alt="${tit}" style="width:100%;border-radius:12px;border:1px solid #eadfc6;margin-top:6px"><p class="mini" style="margin-top:8px">Toque e segure na imagem para salvar ou enviar.</p>${imp?'<button class="btn ouro" id="miP">🖨️ Imprimir</button>':''}<button class="btn ${imp?'claro':'ouro'}" id="miE">📤 Enviar</button><button class="btn claro" id="miB">Baixar a imagem</button><p class="mini" id="miM"></p>`,()=>{
+ const blob=()=>fetch(u).then(r=>r.blob());
+ if($('miP'))$('miP').onclick=()=>{try{window.print()}catch(e){}$('miM').textContent='Se a impressão não abrir aqui, salve a imagem e imprima pelo celular.'};
+ $('miE').onclick=async()=>{try{const f=new File([await blob()],nome,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}throw 0}catch(e){if(e&&e.name==='AbortError')return;$('miM').textContent='Compartilhar não abriu aqui: toque e segure na imagem para salvar e envie pelo WhatsApp.'}};
+ $('miB').onclick=()=>{try{const a=document.createElement('a');a.href=u;a.download=nome;a.click()}catch(e){}$('miM').textContent='Se não baixar aqui, toque e segure na imagem para salvar.'}})}
+/* folha em imagem (A4 em pé) para enviar pelo WhatsApp, e-mail ou Instagram */
+function folhaCanvas(c){const W=1240,H=1754,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#fffdf8';x.fillRect(0,0,W,H);x.strokeStyle='#c9a24e';x.lineWidth=14;x.strokeRect(30,30,W-60,H-60);
+ x.fillStyle='#13254a';x.beginPath();x.arc(130,130,48,0,7);x.fill();x.fillStyle='#e8c770';x.font='bold 36px Georgia';x.textAlign='center';x.fillText('GE',130,143);x.textAlign='left';x.fillStyle='#13254a';x.font='bold 26px Arial';x.fillText('GOVERNANÇA EXISTENCIAL',200,122);x.fillStyle='#6b5a2e';x.font='22px Arial';x.fillText('Princípios de alta performance',200,154);
+ x.fillStyle='#13254a';x.font='76px Georgia';x.fillText('Desafio Investir',80,290);x.fillStyle='#6a521d';x.font='italic 40px Georgia';x.fillText(String(c.obj).slice(0,40),80,350);x.fillStyle='#444b5c';x.font='28px Arial';x.fillText('Meta: '+brl(c.meta)+' · '+c.v.length+' quadrinhos · pinte um a cada valor investido',80,405);
+ const n=c.v.length,gx=80,gy=450,gw=W-160,gh=920,gap=8;let best=null;for(let cols=6;cols<=20;cols++){const rows=Math.ceil(n/cols),cell=Math.min((gw-(cols-1)*gap)/cols,(gh-(rows-1)*gap)/rows);if(!best||cell>best.cell)best={cols,cell}}
+ const cell=best.cell,ox=gx+(gw-(best.cols*cell+(best.cols-1)*gap))/2;x.textAlign='center';x.textBaseline='middle';x.font='bold '+Math.round(cell*.32)+'px Arial';c.v.forEach((v,i)=>{const cx=ox+(i%best.cols)*(cell+gap),cy=gy+Math.floor(i/best.cols)*(cell+gap);x.fillStyle='#fff';x.strokeStyle='#c9a24e';x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(cx,cy,cell,cell,10):x.rect(cx,cy,cell,cell);x.fill();x.stroke();x.fillStyle='#13254a';x.fillText(v.toLocaleString('pt-BR'),cx+cell/2,cy+cell/2)});
+ x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#13254a';x.font='italic 34px Georgia';x.fillText('“O líder constrói celeiros no dia de sol',80,1460);x.fillText('para governar no dia da tempestade.”',80,1505);x.fillStyle='#6b5a2e';x.font='24px Arial';x.fillText('“Os pensamentos do diligente tendem só à abundância.”',80,1552);x.fillText('Provérbios 21:5 · Almeida Revista e Corrigida',80,1584);x.fillStyle='#444b5c';x.fillText('De: ________________   Para: ________________',80,1630);x.fillStyle='#6a521d';x.font='bold 28px Arial';x.fillText('Pra frente e pra cima!',80,1690);
+ const m=QR_SVG.match(/M(\d+),(\d+)/g)||[];const q=8,qx=W-80-33*q,qy=1400;x.fillStyle='#fff';x.fillRect(qx,qy,33*q,33*q);x.fillStyle='#13254a';m.forEach(t=>{const [a,b]=t.slice(1).split(',').map(Number);x.fillRect(qx+a*q,qy+b*q,q,q)});x.font='22px Arial';x.textAlign='center';x.fillText('@governancaexistencial',qx+33*q/2,qy+33*q+30);return cv}
+function enviarFolha(id){const c=cofreDe(id);mostrarImagem(folhaCanvas(c),'Folha do desafio','Desafio Investir: '+c.obj+'. Meta de '+brl(c.meta)+' em '+c.v.length+' quadrinhos. Imprima, cole na geladeira e pinte um quadrinho a cada valor investido. Pra frente e pra cima!','desafio-investir.png',false)}
+const QR_SVG='<svg viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="33" height="33" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM11,2h1v1h-1zM16,2h1v1h-1zM18,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM27,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM17,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM11,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM21,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM11,5h1v1h-1zM13,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM17,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM21,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM18,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM12,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM19,7h1v1h-1zM22,7h1v1h-1zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM14,9h1v1h-1zM16,9h1v1h-1zM17,9h1v1h-1zM22,9h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM19,10h1v1h-1zM21,10h1v1h-1zM23,10h1v1h-1zM25,10h1v1h-1zM27,10h1v1h-1zM29,10h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM6,11h1v1h-1zM11,11h1v1h-1zM15,11h1v1h-1zM18,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM30,11h1v1h-1zM2,12h1v1h-1zM3,12h1v1h-1zM5,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM11,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM15,12h1v1h-1zM16,12h1v1h-1zM17,12h1v1h-1zM19,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM26,12h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM17,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM22,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM29,13h1v1h-1zM2,14h1v1h-1zM5,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM11,14h1v1h-1zM13,14h1v1h-1zM15,14h1v1h-1zM16,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM21,14h1v1h-1zM25,14h1v1h-1zM27,14h1v1h-1zM28,14h1v1h-1zM2,15h1v1h-1zM5,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM12,15h1v1h-1zM14,15h1v1h-1zM18,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM30,15h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM15,16h1v1h-1zM17,16h1v1h-1zM18,16h1v1h-1zM22,16h1v1h-1zM25,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM3,17h1v1h-1zM5,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM14,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM21,17h1v1h-1zM24,17h1v1h-1zM26,17h1v1h-1zM29,17h1v1h-1zM4,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM19,18h1v1h-1zM25,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM2,19h1v1h-1zM3,19h1v1h-1zM9,19h1v1h-1zM10,19h1v1h-1zM11,19h1v1h-1zM12,19h1v1h-1zM15,19h1v1h-1zM18,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM24,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM9,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM17,20h1v1h-1zM18,20h1v1h-1zM19,20h1v1h-1zM20,20h1v1h-1zM23,20h1v1h-1zM28,20h1v1h-1zM2,21h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM13,21h1v1h-1zM16,21h1v1h-1zM17,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM24,21h1v1h-1zM25,21h1v1h-1zM29,21h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM13,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM17,22h1v1h-1zM19,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM28,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM10,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM22,23h1v1h-1zM26,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM29,23h1v1h-1zM30,23h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM14,25h1v1h-1zM16,25h1v1h-1zM20,25h1v1h-1zM22,25h1v1h-1zM26,25h1v1h-1zM30,25h1v1h-1zM2,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM19,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM2,27h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM8,27h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM12,27h1v1h-1zM15,27h1v1h-1zM18,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM13,28h1v1h-1zM14,28h1v1h-1zM16,28h1v1h-1zM17,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM11,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM18,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM12,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM19,30h1v1h-1zM21,30h1v1h-1zM28,30h1v1h-1z" fill="#13254a"/></svg>';
+function folhaHtml(c){const n=c.v.length,W=170,H=128,g=1.6;let best=null;for(let cols=6;cols<=20;cols++){const rows=Math.ceil(n/cols),cell=Math.min((W-(cols-1)*g)/cols,(H-(rows-1)*g)/rows);if(!best||cell>best.cell)best={cols,rows,cell}}
+ const cs=best.cell.toFixed(2),fs=Math.max(6,Math.min(13,best.cell*0.95)).toFixed(1),mn=Math.min(...c.v),mx=Math.max(...c.v),esc=t=>String(t).replace(/[<>&]/g,'');
+ return `<div class="pg"><div class="hd"><svg width="46" height="46" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="#13254a"/><circle cx="27" cy="27" r="21" fill="none" stroke="#c9a24e" stroke-width="2"/><text x="27" y="33" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#e8c770">GE</text></svg><div><div style="font-weight:800;letter-spacing:.1em;font-size:10pt">GOVERNANÇA EXISTENCIAL</div><div style="font-size:8.5pt;color:#6b5a2e">Princípios de alta performance</div></div><div class="r">Deus · Saúde · Família · Trabalho<br>Dinheiro é consequência</div></div>
+ <div class="pt">Desafio Investir</div><div class="po">${esc(c.obj)}</div>
+ <div class="ps">Meta: <b>${brl(c.meta)}</b> · ${n} quadrinhos ${c.t==='igual'?'de '+brl(mn)+' cada':'de '+brl(mn)+' a '+brl(mx)} · marcando 1 por dia, cerca de ${Math.round(n/30)} meses</div>
+ <div class="como"><div><b>1 · Separe</b>Escolha um quadrinho que caiba no bolso hoje.</div><div><b>2 · Invista</b>Coloque o valor na sua conta de investimento.</div><div><b>3 · Pinte</b>Pinte o quadrinho. Não precisa ser em ordem.</div></div>
+ <div class="pgw"><div class="pgrid" style="grid-template-columns:repeat(${best.cols},${cs}mm);grid-auto-rows:${cs}mm">${c.v.map(x=>`<div class="pq" style="font-size:${fs}pt">${x.toLocaleString('pt-BR')}</div>`).join('')}</div></div>
+ <div class="pf"><div><div class="pm">“O líder constrói celeiros no dia de sol para governar no dia da tempestade.”</div><div class="pv">“Os pensamentos do diligente tendem só à abundância.” Provérbios 21:5 · ARC</div>
+ <div class="lin"><span>De:</span><span>Para:</span><span>Comecei em: ___/___/______</span><span>Terminei em: ___/___/______</span></div><div style="font-size:10.5pt;margin-top:3mm;font-weight:800;color:#6a521d">Pra frente e pra cima!</div></div>
+ <div><div class="qr">${QR_SVG}</div><div class="qrt">Siga no Instagram<br><b>@governancaexistencial</b><br>governancaexistencial.com.br</div></div></div></div>`}
+function imprimir(id){const c=cofreDe(id);$('print').innerHTML=folhaHtml(c);mostrarImagem(folhaCanvas(c),'Imprimir a folha','Desafio Investir: '+c.obj,'desafio-investir.png',true)}
+
+/* Compartilhar: imagem 4:5 ou story 9:16 em creme e dourado */
+function arte(txt,ref,story){const W=1080,H=story?1920:1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ x.fillStyle='#f7f2e7';x.fillRect(0,0,W,H);x.strokeStyle='#c9a24e';x.lineWidth=6;x.strokeRect(50,50,W-100,H-100);
+ x.fillStyle='#6a521d';x.font='600 34px Inter,Arial,sans-serif';x.textAlign='center';x.fillText('PALAVRA DE HOJE',W/2,story?330:210);
+ x.fillStyle='#13254a';x.font='54px Georgia,serif';const pal=('“'+txt+'”').split(' ');let ln='',ls=[];pal.forEach(p=>{const t=ln?ln+' '+p:p;if(x.measureText(t).width>W-220){ls.push(ln);ln=p}else ln=t});ls.push(ln);
+ let y=(H-ls.length*76)/2;ls.forEach(l=>{x.fillText(l,W/2,y);y+=76});
+ x.fillStyle='#6a521d';x.font='600 34px Inter,Arial,sans-serif';x.fillText(ref,W/2,y+40);
+ x.fillStyle='#13254a';x.font='700 30px Inter,Arial,sans-serif';x.fillText('GOVERNANÇA EXISTENCIAL',W/2,H-(story?300:190));x.font='30px Inter,Arial,sans-serif';x.fillStyle='#6b5a2e';x.fillText('@governancaexistencial · Pra frente e pra cima!',W/2,H-(story?250:140));
+ mostrarImagem(cv,story?'Story pronto':'Imagem pronta','@governancaexistencial',story?'story-governanca-existencial.png':'palavra-governanca-existencial.png',false)}
+
+/* Janela, tela cheia */
+function abrir(t,b,bind){$('shT').textContent=t;$('shB').innerHTML=b;$('sheet').classList.add('on');const bx=document.querySelector('#sheet .box');if(bx)bx.scrollTop=0;if(bind)bind()}
+$('shX').onclick=()=>$('sheet').classList.remove('on');$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.currentTarget.classList.remove('on')});
+let fullTxt=null;function cheia(v,r){fullTxt=[v,r];$('fV').textContent='“'+v+'”';$('fR').textContent=r;$('full').classList.add('on')}
+$('fX').onclick=()=>$('full').classList.remove('on');$('fS').onclick=()=>arte(fullTxt[0],fullTxt[1],false);
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('#shB')&&!t.dataset.wi||t.closest('#flow')&&!t.dataset.act)return;const d=t.dataset;
+ if(d.mood){LS.set('mood_'+dk,d.mood);moods();return}
+ if(d.acao){marcarAcao(+d.acao);return}
+ if(d.fase){LS.set('fase',d.fase);jornada();return}
+ if(d.fa){togFa(d.fa);return}
+ if(d.pil){const p=P.find(x=>x.k===d.pil);abrir(p.n,`<p>${DIAG[p.k]}</p><p><b>Ações de hoje:</b></p>`+A.filter(a=>a[0]===p.k).map(a=>`<p>• ${a[1]}: ${a[2]}</p>`).join(''));return}
+ if(d.tr){const tr=T[+d.tr];cheia(tr[1],'Governança Existencial · Princípios de alta performance');return}
+ if(d.tab2){aba(d.tab2);return}
+ if(d.lv){ler(+d.lv);return}
+ if(d.cap){cap(+d.cap);return}
+ if(d.wi){palavra(+d.wi);$('sheet').classList.remove('on');if(abaAt!=='hoje')aba('hoje');return}
+ if(d.go){aba(d.go);return}
+ const w=W[wi];
+ switch(d.act){
+  case 'hist':abrir('Palavra dos últimos 7 dias',W.map((x,i)=>{const dt=new Date(hojeD);dt.setDate(dt.getDate()-i);return `<button class="li" data-wi="${i}"><span class="num">${dt.getDate()}</span><span><b style="font-family:Georgia,serif;font-weight:400">“${x.v.length>90?x.v.slice(0,88)+'…':x.v}”</b><small>${x.r}</small></span></button>`}).join(''));break;
+  case 'full':cheia(w.v,w.r);break;
+  case 'share':arte(w.v,w.r,false);break;
+  case 'story':arte(w.v,w.r,true);break;
+  case 'teste':teste();break;
+  case 'minuto':flow();break;
+  case 'lido':{const on=!diaFeitos().includes('r'+dk);marcaDia('r'+dk,on);tudo()}break;
+  case 'dicas':{const m=M.find(x=>x.k===LS.get('mood_'+dk,null));if(m)abrir('Seu tempo hoje: '+m.n,respHtml(m),()=>{const b=document.querySelector('#shB [data-act="respirar"]');if(b)b.onclick=respirar})}break;
+  case 'convidar':{const tx='Estou fazendo o Desafio 21 dias da Governança Existencial: 1 minuto por dia para cuidar de Deus, Saúde, Família e Trabalho. Faz comigo? governancaexistencial.com.br';abrir('Convidar para o desafio','<p>Envie esta mensagem pelo WhatsApp:</p><p style="background:#fbf3df;padding:12px;border-radius:12px" id="cvT">'+tx+'</p><button class="btn ouro" id="cvC">Copiar a mensagem</button><a class="btn claro" style="text-decoration:none" href="https://wa.me/?text='+encodeURIComponent(tx)+'" target="_blank" rel="noopener">Abrir o WhatsApp</a><p class="mini" id="cvM"></p>',()=>{$('cvC').onclick=async()=>{try{await navigator.clipboard.writeText(tx);$('cvM').textContent='Copiado. Cole no WhatsApp.'}catch(e){$('cvM').textContent='Toque e segure no texto para copiar.'}}})}break;
+  case 'jornadaV':aba('jornada');break;
+  case 'passo':aba('jornada');break;
+  case 'inicioOk':LS.set('inicioOk',1);inicio();break;
+  case 'princ':abrir('Princípios de alta performance',PR.map(p=>`<p><b>${p[0]}</b><br>“${p[1]}”<br><span class="mini">Para hoje: ${p[2]}</span></p>`).join(''));break;
+  case 'mand':abrir('Os 10 mandamentos · Êxodo 20',MD.map((m,i)=>`<div class="li"><span class="num">${i+1}</span><span><b>${m[0]}</b><small>${m[1]}</small></span></div>`).join('')+'<p class="mini">Almeida Revista e Corrigida, forma curta. Conferir o texto antes de publicar.</p>');break;
+  case 'cofre':cofreLista();break;
+  case 'soon':abrir('Em breve','<p>Esta dinâmica entra nas próximas versões, também para usar na imersão.</p>');break;
+  case 'gf':LS.set('gf',true);fin();abrir('Essencial GF conectado','<p>No protótipo, a conexão é de exemplo. No app de verdade, aqui aparece só um resumo, sem valores: se o mês está em dia e quantas contas vencem na semana.</p>');break;
+  case 'gfout':LS.set('gf',false);fin();break;
+  case 'respirar':respirar();break;
+ }});
+
+const VERSAO='24/12/2026';
+if(/governancaexistencial\.com\.br$|netlify\.app$/.test(location.hostname)){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);const a=document.createElement('link');a.rel='apple-touch-icon';a.href='apple-touch-icon.png';document.head.appendChild(a);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}}
+/* Devocional · textos sugeridos, em aprovação · versículos na Almeida Revista e Corrigida (conferir antes de publicar)
+   cada um: t tema, v versículo, r referência, x reflexão (2 frases), o oração, q pergunta para pensar, h para hoje (1 ação) */
+const DEV=[
+{t:'Deus no alicerce',v:'Se o SENHOR não edificar a casa, em vão trabalham os que edificam; se o SENHOR não guardar a cidade, em vão vigia a sentinela.',r:'Salmos 127:1',x:['Salomão terminou o templo que o pai sonhou e, mesmo assim, escreveu que nenhuma obra fica de pé sem Deus no alicerce.','Antes de correr atrás do resultado, entregue a Ele o começo do dia.'],o:'Senhor, edifica comigo o que eu vou construir hoje. Que nada fique de pé sem Ti.',q:'O que você vai construir hoje que precisa de Deus no começo?',h:'Ore 2 minutos antes de abrir o celular.'},
+{t:'Confiar antes de decidir',v:'Confia no SENHOR de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.',r:'Provérbios 3:5-6',x:['Decisão grande pede orientação grande. O nosso entendimento vê uma parte; Deus vê o caminho inteiro.','Confiar não é parar de pensar: é pensar sem deixar Deus de fora.'],o:'Pai, me dá direção na decisão que eu tenho pela frente. Endireita o meu caminho.',q:'Que decisão você está tomando sozinho e precisa entregar a Deus?',h:'Antes da decisão mais importante de hoje, ore por ela.'},
+{t:'Nada me faltará',v:'O SENHOR é o meu pastor; nada me faltará.',r:'Salmos 23:1',x:['Davi escreveu isso depois de ter sido pastor: ele sabia o que é cuidar de quem não se defende sozinho.','Quem tem pastor não precisa carregar tudo. Hoje você pode descansar no cuidado dEle.'],o:'Senhor, Tu és o meu pastor. Me ensina a confiar no Teu cuidado hoje.',q:'O que está te faltando hoje que você ainda não entregou a Deus?',h:'Escreva 3 coisas que nunca te faltaram.'},
+{t:'Guardar o coração',v:'Sobre tudo o que se deve guardar, guarda o teu coração, porque dele procedem as saídas da vida.',r:'Provérbios 4:23',x:['O que entra pelos olhos e ouvidos vira pensamento, e o pensamento vira atitude.','Guardar o coração é escolher o que você deixa morar dentro de você.'],o:'Deus, guarda o meu coração do que me afasta de Ti e de quem eu amo.',q:'O que tem entrado no seu coração e não te faz bem?',h:'Fique 1 hora sem rede social hoje.'},
+{t:'Entregar o caminho',v:'Entrega o teu caminho ao SENHOR; confia nele, e ele tudo fará.',r:'Salmos 37:5',x:['Entregar não é desistir: é fazer a sua parte e deixar com Deus a parte que não é sua.','A ansiedade quer controlar tudo; a fé faz o possível e descansa.'],o:'Senhor, eu entrego a Ti o meu caminho. Faz o que eu não consigo fazer.',q:'Qual parte do problema não depende de você?',h:'Separe o que depende de você do que não depende.'},
+{t:'Refúgio no aperto',v:'Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.',r:'Salmos 46:1',x:['Refúgio é o lugar para onde a gente corre quando o tempo fecha.','Deus não é socorro distante: está presente no meio da angústia, agora.'],o:'Pai, sê o meu refúgio hoje. Eu corro para Ti.',q:'Para onde você costuma correr quando o dia aperta?',h:'Quando apertar hoje, pare e respire antes de responder.'},
+{t:'Obras confiadas',v:'Confia ao SENHOR as tuas obras, e teus pensamentos serão estabelecidos.',r:'Provérbios 16:3',x:['Quando o trabalho é entregue a Deus, a mente se organiza.','A confusão diminui quando o propósito fica claro.'],o:'Senhor, eu Te confio o trabalho de hoje. Organiza os meus pensamentos.',q:'Qual tarefa você vem adiando por falta de clareza?',h:'Faça primeiro a tarefa mais importante do dia.'},
+{t:'Luz para o próximo passo',v:'Lâmpada para os meus pés é tua palavra e luz, para o meu caminho.',r:'Salmos 119:105',x:['Uma lâmpada não ilumina a estrada inteira, só o próximo passo.','Você não precisa ver tudo agora. Precisa dar o próximo passo com Deus.'],o:'Senhor, ilumina o meu próximo passo. Eu confio no resto.',q:'Qual é o próximo passo que você já sabe que precisa dar?',h:'Dê hoje o primeiro passo daquilo que você vem adiando.'},
+{t:'Primeiro o Reino',v:'Mas buscai primeiro o Reino de Deus, e a sua justiça, e todas essas coisas vos serão acrescentadas.',r:'Mateus 6:33',x:['A ordem importa: primeiro Deus, depois o resto.','Quando a base está no lugar, as conquistas vêm como consequência, e não como peso.'],o:'Pai, coloca as minhas prioridades em ordem. Que Tu venhas primeiro.',q:'O que tem vindo antes de Deus na sua agenda?',h:'Coloque um tempo com Deus no começo da sua agenda de amanhã.'},
+{t:'Forças renovadas',v:'Mas os que esperam no SENHOR renovarão as suas forças e subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão.',r:'Isaías 40:31',x:['Cansaço não é falta de fé: é sinal de que você precisa parar e se renovar.','Esperar em Deus é recarregar antes de seguir.'],o:'Senhor, renova as minhas forças. Eu espero em Ti.',q:'O que tem drenado as suas forças?',h:'Durma meia hora mais cedo hoje.'},
+{t:'Coragem para começar',v:'Não to mandei eu? Esforça-te e tem bom ânimo; não pasmes, nem te espantes, porque o SENHOR, teu Deus, é contigo por onde quer que andares.',r:'Josué 1:9',x:['Josué recebeu uma missão maior do que ele. A promessa não foi de facilidade, foi de companhia.','Coragem não é não ter medo: é seguir sabendo que Deus vai junto.'],o:'Deus, me dá coragem para o que eu preciso enfrentar hoje.',q:'Que conversa ou decisão pede coragem de você?',h:'Tenha a conversa que você vem adiando, com respeito.'},
+{t:'De todo o coração',v:'E, tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor e não aos homens.',r:'Colossenses 3:23',x:['Trabalhar como para Deus muda a qualidade da entrega, mesmo quando ninguém vê.','O aplauso passa; o caráter construído fica.'],o:'Senhor, que o meu trabalho de hoje seja para Ti.',q:'Em que tarefa você tem feito só o mínimo?',h:'Entregue uma tarefa com capricho, mesmo sem ninguém ver.'},
+{t:'Fiel no pequeno',v:'Quem é fiel no mínimo também é fiel no muito; quem é injusto no mínimo também é injusto no muito.',r:'Lucas 16:10',x:['O topo é a soma de pequenas entregas bem-feitas.','O que você faz com o pouco mostra o que faria com o muito.'],o:'Pai, me faz fiel nas coisas pequenas de hoje.',q:'Qual coisa pequena você tem deixado de lado?',h:'Termine bem uma tarefa pequena hoje.'},
+{t:'Sem pressa',v:'Os pensamentos do diligente tendem só à abundância, porém os de todo apressado, tão somente à pobreza.',r:'Provérbios 21:5',x:['Diligência é constância; pressa é ansiedade disfarçada de esforço.','Planejar com calma rende mais do que correr sem direção.'],o:'Senhor, me livra da pressa que atropela. Me dá constância.',q:'Onde a pressa tem te feito errar?',h:'Planeje amanhã em 5 minutos, antes de dormir.'},
+{t:'Corpo e alma',v:'Amado, desejo que te vá bem em todas as coisas e que tenhas saúde, assim como bem vai a tua alma.',r:'3 João 1:2',x:['Deus se importa com a sua saúde, não só com a sua alma.','Cuidar do corpo também é gratidão pela vida que você recebeu.'],o:'Deus, me ajuda a cuidar do corpo que Tu me deste.',q:'Que cuidado com a saúde você vem deixando para depois?',h:'Caminhe 20 minutos hoje.'},
+{t:'Coração alegre',v:'O coração alegre serve de bom remédio, mas o espírito abatido virará os ossos.',r:'Provérbios 17:22',x:['A alegria não ignora os problemas: ela muda a forma de carregá-los.','Rir com quem você ama também é cuidar da saúde.'],o:'Senhor, enche o meu coração de alegria hoje.',q:'O que costuma trazer alegria verdadeira para você?',h:'Faça hoje algo que te faça rir com alguém de casa.'},
+{t:'Descanso também é obediência',v:'Vinde vós, aqui à parte, a um lugar deserto, e repousai um pouco.',r:'Marcos 6:31',x:['Jesus chamou os discípulos para descansar no meio de um trabalho que dava certo.','Parar não é perder tempo: é cuidar para durar.'],o:'Senhor, me ensina a descansar sem culpa.',q:'Quando foi a última vez que você descansou de verdade?',h:'Reserve um tempo sem tela antes de dormir.'},
+{t:'Pedir sabedoria',v:'E, se algum de vós tem falta de sabedoria, peça-a a Deus, que a todos dá liberalmente e o não lança em rosto; e ser-lhe-á dada.',r:'Tiago 1:5',x:['A inteligência coloca você na mesa; a sabedoria mantém você nela.','Deus não se cansa de quem pede direção.'],o:'Pai, me dá sabedoria para as escolhas de hoje.',q:'Em que assunto você precisa de sabedoria agora?',h:'Peça conselho a alguém mais experiente.'},
+{t:'Resposta branda',v:'A resposta branda desvia o furor, mas a palavra dura suscita a ira.',r:'Provérbios 15:1',x:['O tom da resposta decide o rumo da conversa.','Firmeza não precisa de grito. Dá para ser claro e gentil ao mesmo tempo.'],o:'Senhor, guarda a minha boca. Que as minhas palavras construam.',q:'Com quem você precisa falar com mais calma?',h:'Respire antes de responder a próxima mensagem difícil.'},
+{t:'Contar os dias',v:'Ensina-nos a contar os nossos dias, de tal maneira que alcancemos corações sábios.',r:'Salmos 90:12',x:['Contar os dias é lembrar que o tempo é curto e precioso.','Quem sabe o valor do tempo escolhe melhor onde colocá-lo.'],o:'Deus, me ensina a usar bem o tempo que Tu me deste.',q:'Onde o seu tempo tem ido sem você escolher?',h:'Tire uma tarefa da agenda que não importa.'},
+{t:'Generosidade',v:'A alma generosa engordará, e o que regar também será regado.',r:'Provérbios 11:25',x:['Quem reparte não fica menor: cresce por dentro.','A generosidade começa no tempo e na atenção, não só no dinheiro.'],o:'Senhor, me faz generoso com o que Tu me deste.',q:'Quem precisa de um pouco do seu tempo esta semana?',h:'Ajude alguém sem esperar nada em troca.'}
+];
+
+/* Séries: dia 1 de cada série é grátis */
+const SER=[
+{id:'davi',ic:'👑',n:'A casa de Davi',s:'Davi, Salomão e o legado',d:[
+ {t:'Escolhido no pequeno',v:'Porque o SENHOR não vê como vê o homem, pois o homem vê o que está diante dos olhos, porém o SENHOR olha para o coração.',r:'1 Samuel 16:7',x:['Davi estava cuidando das ovelhas quando foi escolhido. Ninguém da família pensou nele.','Deus olha o coração antes do currículo. O lugar pequeno de hoje é escola.'],o:'Senhor, que o meu coração esteja certo diante de Ti, mesmo onde ninguém vê.',q:'O que você faz quando ninguém está olhando?',h:'Faça bem uma tarefa que ninguém vai notar.'},
+ {t:'O gigante de hoje',v:'Tu vens a mim com espada, e com lança, e com escudo; porém eu venho a ti em nome do SENHOR dos Exércitos.',r:'1 Samuel 17:45',x:['Davi não venceu Golias por ser maior. Venceu porque sabia em nome de quem ia.','Todo mundo tem um gigante. Ele diminui quando a gente lembra quem vai junto.'],o:'Deus, eu enfrento o meu gigante em Teu nome.',q:'Qual é o gigante que você está enfrentando?',h:'Dê um passo pequeno contra esse gigante hoje.'},
+ {t:'Esperar o tempo certo',v:'Espera no SENHOR, anima-te, e ele fortalecerá o teu coração; espera, pois, no SENHOR.',r:'Salmos 27:14',x:['Davi foi ungido rei e esperou anos até reinar. Teve a chance de pegar o trono à força e não pegou.','Esperar o tempo de Deus protege o caráter.'],o:'Senhor, me dá paciência para esperar o Teu tempo.',q:'Onde você está tentando apressar o que é de Deus?',h:'Escolha esperar em vez de forçar uma situação hoje.'},
+ {t:'Errar e voltar',v:'Cria em mim, ó Deus, um coração puro e renova em mim um espírito reto.',r:'Salmos 51:10',x:['Davi errou feio. A grandeza dele não foi não errar: foi reconhecer e voltar.','Arrependimento sincero abre caminho para recomeçar.'],o:'Pai, cria em mim um coração puro. Eu volto para Ti.',q:'Existe algo que você precisa reconhecer diante de Deus?',h:'Peça perdão a alguém, se precisar.'},
+ {t:'Pedir o que importa',v:'A teu servo, pois, dá um coração entendido para julgar a teu povo, para que prudentemente discirna entre o bem e o mal.',r:'1 Reis 3:9',x:['Salomão podia pedir riqueza ou vitória. Pediu sabedoria para servir.','Quem pede o que importa recebe também o resto.'],o:'Senhor, me dá um coração entendido para servir bem.',q:'Se Deus te perguntasse o que você quer, o que pediria?',h:'Ore pedindo sabedoria para o seu papel em casa e no trabalho.'},
+ {t:'Construir com Deus',v:'Se o SENHOR não edificar a casa, em vão trabalham os que edificam; se o SENHOR não guardar a cidade, em vão vigia a sentinela.',r:'Salmos 127:1',x:['Salomão construiu o templo que o pai sonhou. Davi preparou; o filho edificou.','O que você constrói hoje pode ser o alicerce de quem vem depois.'],o:'Deus, edifica comigo. Que a minha obra sirva a quem vem depois.',q:'O que você está construindo para quem vem depois de você?',h:'Conte a alguém da família uma lição que você aprendeu.'},
+ {t:'O legado',v:'Eu vou pelo caminho de toda a terra; esforça-te, pois, e sê homem. E guarda a observância do SENHOR, teu Deus, para andares nos seus caminhos.',r:'1 Reis 2:2-3',x:['No fim da vida, Davi não falou de conquistas. Falou de andar nos caminhos de Deus.','Legado não é o que você deixa para os filhos: é o que você deixa neles.'],o:'Senhor, que o meu legado seja andar nos Teus caminhos.',q:'Como você quer ser lembrado por quem mora com você?',h:'Escreva uma frase do legado que você quer deixar.'}]},
+{id:'recomeco',ic:'🌱',n:'Recomeço',s:'Para quem está cansado',d:[
+ {t:'Novas cada manhã',v:'As misericórdias do SENHOR são a causa de não sermos consumidos, porque as suas misericórdias não têm fim. Novas são cada manhã; grande é a tua fidelidade.',r:'Lamentações 3:22-23',x:['Jeremias escreveu isso no meio da ruína. Mesmo ali, viu a fidelidade de Deus.','Todo dia é uma chance nova. Ontem não decide hoje.'],o:'Senhor, obrigado por mais uma manhã. Eu recomeço contigo.',q:'O que de ontem você precisa deixar para trás?',h:'Comece o dia agradecendo por 1 coisa.'},
+ {t:'Uma coisa nova',v:'Eis que farei uma coisa nova, agora sairá à luz; porventura, não a sabereis?',r:'Isaías 43:19',x:['Deus continua fazendo coisas novas, mesmo quando a gente só enxerga o velho.','Às vezes o novo já começou e a gente ainda não percebeu.'],o:'Pai, abre os meus olhos para o novo que Tu estás fazendo.',q:'Que sinal de recomeço você tem ignorado?',h:'Anote uma coisa boa que começou este mês.'},
+ {t:'Feridas cuidadas',v:'Sara os quebrantados de coração e lhes ata as suas feridas.',r:'Salmos 147:3',x:['Deus não despreza o coração quebrado: cuida dele com paciência.','Pedir ajuda também faz parte da cura.'],o:'Senhor, cuida das feridas que eu carrego.',q:'Com quem você pode dividir o que está pesando?',h:'Fale hoje com alguém de confiança.'},
+ {t:'Nova criatura',v:'Assim que, se alguém está em Cristo, nova criatura é: as coisas velhas já passaram; eis que tudo se fez novo.',r:'2 Coríntios 5:17',x:['O passado explica parte da história, mas não escreve o final.','Em Cristo, a identidade nova vem antes do comportamento novo.'],o:'Deus, me ajuda a viver como a nova pessoa que Tu me fizeste.',q:'Que rótulo antigo você ainda carrega?',h:'Troque uma fala negativa sobre você por uma verdadeira.'},
+ {t:'Prosseguir para o alvo',v:'Uma coisa faço, e é que, esquecendo-me das coisas que atrás ficam e avançando para as que estão diante de mim, prossigo para o alvo.',r:'Filipenses 3:13-14',x:['Paulo tinha muito do que se arrepender e muito do que se orgulhar. Deixou os dois para trás.','O alvo à frente dá força para dar o próximo passo.'],o:'Senhor, me ajuda a deixar o que ficou para trás e seguir.',q:'Qual é o seu alvo para os próximos 30 dias?',h:'Escreva o seu alvo e deixe à vista.'}]},
+{id:'familia',ic:'🏠',n:'Família em primeiro',s:'Mesa, conversa e perdão',d:[
+ {t:'Eu e a minha casa',v:'Porém eu e a minha casa serviremos ao SENHOR.',r:'Josué 24:15',x:['Josué decidiu pela própria casa antes de cobrar dos outros.','A fé da família começa no exemplo de quem lidera em casa.'],o:'Senhor, que a minha casa sirva a Ti.',q:'Que exemplo a sua família vê em você?',h:'Ore hoje com alguém da família, nem que por 1 minuto.'},
+ {t:'Melhor serem dois',v:'Melhor é serem dois do que um, porque têm melhor paga do seu trabalho. Porque, se um cair, o outro levanta o seu companheiro.',r:'Eclesiastes 4:9-10',x:['Ninguém foi feito para carregar tudo sozinho.','Família é quem levanta quando um cai.'],o:'Deus, obrigado por quem caminha comigo. Me faz apoio para eles.',q:'Quem da sua casa precisa ser levantado hoje?',h:'Pergunte a alguém de casa: como eu posso te ajudar?'},
+ {t:'Perdão em casa',v:'Antes, sede uns para com os outros benignos, misericordiosos, perdoando-vos uns aos outros, como também Deus vos perdoou em Cristo.',r:'Efésios 4:32',x:['Em casa, as feridas pequenas viram muros quando ninguém fala.','Perdoar não apaga o que aconteceu: liberta quem perdoa.'],o:'Senhor, me ajuda a perdoar como Tu me perdoaste.',q:'Existe alguém em casa com quem você precisa fazer as pazes?',h:'Diga um "me desculpe" ou um "obrigado" que estava guardado.'},
+ {t:'Ensinar o caminho',v:'Instrui o menino no caminho em que deve andar, e, até quando envelhecer, não se desviará dele.',r:'Provérbios 22:6',x:['Os filhos aprendem mais com o que veem do que com o que ouvem.','Instruir é caminhar junto, todos os dias.'],o:'Pai, me dá sabedoria para ensinar o caminho a quem vem depois de mim.',q:'O que você quer que as crianças da sua família aprendam com você?',h:'Conte a uma criança uma história de fé.'},
+ {t:'Viver em união',v:'Oh! Quão bom e quão suave é que os irmãos vivam em união!',r:'Salmos 133:1',x:['União não é pensar igual: é escolher ficar junto.','A mesa sem celular é um dos lugares onde a união acontece.'],o:'Senhor, une a minha família. Que a nossa casa tenha paz.',q:'Quando foi a última refeição em família sem celular?',h:'Faça uma refeição hoje com todos à mesa, telas fora.'}]}
+];
+
+
+/* ================= v2 · devocional, investir, livro do mês, interesses e assinatura ================= */
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const agora=()=>{const d=new Date();return d.toISOString()};
+const dtHr=iso=>{const d=new Date(iso);return d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
+const dBR=k=>k.split('-').reverse().join('/');
+const maisDias=(k,n)=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return dkOf(d)};
+
+/* ---------- interesses (o que a pessoa quer encontrar) ---------- */
+const INT=[['devo','🙏','Devocional e Palavra','Versículo, reflexão e oração do dia'],['livro','📖','O livro e o método','Um capítulo por mês e a sua evolução'],['invest','🪙','Desafios de investir','Cofrinhos com meta, resumo e histórico'],['plano','🧭','Plano do dia nos 4 pilares','Deus, Saúde, Família e Trabalho']];
+function interesses(){return LS.get('int',['devo','plano','livro','invest'])}
+function intHtml(sel){return INT.map(x=>`<button class="opt2${sel.includes(x[0])?' on':''}" data-int="${x[0]}"><span class="ic">${x[1]}</span><span class="tx"><b>${x[2]}</b><small>${x[3]}</small></span><span class="ck2">${sel.includes(x[0])?'✓':''}</span></button>`).join('')}
+function bindInt(box,sel){box.onclick=e=>{const b=e.target.closest('[data-int]');if(!b)return;const k=b.dataset.int,i=sel.indexOf(k);if(i>=0){if(sel.length>1)sel.splice(i,1)}else sel.push(k);box.innerHTML=intHtml(sel)}}
+
+/* ---------- assinatura: grátis × completo (mesmo modelo do Essencial GF) ---------- */
+const GE_PRECO='R$ 39,90',GE_FUND='31/01/2027',GE_TESTE=30,GE_CONTATO='contato.governancaexistencial@gmail.com';
+const GE_WEB=/governancaexistencial\.com\.br$|netlify\.app$/.test(location.hostname);
+const GE_CONVITES={AMIGOS:'2026-12',PILOTO27:'2027-01'};
+const licOf=e=>{e=String(e||'').trim().toLowerCase();const h=t=>{let x=2166136261;for(const c of t){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return x};const f=n=>n.toString(36).toUpperCase().padStart(7,'0').slice(-4);return f(h(e+'|ess26'))+'-'+f(h('ess26|'+e))};
+const ymAt=()=>dk.slice(0,7),vipDe=ym=>'VIP-'+licOf('vip|'+ym).slice(0,4);
+function lic(){const L=LS.get('lic',null);return L&&L.ate&&L.ch===licOf('ge|'+L.tipo+'|'+L.ate+'|'+(L.ref||''))?L:null}
+function gravaLic(tipo,ate,ref,extra){const L=Object.assign({tipo,ate,ref:String(ref||''),ch:licOf('ge|'+tipo+'|'+ate+'|'+String(ref||''))},extra||{});LS.set('lic',L);return L}
+function d1(){let d=LS.get('d1',null);if(!d){d=dk;LS.set('d1',d)}return d}
+function estado(){const L=lic();if(L&&L.ate>=dk)return{t:'completo',ate:L.ate,via:L.tipo};const fim=maisDias(d1(),GE_TESTE-1);if(dk<=fim)return{t:'teste',fim,dias:Math.round((new Date(fim+'T12:00:00')-new Date(dk+'T12:00:00'))/864e5)+1,venc:L&&L.ate};return{t:'gratis',venc:L&&L.ate}}
+const completo=()=>estado().t!=='gratis';
+function precisa(o){if(completo())return true;oferta(o);return false}
+function convite(c){c=String(c||'').trim().toUpperCase().replace(/\s/g,'');if(!c)return null;const ym=ymAt();if(c===vipDe(ym))return{c,ok:true};
+ if(/^VIP-/.test(c)){const d=new Date();for(let k=1;k<=12;k++){const t=new Date(d.getFullYear(),d.getMonth()-k,1),y=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');if(c===vipDe(y))return{c,ok:false,lim:y}}}
+ const lim=GE_CONVITES[c];if(!lim)return null;return{c,ok:ym<=lim,lim}}
+const COMPLETO=['Todas as séries do devocional e os dias anteriores','Até 10 desafios de investir, com resumo e histórico','O livro: capítulo do mês, trechos e ferramentas','Diagnóstico completo de 20 perguntas e a evolução mês a mês','Folha A4 dos desafios para imprimir e enviar'];
+function selo(){const E=estado(),b=$('selo');if(!b)return;b.textContent=E.t==='completo'?'Completo':E.t==='teste'?'Teste · '+E.dias+(E.dias===1?' dia':' dias'):'Grátis';b.classList.toggle('pro',E.t!=='gratis')}
+function oferta(o){tk('ge_oferta');const E=estado();
+ const sub=E.t==='completo'?`Seu Completo vale até ${dBR(E.ate)}.`:E.t==='teste'?`Você está no teste grátis do Completo: faltam ${E.dias} ${E.dias===1?'dia':'dias'} (até ${dBR(E.fim)}).`:E.venc?`Seu Completo venceu em ${dBR(E.venc)}. Renove para continuar com tudo.`:`O teste grátis de ${GE_TESTE} dias terminou. O essencial continua grátis: devocional de hoje, plano do dia, 1 desafio e o teste rápido.`;
+ abrir(o?o+' faz parte do Completo':'Minha assinatura',`<p>${sub}</p><div class="pl2"><div class="k2"><span>Grátis</span><span>R$ 0</span></div><ul><li>Devocional e versículo do dia</li><li>Plano do dia nos 4 pilares</li><li>1 desafio de investir</li><li>Teste rápido dos 4 pilares</li></ul></div><div class="pl2 on"><div class="k2"><span>Completo · 1 ano</span><span>lançamento</span></div><div class="prc">${GE_PRECO} <small>por ano · menos de R$ 3,50 por mês</small></div><ul>${COMPLETO.map(x=>`<li>${x}</li>`).join('')}</ul>${E.t==='completo'?'':'<button class="btn ouro" id="gePay">Assinar com Pix ou cartão</button>'}<p class="mini" style="text-align:center;margin-top:6px">Pagamento único pelo Mercado Pago, vale 12 meses e não renova sozinho. Preço de lançamento até ${GE_FUND}. Desistiu em até 7 dias? Devolvemos o valor.</p></div><div class="row2"><button class="btn claro" id="geCod">Tenho um cupom</button><button class="btn claro" id="geRec">Já comprei</button></div><p class="mini">Dúvidas: ${GE_CONTATO}</p>`,()=>{if($('gePay'))$('gePay').onclick=()=>assinar($('gePay'));$('geCod').onclick=cupom;$('geRec').onclick=recuperar})}
+async function assinar(b){tk('ge_assinar');const t=b.textContent;b.textContent='Abrindo o pagamento…';b.disabled=true;
+ if(GE_WEB){try{const r=await fetch('/.netlify/functions/checkout?p=ge',{method:'POST'});const d=await r.json();if(d.url){location.href=d.url;return}}catch(e){}}
+ b.textContent=t;b.disabled=false;aviso(GE_WEB?'O pagamento não abriu agora. Tente de novo em instantes.':'O pagamento funciona no app publicado. Aqui é a versão de teste.')}
+function cupom(){abrir('Tenho um cupom','<p>Digite o cupom que você recebeu. Ele libera o Completo por 1 ano neste celular.</p><label>Cupom</label><input id="geC" autocapitalize="characters" autocomplete="off" maxlength="20"><button class="btn ouro" id="geCok">Liberar</button><p class="mini" id="geCm"></p>',()=>{const go=()=>{const r=convite($('geC').value);if(!r){$('geCm').textContent='Cupom não encontrado. Confira as letras.';return}if(!r.ok){$('geCm').textContent='Este cupom valia até '+r.lim.split('-').reverse().join('/')+'. Peça um novo.';return}
+  const L=lic(),base=L&&L.ate>dk?L.ate:dk,ate=maisDias(base,365);gravaLic('cupom',ate,r.c);tk('ge_cupom');selo();tudoV2();abrir('Completo liberado','<p>Tudo liberado até '+dBR(ate)+'. Pra frente e pra cima!</p>')};$('geCok').onclick=go;$('geC').onkeydown=e=>{if(e.key==='Enter')go()}})}
+function recuperar(){abrir('Já comprei','<p>Digite o e-mail usado no Mercado Pago. Conferimos a compra e liberamos o Completo neste celular.</p><label>E-mail</label><input id="geE" type="email" inputmode="email" autocomplete="email"><button class="btn ouro" id="geEok">Conferir</button><p class="mini" id="geEm"></p>',()=>{$('geEok').onclick=async()=>{const em=$('geE').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(em)){$('geEm').textContent='Confira o e-mail.';return}
+  if(!GE_WEB){$('geEm').textContent='Funciona no app publicado.';return}$('geEok').textContent='Conferindo…';let d={};try{d=await (await fetch('/.netlify/functions/verify?p=ge&email='+encodeURIComponent(em),{cache:'no-store'})).json()}catch(e){}$('geEok').textContent='Conferir';
+  if(d.ok){gravaLic('compra',d.ate,d.pid,{email:em});selo();tudoV2();abrir('Completo liberado','<p>Tudo liberado até '+dBR(d.ate)+'. Obrigado!</p>')}else $('geEm').textContent=d.status==='expirado'?'A compra venceu em '+dBR(d.ate)+'.':'Não achamos compra com este e-mail. Se pagou agora, espere 1 minuto e tente de novo.'}})}
+async function voltaPagamento(){if(!GE_WEB)return;let q;try{q=new URLSearchParams(location.search)}catch(e){return}const pid=q.get('payment_id')||q.get('collection_id');if(q.get('assinar')==='1'){history.replaceState(null,'',location.pathname);setTimeout(()=>oferta(),400);return}
+ if(!pid||pid==='null')return;history.replaceState(null,'',location.pathname);aviso('Conferindo o seu pagamento…');
+ for(let i=0;i<40;i++){let d={};try{d=await (await fetch('/.netlify/functions/verify?p=ge&payment_id='+encodeURIComponent(pid),{cache:'no-store'})).json()}catch(e){}
+  if(d.ok){gravaLic('compra',d.ate,d.pid||pid,{email:d.email||''});selo();tudoV2();abrir('Pagamento aprovado','<p>Completo liberado até '+dBR(d.ate)+'. Obrigado!</p>');return}
+  if(['rejected','cancelled','expirado','nao_encontrado'].includes(d.status)){aviso('Não achamos este pagamento aprovado. Se pagou, toque em Já comprei.');return}await new Promise(r=>setTimeout(r,3000))}
+ aviso('O pagamento ainda está em análise. Quando aprovar, toque no selo do topo › Já comprei.')}
+function tk(e){if(!GE_WEB||navigator.webdriver)return;const k='tk_'+e+'_'+dk;if(LS.get(k,0))return;LS.set(k,1);try{fetch('/.netlify/functions/track?e='+e,{method:'POST',keepalive:true})}catch(x){}}
+function aviso(t){let a=$('aviso');if(!a){a=document.createElement('div');a.id='aviso';document.body.appendChild(a)}a.textContent=t;a.classList.add('on');clearTimeout(window.__av);window.__av=setTimeout(()=>a.classList.remove('on'),3500)}
+
+/* ---------- devocional ---------- */
+const devHoje=()=>DEV[((DIA%DEV.length)+DEV.length)%DEV.length];
+const devDe=n=>{const x=DIA-n;return DEV[((x%DEV.length)+DEV.length)%DEV.length]};
+function devFeitos(){return LS.get('devOk',[])}
+function devChave(k){return k}
+function devAbrir(item,chave,titulo){let p=0;const R=LS.get('resp',{});
+ const ok=()=>devFeitos().includes(chave);
+ const st=['Palavra','Reflexão','Oração','Para hoje'];
+ const salvo=()=>LS.get('salvos',[]).some(s=>s.v===item.v);
+ const desenha=()=>{const el=$('devo');
+  const corpo=p===0?`<div class="dv">“${esc(item.v)}”</div><div class="dr">${esc(item.r)} · Almeida Revista e Corrigida</div><div class="row2" style="margin-top:14px"><button class="b3" data-d="salvar">${salvo()?'♥ Salvo':'♡ Salvar'}</button><button class="b3" data-d="arte">Compartilhar</button><button class="b3" data-d="cheia">Tela cheia</button></div>`
+   :p===1?`<h2>${esc(item.t)}</h2>${item.x.map(x=>`<p class="dp">${esc(x)}</p>`).join('')}`
+   :p===2?`<h2>Oração</h2><p class="dp" style="font-family:Georgia,serif;font-style:italic;font-size:20px">${esc(item.o)}</p><p class="mini" style="color:#dfe5f1;margin-top:10px">Leia em voz baixa, sem pressa. Se quiser, continue com as suas palavras.</p>`
+   :`<h2>Para hoje</h2><div class="dbox"><b>${esc(item.h)}</b></div><div class="dbox"><div class="mini" style="color:#e8c770;font-weight:800;letter-spacing:.05em">PERGUNTA PARA PENSAR</div><p style="margin:6px 0 8px">${esc(item.q)}</p><textarea id="dvR" rows="3" maxlength="600" placeholder="Escreva a sua resposta (fica só neste celular)">${esc((R[chave]||{}).txt||'')}</textarea></div>`;
+  el.innerHTML=`<div class="fbar">${st.map((x,i)=>`<i class="${i<=p?'on':''}"></i>`).join('')}</div><div class="ftop"><span>${esc(titulo)} · ${p+1} de 4 · ${st[p]}</span><button class="fx" data-d="x" aria-label="Fechar">✕</button></div><div class="fbody">${corpo}</div>${p<3?'<button class="fnext" data-d="n">Próximo ›</button>':`<button class="fnext" data-d="fim">${ok()?'Feito ✓ · fechar':'Concluir · +10'}</button>`}${p>0?'<button class="fskip" data-d="b">‹ Voltar</button>':''}`;
+  const fb=el.querySelector('.fbody');if(fb)fb.scrollTop=0};
+ const el=$('devo');el.classList.add('on');document.body.style.overflow='hidden';desenha();
+ el.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;e.stopPropagation();const a=b.dataset.d;const gr=()=>{const t=$('dvR');if(t){const R2=LS.get('resp',{});if(t.value.trim())R2[chave]={q:item.q,txt:t.value.trim(),em:agora(),t:item.t};else delete R2[chave];LS.set('resp',R2)}};
+  if(a==='x'){gr();fechaDevo();return}if(a==='n'){p++;desenha();return}if(a==='b'){gr();p--;desenha();return}
+  if(a==='salvar'){const S=LS.get('salvos',[]),i=S.findIndex(s=>s.v===item.v);if(i>=0)S.splice(i,1);else S.unshift({v:item.v,r:item.r,em:agora()});LS.set('salvos',S);desenha();return}
+  if(a==='arte'){arte(item.v,item.r+' · Almeida Revista e Corrigida',false);return}if(a==='cheia'){cheia(item.v,item.r+' · Almeida Revista e Corrigida');return}
+  if(a==='fim'){gr();const F=devFeitos();if(!F.includes(chave)){F.push(chave);LS.set('devOk',F);marcaDia('d'+chave,true);tk('ge_devo');if(chave.startsWith('s:')){const [,sid,n]=chave.split(':');const S2=LS.get('serie',{});S2[sid]=Math.max(S2[sid]||0,+n+1);LS.set('serie',S2)}}fechaDevo();tudo();tudoV2();aviso('Devocional concluído · +10. Pra frente e pra cima!')}}}
+function fechaDevo(){$('devo').classList.remove('on');document.body.style.overflow='';tudoV2()}
+function devoHoje(){devAbrir(devHoje(),dk,'Devocional de hoje')}
+function devoCards(){const it=devHoje(),okH=devFeitos().includes(dk);
+ const H=`<div class="kick"><span>🙏 Devocional de hoje · 5 min</span><span class="mini" style="color:#e8c770">${okH?'✓ feito':'4 passos'}</span></div><div class="verso" style="font-size:20px">“${esc(it.v)}”</div><div class="ref">${esc(it.r)} · ARC</div><div class="row2" style="margin-top:12px"><button class="btn ouro" data-act="devo" style="margin:0">${okH?'Rever ›':'Começar ›'}</button><button class="btn cl2" data-act="devoArte" style="margin:0">Compartilhar</button></div>`;
+ if($('sec-devoH'))$('sec-devoH').innerHTML=H;if($('sec-devoT'))$('sec-devoT').innerHTML=H;
+ // dias anteriores
+ const F=devFeitos();let d='';for(let n=6;n>=0;n--){const k=dkOf(new Date(hojeD.getTime()-n*864e5)),dd=new Date(k+'T12:00:00');d+=`<button class="dia${n===0?' hj':''}" data-dv="${n}"><b>${dd.getDate()}</b><small>${n===0?'hoje':F.includes(k)?'✓':'·'}</small></button>`}
+ if($('sec-dias'))$('sec-dias').innerHTML=`<div class="kick"><span>📅 Dias anteriores</span><span class="mini">${completo()?'toque para ler':'no Completo'}</span></div><div class="dias7">${d}</div>`;
+ // séries
+ const S=LS.get('serie',{});
+ if($('sec-series'))$('sec-series').innerHTML=`<div class="kick"><span>📚 Séries</span><span class="mini">1 por dia, no seu ritmo</span></div>`+SER.map(s=>{const n=Math.min(S[s.id]||0,s.d.length);return `<button class="li" data-ser="${s.id}"><span class="ico" style="background:#f1e7cf;font-size:18px">${s.ic}</span><span><b>${s.n} · ${s.d.length} dias</b><small>${n>=s.d.length?'✓ concluída · '+s.s:n?'dia '+(n+1)+' de '+s.d.length+' · '+s.s:s.s+(completo()?'':' · dia 1 grátis')}</small><div class="bar" style="margin-top:6px"><i style="width:${100*n/s.d.length}%"></i></div></span></button>`}).join('')+`<div class="li" style="cursor:default;opacity:.75"><span class="ico" style="background:#f1e7cf;font-size:18px">✝</span><span><b>40 dias até a Páscoa</b><small>em breve · começa em 10/02/2027</small></span></div>`;
+ // guardados
+ const sv=LS.get('salvos',[]),R=LS.get('resp',{});
+ if($('sec-guard'))$('sec-guard').innerHTML=`<div class="kick"><span>♡ Meus guardados</span><span class="mini">só neste celular</span></div><button class="li" data-act="salvos"><span class="ico" style="background:#f1e7cf">♡</span><span><b>Versículos salvos · ${sv.length}</b><small>${sv.length?'toque para ver e compartilhar':'toque em ♡ Salvar no devocional'}</small></span></button><button class="li" data-act="resps"><span class="ico" style="background:#f1e7cf">✎</span><span><b>Minhas respostas · ${Object.keys(R).length}</b><small>o que você escreveu no devocional</small></span></button>`}
+function serAbrir(id){const s=SER.find(x=>x.id===id),S=LS.get('serie',{}),n=Math.min(S[id]||0,s.d.length);
+ abrir(s.ic+' '+s.n,`<p>${s.s}. ${s.d.length} dias, um por dia, no seu ritmo.</p>`+s.d.map((x,i)=>{const lib=i<=n,ok=i<n;return `<button class="li${lib?'':' off'}" data-sd="${i}"><span class="ck" style="${ok?'':'color:#6a521d;font-weight:800'}">${ok?'✓':i+1}</span><span><b>${esc(x.t)}</b><small>${ok?'feito · toque para rever':lib?(i===0||completo()?'disponível':'no Completo'):'libera depois do dia '+i}</small></span></button>`}).join(''),()=>{document.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sd;if(i>n){aviso('Faça o dia '+(i)+' primeiro.');return}if(i>0&&!precisa('A série completa'))return;$('sheet').classList.remove('on');devAbrir(s.d[i],'s:'+id+':'+i,s.n+' · dia '+(i+1))})})}
+
+/* ---------- investir: até 10 desafios, resumo e histórico ---------- */
+const MAX_COFRES=10;
+function cofreMarca(c,i,on){c.h=c.h||[];c.h.unshift({i,v:c.v[i],on,em:agora()});const j=c.on.indexOf(i);if(on&&j<0)c.on.push(i);if(!on&&j>=0)c.on.splice(j,1)}
+function totalCofre(c){return c.on.reduce((a,i)=>a+c.v[i],0)}
+function resumoInv(){const L=cofres();const tot=L.reduce((a,c)=>a+totalCofre(c),0),meta=L.reduce((a,c)=>a+c.meta,0);
+ let ini=null;const mes={};L.forEach(c=>{const ci=c.criado||null;if(ci&&(!ini||ci<ini))ini=ci;(c.h||[]).forEach(x=>{const m=x.em.slice(0,7),k=dkOf(new Date(x.em));if(!ini||k<ini)ini=k;mes[m]=(mes[m]||0)+(x.on?x.v:-x.v)})});
+ // marcações feitas antes do histórico existir entram no mês em que o desafio foi criado
+ L.forEach(c=>{const semH=totalCofre(c)-(c.h||[]).reduce((a,x)=>a+(x.on?x.v:-x.v),0);if(Math.abs(semH)>0.001){const m=(c.criado||dk).slice(0,7);mes[m]=(mes[m]||0)+semH}});
+ return{tot,meta,ini:ini||dk,mes,L}}
+function investir(){const R=resumoInv(),el=$('sec-inv');if(!el)return;
+ const ms=Object.keys(R.mes).sort().slice(-6),mx=Math.max(1,...ms.map(m=>Math.abs(R.mes[m])));
+ const nm=m=>new Date(m+'-15T12:00:00').toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
+ el.innerHTML=`<div class="kick"><span>🪙 Tudo que você investiu</span><span class="mini">${R.L.length} de ${MAX_COFRES} desafios</span></div><div class="big2">${brl(R.tot)}</div><div class="mini">${R.L.length?'de '+brl(R.meta)+' · desde '+dBR(R.ini)+' até hoje':'Crie o seu primeiro desafio: escolha a meta e marque um quadrinho a cada valor investido.'}</div>${R.L.length?`<div class="bar"><i style="width:${Math.min(100,100*R.tot/R.meta)}%"></i></div>`:''}`
+ +R.L.map(c=>{const g=totalCofre(c);return `<button class="li" data-cf="${c.id}"><span class="ico" style="background:#f1e7cf">🪙</span><span style="flex:1"><b>${esc(c.obj)}</b><small>${brl(g)} de ${brl(c.meta)} · ${c.on.length} de ${c.v.length} quadrinhos</small><div class="bar" style="margin-top:6px"><i style="width:${100*g/c.meta}%"></i></div></span></button>`}).join('')
+ +(ms.length?`<div class="mini" style="margin-top:12px;font-weight:700;color:#6a521d">Por mês</div><div class="mes6">${ms.map(m=>`<div><em>${brl(R.mes[m])}</em><i style="height:${Math.max(3,Math.abs(R.mes[m])/mx*56)}px"></i>${nm(m)}</div>`).join('')}</div>`:'')
+ +`<button class="btn ouro" data-act="cfNovo">+ Novo desafio</button>`;
+ const h=$('sec-invH');if(h)h.innerHTML=`<div class="kick"><span>🪙 Seus desafios de investir</span><span class="mini">${R.L.length} ${R.L.length===1?'desafio':'desafios'}</span></div><div class="big2" style="font-size:24px">${brl(R.tot)}</div><div class="mini">${R.L.length?'investido de '+brl(R.meta)+' desde '+dBR(R.ini):'Crie um desafio e marque cada valor investido.'}</div><button class="btn claro" data-go2="invest">${R.L.length?'Marcar um valor ›':'Criar meu desafio ›'}</button>`}
+
+/* ---------- livro: um capítulo por mês ---------- */
+function mesesDesde(k){const a=new Date(k+'T12:00:00'),b=new Date(dk+'T12:00:00');return (b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth()}
+function capMes(){return Math.min(CAPS.length,mesesDesde(d1())+1)}
+function livroMes(){const n=capMes(),c=CAPS[n-1],okc=LS.get('capOk',[]),lid=LS.get('lidos',[]),lv=LV.findIndex(l=>l.id===c.lv),nomeM=m=>{const a=new Date(d1()+'T12:00:00');a.setMonth(a.getMonth()+m);return a.toLocaleDateString('pt-BR',{month:'short'}).replace('.','')};
+ const H=`<div class="kick"><span>📖 Capítulo do mês</span><span class="mini">${n} de ${CAPS.length}</span></div><div style="font-family:Georgia,serif;font-size:21px;margin-top:2px">${n}. ${esc(c.t)}</div><p style="font-size:14px;color:#444b5c;margin-top:4px">${esc(c.e)}</p><p class="mini" style="margin-top:4px">Ferramenta: ${esc(c.f)}${okc.includes(c.n)?' · ✓ praticada':''}</p><div class="row2" style="margin-top:10px"><button class="btn ouro" data-cap="${c.n}" style="margin:0">Abrir o capítulo</button>${lv>=0?`<button class="btn claro" data-lv="${lv}" style="margin:0">Ler o trecho</button>`:'<button class="btn claro" data-cap="'+c.n+'" style="margin:0">Praticar</button>'}</div>`;
+ if($('sec-livroH'))$('sec-livroH').innerHTML=H;
+ if($('sec-livroM'))$('sec-livroM').innerHTML=H+`<div class="mini" style="margin:14px 0 4px;font-weight:700;color:#6a521d">Mês a mês · um capítulo novo todo mês</div>`+CAPS.map((x,i)=>{const lib=i<n,ok=okc.includes(x.n);return `<button class="li${lib?'':' off'}" data-cap="${x.n}"><span class="ck" style="${ok?'':'color:#6a521d;font-weight:800'}">${ok?'✓':x.n}</span><span><b>${nomeM(i)} · ${esc(x.t)}</b><small>${ok?'praticado':lib?'disponível':'libera no próximo mês'}</small></span></button>`}).join('');
+ // evolução dos pilares por mês (último diagnóstico de cada mês)
+ const Hd=LS.get('diagHist',[]),pm={};Hd.forEach(x=>{const m=(x.em||'').slice(0,7);if(m)pm[m]=x});const ms=Object.keys(pm).sort().slice(-6);
+ if($('sec-evol'))$('sec-evol').innerHTML=`<div class="kick"><span>📈 Seus 4 pilares mês a mês</span><button class="lk" data-act="teste">Refazer ›</button></div>`+(ms.length?`<table class="evt"><tr><th></th>${ms.map(m=>`<th>${new Date(m+'-15T12:00:00').toLocaleDateString('pt-BR',{month:'short'}).replace('.','')}</th>`).join('')}</tr>${P.map(p=>`<tr><td style="color:${p.t};font-weight:700">${p.n}</td>${ms.map(m=>`<td>${pm[m].n[p.k]}</td>`).join('')}</tr>`).join('')}</table><p class="mini" style="margin-top:6px">Refaça o diagnóstico uma vez por mês para ver a sua evolução.</p>`:'<p class="mini">Faça o diagnóstico para começar a acompanhar.</p>')}
+
+/* ---------- Hoje: ordem pelo interesse e números do topo ---------- */
+function stats(){const H=LS.get('hist',{});let seq=0;for(let n=H[dk]>0?0:1;n<400;n++){const d=new Date(hojeD);d.setDate(d.getDate()-n);if(H[dkOf(d)]>0)seq++;else break}
+ const el=$('sec-stats');if(el)el.innerHTML=`<div class="dia3"><button data-act="pontos"><b>${seq}</b><small>${seq===1?'dia seguido':'dias seguidos'}</small></button><button data-act="pontos"><b id="ptsHoje">${H[dk]||0}</b><small>pontos hoje</small></button><button data-go2="invest"><b>${brl(resumoInv().tot)}</b><small>investido</small></button></div>`}
+function ordemHoje(){const I=interesses(),mapa={devo:'sec-devoH',plano:'sec-plano',livro:'sec-livroH',invest:'sec-invH'};
+ Object.entries(mapa).forEach(([k,id])=>{const e=$(id);if(!e)return;const i=I.indexOf(k);e.dataset.int=i<0?'fora':'';e.style.order=i<0?50:10+i})}
+function tudoV2(){[devoCards,investir,livroMes,stats,ordemHoje,selo].forEach(f=>{try{f()}catch(e){console.log(f.name,e)}});if(abaAt)aba(abaAt,true)}
+function ajustes(){const sel=interesses().slice(),E=estado();
+ abrir('Ajustes',`<label>Seu nome</label><input id="ajN" maxlength="24" value="${esc(LS.get('nome',''))}"><label>O que aparece primeiro na tela Hoje</label><div id="ajI">${intHtml(sel)}</div><button class="btn ouro" id="ajOk">Salvar</button><button class="btn claro" id="ajA">Minha assinatura · ${E.t==='completo'?'Completo até '+dBR(E.ate):E.t==='teste'?'teste: '+E.dias+' dias':'Grátis'}</button><button class="btn claro" id="ajX" style="color:#a4552d">Apagar tudo deste celular</button><p class="mini">Tudo fica só neste celular. Versão ${VERSAO}.</p>`,()=>{bindInt($('ajI'),sel);$('ajOk').onclick=()=>{LS.set('nome',$('ajN').value.trim());LS.set('int',sel);saudar();$('sheet').classList.remove('on');tudoV2()};$('ajA').onclick=()=>oferta();
+  $('ajX').onclick=()=>perguntar('Apagar tudo?','Pontos, plano, desafios, respostas e assinatura deste celular somem. Não dá para desfazer.','Sim, apagar tudo',()=>{Object.keys(localStorage).filter(k=>k.startsWith('ge_')).forEach(k=>localStorage.removeItem(k));location.reload()},ajustes)})}
+
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('#sheet')||t.closest('#flow')||t.closest('#devo'))return;const d=t.dataset;
+ if(d.go2){aba(d.go2);return}
+ if(d.dv!=null){const n=+d.dv;if(n===0){devoHoje();return}if(!precisa('Os dias anteriores'))return;const k=dkOf(new Date(hojeD.getTime()-n*864e5));devAbrir(devDe(n),k,'Devocional de '+dBR(k).slice(0,5));return}
+ if(d.ser){serAbrir(d.ser);return}
+ if(d.cf&&t.closest('#sec-inv')){cofre(d.cf);return}
+ switch(d.act){
+  case 'devo':devoHoje();break;
+  case 'devoArte':{const x=devHoje();arte(x.v,x.r+' · Almeida Revista e Corrigida',false)}break;
+  case 'plano':oferta();break;
+  case 'ajustes':ajustes();break;
+  case 'pontos':aba('jornada');break;
+  case 'cfNovo':novoCofre();break;
+  case 'salvos':{const S=LS.get('salvos',[]);abrir('Versículos salvos',S.length?S.map((x,i)=>`<div class="li" style="display:block;cursor:default"><b style="font-family:Georgia,serif;font-weight:400;font-size:16px">“${esc(x.v)}”</b><small>${esc(x.r)} · salvo em ${dtHr(x.em)}</small><div style="display:flex;gap:16px;margin-top:6px"><button class="lk" data-sv="${i}" style="color:#6a521d;font-weight:700">Compartilhar ›</button><button class="lk" data-svx="${i}" style="color:#a4552d">Tirar</button></div></div>`).join(''):'<p>Nenhum versículo salvo ainda. No devocional, toque em ♡ Salvar.</p>',()=>{document.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{const x=S[+b.dataset.sv];arte(x.v,x.r+' · Almeida Revista e Corrigida',false)});document.querySelectorAll('[data-svx]').forEach(b=>b.onclick=()=>{S.splice(+b.dataset.svx,1);LS.set('salvos',S);tudoV2();$('sheet').classList.remove('on')})})}break;
+  case 'resps':{const R=LS.get('resp',{}),K=Object.keys(R).sort((a,b)=>(R[b].em||'').localeCompare(R[a].em||''));abrir('Minhas respostas',K.length?K.map(k=>`<div class="li" style="display:block;cursor:default"><small>${dtHr(R[k].em)} · ${esc(R[k].t||'')}</small><b style="font-weight:600;font-size:14px;display:block;margin-top:4px">${esc(R[k].q)}</b><p style="margin:6px 0 0;font-size:15px">${esc(R[k].txt)}</p></div>`).join(''):'<p>Ainda não há respostas. No último passo do devocional, escreva o que pensou.</p>')}break;
+ }});
+consertaHist();$('acoes').addEventListener('scroll',()=>{clearTimeout(window.__ad);window.__ad=setTimeout(acDots,60)},{passive:true});moods();palavras();acoes();pilares();jornada();princ();mand();trechos();leituras();inicio();saudar();(()=>{const F=LS.get('acoes_'+dk,[]);if(F.length&&!diaFeitos().length)F.forEach(i=>marcaDia('a'+i,true))})();desafio();minBtn();trilha();fin();if(!LS.get('bv',0)&&!navigator.webdriver)setTimeout(boasVindas,300);let a0='hoje';try{a0=sessionStorage.getItem('ge_aba')||'hoje'}catch(e){}d1();aba(a0);leituraDia();tudoV2();voltaPagamento();tk('ge_open');if(LS.get('d1',dk)<dk)tk('ge_volta');if($('verTxt'))$('verTxt').textContent='versão '+VERSAO;
+</script>
+</body>
+</html>
