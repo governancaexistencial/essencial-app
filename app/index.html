@@ -13,7 +13,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#0c1830;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button{font-family:inherit;cursor:pointer}
-.app{max-width:430px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:100px;background:linear-gradient(180deg,#13254a 0,#27457a 240px,#3f5f93 400px,#cdbb94 620px,#f2e7cf 760px,#f7f2e7 860px,#f7f2e7 100%)}
+.app{max-width:430px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:calc(110px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#13254a 0,#27457a 240px,#3f5f93 400px,#cdbb94 620px,#f2e7cf 760px,#f7f2e7 860px,#f7f2e7 100%)}
 .sky{position:absolute;inset:0 0 auto 0;height:420px;overflow:hidden;pointer-events:none}
 .sun{position:absolute;right:-70px;top:-70px;width:220px;height:220px;opacity:.75;border-radius:50%;background:radial-gradient(circle,#ffe7a6 0%,#e8c770 36%,rgba(232,199,112,.3) 60%,rgba(232,199,112,0) 72%)}
 .top{position:relative;padding:20px 20px 0;display:flex;justify-content:space-between;align-items:center}
@@ -156,7 +156,7 @@ button{font-family:inherit;cursor:pointer}
 .soon{margin-left:auto;font-size:11px;background:#f3e6c6;color:#6a521d;border-radius:99px;padding:4px 8px;white-space:nowrap}
 .fecho{text-align:center;color:#6a521d;font-family:Georgia,serif;font-size:18px;padding:22px 0 6px}
 .nota{text-align:center;color:var(--mut);font-size:12px;padding:0 24px 10px;line-height:1.5}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:rgba(255,255,255,.97);border-top:1px solid #eadfc6;display:flex;justify-content:space-around;padding:8px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:#fff;border-top:1px solid #eadfc6;box-shadow:0 -4px 14px rgba(19,37,74,.06);display:flex;justify-content:space-around;padding:8px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
 nav button{background:none;border:0;color:#555a68;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px}
 nav button .i{display:block}
 nav button.on{color:#6a521d;font-weight:700}
@@ -258,7 +258,7 @@ nav button.on{color:#6a521d;font-weight:700}
 .tool{background:#13254a;border-radius:14px;padding:14px;margin-top:12px}
 .okb{background:#e6f0e9;color:#2f7a4c;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-top:10px}
 .sheet textarea,.sheet input:not([type=file]){width:100%;box-sizing:border-box;border:1.5px solid #e2d4b3;border-radius:12px;padding:10px;font:15px/1.4 inherit;font-family:inherit;margin-top:6px}
-.chips5{display:flex;gap:6px;overflow-x:auto;margin:4px 0 6px;padding-bottom:2px}.ch{flex:0 0 auto;border:1.5px solid #e2d4b3;background:#fff;border-radius:999px;padding:7px 12px;font:700 13px inherit;font-family:inherit;color:#13254a}.ch.on{background:#13254a;color:#fff;border-color:#13254a}
+.chips5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 10px}.chips5 .ch{padding:9px 2px;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:340px){.chips5{gap:4px}.chips5 .ch{font-size:11.5px}}.ch{flex:0 0 auto;border:1.5px solid #e2d4b3;background:#fff;border-radius:999px;padding:7px 12px;font:700 13px inherit;font-family:inherit;color:#13254a}.ch.on{background:#13254a;color:#fff;border-color:#13254a}
 .vplay{width:40px;height:40px;border-radius:50%;background:#13254a;color:#e8c770;display:grid;place-items:center;font-size:15px;flex:0 0 40px}.vcomo{margin-top:10px}.vmp4{display:block;width:100%;max-height:68vh;border-radius:16px;background:#f7f2e7;margin-top:10px}
 .vwrap{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin-top:10px}.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vtela{background:linear-gradient(170deg,#13254a,#2c4f86);color:#fff;border-radius:16px;padding:22px 16px;margin-top:10px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center}.vt1{font-size:13px;color:#e8c770;font-weight:700}.vt2{font-size:44px;font-weight:800;margin:6px 0}.vt3{font-size:15px;line-height:1.45}
@@ -996,7 +996,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
   case 'respirar':respirar();break;
  }});
 
-const VERSAO='24/12/2026';
+const VERSAO='25/12/2026 18:00';
 if(/governancaexistencial\.com\.br$|netlify\.app$/.test(location.hostname)){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);const a=document.createElement('link');a.rel='apple-touch-icon';a.href='apple-touch-icon.png';document.head.appendChild(a);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}}
 /* Devocional · textos sugeridos, em aprovação · versículos na Almeida Revista e Corrigida (conferir antes de publicar)
    cada um: t tema, v versículo, r referência, x reflexão (2 frases), o oração, q pergunta para pensar, h para hoje (1 ação) */
@@ -1195,7 +1195,7 @@ function livroMes(){const n=capProx(),R=capReg(),feitos=Object.keys(R).length,fi
 const VID=[{id:'como',pil:'geral',t:'Como o app ajuda você',d:'O método, o livro e o app em 2 minutos',mp4:'midia/video-ge.mp4',poster:'midia/video-ge.jpg',min:2,partes:[]},{id:'davi-trab',pil:'deus',t:'Casa de Davi no trabalho',d:'Ensinamento · esperança para o seu trabalho',mp4:'midia/video-davi.mp4',poster:'midia/video-davi.jpg',min:1,partes:[]},{id:'ex-pausa',pil:'saude',t:'Pausa ativa de 3 minutos',d:'Exemplo · troque pelo seu vídeo',yt:'',partes:[['Respire fundo',30,'Inspire em 4 segundos, solte em 4. Ombros soltos.'],['Gire os ombros',30,'Para trás, devagar, 10 vezes.'],['Pescoço',30,'Incline a cabeça para um lado e para o outro, sem forçar.'],['Alongue os braços',30,'Entrelace os dedos e estique os braços para cima.'],['Água e passos',60,'Levante, beba um copo de água e caminhe um pouco.']],nota:'Movimentos leves. Se sentir dor, pare. Não substitui a orientação de um profissional.'}];
 let vidF='todos';
 function videos(){const el=$('sec-videos');if(!el)return;const ok=LS.get('vidOk',{}),L=VID.filter(v=>v.pil==='geral'||vidF==='todos'||v.pil===vidF);
- el.innerHTML=`<div class="kick"><span>🎬 Vídeos</span><span class="mini">pause e faça</span></div><div class="chips5">${[['todos','Todos']].concat(P.map(p=>[p.k,p.n])).map(x=>`<button class="ch${vidF===x[0]?' on':''}" data-vf="${x[0]}">${x[1]}</button>`).join('')}</div>`+(L.map(v=>{const p=P.find(x=>x.k===v.pil),f=(ok[v.id]||[]).length,seg=v.partes.reduce((a,x)=>a+x[1],0);return `<button class="li" data-vid="${v.id}">${p?ico(v.pil):'<span class="vplay">▶</span>'}<span style="flex:1"><b>${esc(v.t)}</b><small>${p?`${p.n} · ${Math.round(seg/60)} min · ${v.partes.length} exercícios${f?' · '+f+' feitos':''}`:`Vídeo · ${v.min} min${f?' · assistido':''}`}</small><small style="color:#6a521d">${esc(v.d)}</small></span><span style="font-size:20px;color:#c9b88f">›</span></button>`}).join('')+(L.some(v=>v.pil!=='geral')?'':'<p class="mini" style="margin-top:8px">Vídeos deste pilar entram em breve: entrevistas, recomendações e exercícios.</p>'))}
+ el.innerHTML=`<div class="kick"><span>🎬 Vídeos</span><span class="mini">${vidF==='todos'?'toque num pilar para filtrar':'toque de novo para ver todos'}</span></div><div class="chips5">${P.map(p=>[p.k,p.n]).map(x=>`<button class="ch${vidF===x[0]?' on':''}" data-vf="${x[0]}">${x[1]}</button>`).join('')}</div>`+(L.map(v=>{const p=P.find(x=>x.k===v.pil),f=(ok[v.id]||[]).length,seg=v.partes.reduce((a,x)=>a+x[1],0);return `<button class="li" data-vid="${v.id}">${p?ico(v.pil):'<span class="vplay">▶</span>'}<span style="flex:1"><b>${esc(v.t)}</b><small>${v.mp4?`${p?p.n+' · ':''}Vídeo · ${v.min} min${f?' · assistido':''}`:p?`${p.n} · ${Math.round(seg/60)} min · ${v.partes.length} exercícios${f?' · '+f+' feitos':''}`:`Vídeo · ${v.min} min`}</small><small style="color:#6a521d">${esc(v.d)}</small></span><span style="font-size:20px;color:#c9b88f">›</span></button>`}).join('')+(L.some(v=>v.pil!=='geral')?'':'<p class="mini" style="margin-top:8px">Vídeos deste pilar entram em breve: entrevistas, recomendações e exercícios.</p>'))}
 function videoAbrir(id){const v=VID.find(x=>x.id===id);if(!v)return;let at=-1,t=0,tm=null;const ok=new Set((LS.get('vidOk',{})[id])||[]);
  const salva=()=>{const O=LS.get('vidOk',{});O[id]=[...ok];LS.set('vidOk',O)};
  const parar=()=>{clearInterval(tm);tm=null};
@@ -1219,7 +1219,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
  if(d.go2){aba(d.go2);return}
  if(d.dv!=null){const n=+d.dv;if(n===0){devoHoje();return}if(!precisa('Os dias anteriores'))return;const k=dkOf(new Date(hojeD.getTime()-n*864e5));devAbrir(devDe(n),k,'Devocional de '+dBR(k).slice(0,5));return}
  if(d.ser){serAbrir(d.ser);return}
- if(d.vf){vidF=d.vf;videos();return}
+ if(d.vf){vidF=vidF===d.vf?'todos':d.vf;videos();return}
  if(d.vid){videoAbrir(d.vid);return}
  if(d.cf&&t.closest('#sec-inv')){cofre(d.cf);return}
  switch(d.act){
