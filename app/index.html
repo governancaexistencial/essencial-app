@@ -162,7 +162,7 @@ nav button .i{display:block}
 nav button.on{color:#6a521d;font-weight:700}
 .sheet{position:fixed;inset:0;background:rgba(12,24,48,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .sheet.on{display:flex}
-.sheet .box{background:#fff;color:var(--txt);width:100%;max-width:430px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto}
+.sheet .box{background:#fff;color:var(--txt);width:100%;max-width:430px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;max-height:92dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}.sheet .box.vbox{overflow-y:hidden}
 .sheet h3{font-family:Georgia,serif;font-size:22px;margin-bottom:6px}
 .sheet p{font-size:15px;line-height:1.5;color:#444b5c;margin-top:8px}
 .sheet label{display:block;font-size:13px;font-weight:600;color:#6b5a2e;margin:12px 0 5px}
@@ -259,7 +259,7 @@ nav button.on{color:#6a521d;font-weight:700}
 .okb{background:#e6f0e9;color:#2f7a4c;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-top:10px}
 .sheet textarea,.sheet input:not([type=file]){width:100%;box-sizing:border-box;border:1.5px solid #e2d4b3;border-radius:12px;padding:10px;font:15px/1.4 inherit;font-family:inherit;margin-top:6px}
 .fz{background:#fff;border:1px solid #eadfc6;border-radius:20px;padding:16px}.fz-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}.fz-i{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.fz-i span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:#f1ead8;color:#8a7a55;border:2px solid #e6d9b8}.fz-i b{font-size:12px;color:#6b6f7a;font-weight:700}.fz-i.ok span{background:#e8c770;color:#13254a;border-color:#e8c770}.fz-i.on span{background:#13254a;color:#e8c770;border-color:#13254a}.fz-i.on b{color:#13254a}.fz-t{font-size:14px;line-height:1.5;margin-top:12px;color:#3b4a66}.chips5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 10px}.chips5 .ch{padding:9px 2px;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:340px){.chips5{gap:4px}.chips5 .ch{font-size:11.5px}}.ch{flex:0 0 auto;border:1.5px solid #e2d4b3;background:#fff;border-radius:999px;padding:7px 12px;font:700 13px inherit;font-family:inherit;color:#13254a}.ch.on{background:#13254a;color:#fff;border-color:#13254a}
-.vplay{width:40px;height:40px;border-radius:50%;background:#13254a;color:#e8c770;display:grid;place-items:center;font-size:15px;flex:0 0 40px}.vcomo{margin-top:10px}.vmp4{display:block;width:100%;max-height:68vh;border-radius:16px;background:#f7f2e7;margin-top:10px}
+.vplay{width:40px;height:40px;border-radius:50%;background:#13254a;color:#e8c770;display:grid;place-items:center;font-size:15px;flex:0 0 40px}.vcomo{margin-top:10px}.vmp4{display:block;width:100%;max-height:68vh;max-height:calc(100dvh - 290px);border-radius:16px;background:#f7f2e7;margin-top:10px}
 .vwrap{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin-top:10px}.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vtela{background:linear-gradient(170deg,#13254a,#2c4f86);color:#fff;border-radius:16px;padding:22px 16px;margin-top:10px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center}.vt1{font-size:13px;color:#e8c770;font-weight:700}.vt2{font-size:44px;font-weight:800;margin:6px 0}.vt3{font-size:15px;line-height:1.45}
 .b4{border:0;background:#13254a;color:#fff;border-radius:10px;padding:8px 12px;font:700 14px inherit;font-family:inherit;min-width:64px}
@@ -995,8 +995,9 @@ function arte(txt,ref,story){const W=1080,H=story?1920:1350,cv=document.createEl
  mostrarImagem(cv,story?'Story pronto':'Imagem pronta','@governancaexistencial',story?'story-governanca-existencial.png':'palavra-governanca-existencial.png',false)}
 
 /* Janela, tela cheia */
-function abrir(t,b,bind){$('shT').textContent=t;$('shX').style.display='';$('shB').innerHTML=b;$('sheet').classList.add('on');const bx=document.querySelector('#sheet .box');if(bx)bx.scrollTop=0;if(bind)bind()}
-$('shX').onclick=()=>$('sheet').classList.remove('on');$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.currentTarget.classList.remove('on')});
+function pararVid(){document.querySelectorAll('#sheet video').forEach(v=>{try{v.pause()}catch(e){}})}
+function abrir(t,b,bind){pararVid();const bx0=document.querySelector('#sheet .box');if(bx0)bx0.classList.toggle('vbox',b.indexOf('class="vmp4"')>=0);$('shT').textContent=t;$('shX').style.display='';$('shB').innerHTML=b;$('sheet').classList.add('on');const bx=document.querySelector('#sheet .box');if(bx)bx.scrollTop=0;if(bind)bind()}
+$('shX').onclick=()=>$('sheet').classList.remove('on');new MutationObserver(()=>{if(!$('sheet').classList.contains('on'))pararVid()}).observe($('sheet'),{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',()=>{if(document.hidden)pararVid()});window.addEventListener('pagehide',pararVid);$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.currentTarget.classList.remove('on')});
 let fullTxt=null;function cheia(v,r){fullTxt=[v,r];$('fV').textContent='“'+v+'”';$('fR').textContent=r;$('full').classList.add('on')}
 $('fX').onclick=()=>$('full').classList.remove('on');$('fS').onclick=()=>arte(fullTxt[0],fullTxt[1],false);
 
@@ -1037,7 +1038,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
   case 'respirar':respirar();break;
  }});
 
-const VERSAO='25/12/2026 20:00';
+const VERSAO='25/12/2026 19:45';
 if(/governancaexistencial\.com\.br$|netlify\.app$/.test(location.hostname)){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);const a=document.createElement('link');a.rel='apple-touch-icon';a.href='apple-touch-icon.png';document.head.appendChild(a);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}}
 /* Devocional · textos sugeridos, em aprovação · versículos na Almeida Revista e Corrigida (conferir antes de publicar)
    cada um: t tema, v versículo, r referência, x reflexão (2 frases), o oração, q pergunta para pensar, h para hoje (1 ação) */
@@ -1241,7 +1242,7 @@ function videoAbrir(id){const v=VID.find(x=>x.id===id);if(!v)return;let at=-1,t=
  const salva=()=>{const O=LS.get('vidOk',{});O[id]=[...ok];LS.set('vidOk',O)};
  const parar=()=>{clearInterval(tm);tm=null};
  const desenha=()=>{const cur=at>=0?v.partes[at]:null;
-  if(v.mp4){abrir('',`<div class="stk"><h3>${esc(v.t)}</h3><div class="mini">${esc(v.d)}</div></div><video class="vmp4" src="${v.mp4}" poster="${v.poster||''}" controls playsinline preload="metadata"></video><p class="mini" style="margin-top:8px">Sem som. Pode pausar quando quiser.</p>`,()=>{const el=document.querySelector('.vmp4');if(el)el.onended=()=>{const O=LS.get('vidOk',{});O[id]=[0];LS.set('vidOk',O);videos()}});return}
+  if(v.mp4){abrir('',`<div class="stk"><h3>${esc(v.t)}</h3><div class="mini">${esc(v.d)}</div></div><video class="vmp4" src="${v.mp4}" poster="${v.poster||''}" controls playsinline preload="metadata"></video><p class="mini" style="margin-top:8px">Com narração e legenda. Toque no vídeo para pausar.</p>`,()=>{const el=document.querySelector('.vmp4');if(el)el.onended=()=>{const O=LS.get('vidOk',{});O[id]=[0];LS.set('vidOk',O);videos()}});return}
   abrir('',`<div class="stk"><h3>${esc(v.t)}</h3><div class="mini">${esc(v.d)}</div></div>${v.yt?`<div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0" title="${esc(v.t)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`:`<div class="vtela">${cur?`<div class="vt1">${at+1} de ${v.partes.length} · ${esc(cur[0])}</div><div class="vt2" id="vtT">${t}s</div><div class="vt3">${esc(cur[2])}</div>`:`<div class="vt1">Pause e faça</div><div class="vt3">Toque em ▶ num exercício. O tempo conta sozinho; quando terminar, ele fica marcado.</div>`}</div>`}<div style="margin-top:10px">${v.partes.map((x,i)=>`<div class="li" style="cursor:default"><span class="ck" style="${ok.has(i)?'background:#13254a;color:#fff;border-color:#13254a':''}">${ok.has(i)?'✓':i+1}</span><span style="flex:1"><b>${esc(x[0])}</b><small>${x[1]} s · ${esc(x[2])}</small></span><button class="b4" data-vp="${i}">${at===i&&tm?'Pausar':'▶'}</button></div>`).join('')}</div><p class="mini" style="margin-top:8px">${esc(v.nota||'')}</p><p class="mini">${ok.size} de ${v.partes.length} feitos.</p>`,()=>{document.querySelectorAll('[data-vp]').forEach(b=>b.onclick=()=>{const i=+b.dataset.vp;if(at===i&&tm){parar();desenha();return}parar();at=i;t=v.partes[i][1];desenha();tm=setInterval(()=>{if(!$('sheet').classList.contains('on')||!$('vtT')){parar();return}t--;$('vtT').textContent=t+'s';if(t<=0){parar();ok.add(i);salva();aviso('Feito: '+v.partes[i][0]);desenha();videos()}},1000)})})};
  desenha()}
 
