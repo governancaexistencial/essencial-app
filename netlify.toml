@@ -12,3 +12,10 @@
   to = "/gf/"
   status = 301
   force = true
+
+# App da Governança Existencial (pedido do André em 24/12/2026): o domínio app.* abre a pasta /app/.
+[[redirects]]
+  from = "https://app.governancaexistencial.com.br/"
+  to = "/app/"
+  status = 301
+  force = true
