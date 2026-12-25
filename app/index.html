@@ -350,6 +350,7 @@ nav button.on{color:#6a521d;font-weight:700}
 .hr-tag2{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#e8c770;padding:16px 18px 6px}.hd-top+.hd-k{margin-top:18px}.hd-k+.hd-ti{margin-top:8px}
 .hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.hgrid .mt{padding:10px 2px;font-size:15px;min-height:0}.bvc p{margin-bottom:4px}.bvc label{margin-top:14px}.bvc .btn{margin-top:16px}
 .mm-q2{font-size:14px;font-weight:700;opacity:.75;margin-bottom:4px}.mm-lv{margin-top:18px;background:rgba(255,255,255,.75);border-left:4px solid #c9a24e;border-radius:12px;padding:12px 14px;font-family:Georgia,serif;font-size:17px;line-height:1.4;color:#1b2437}.mm-lv b{display:block;font-family:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8a6a1f;margin-bottom:4px}
+.pw-h h2{font-family:Georgia,serif;font-size:26px;color:#1b2437;font-weight:400}.pw-h p{font-size:14.5px;color:#5b6170;line-height:1.45}.pw-c{background:#fff;border:1px solid #eee3cb;border-radius:18px;padding:16px;margin-top:12px}.pw-k{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.07em;color:#8a6a1f}.pw-sh{background:none;border:0;padding:4px;flex:0 0 auto;cursor:pointer}.pw-q{font-family:Georgia,serif;font-size:19px;line-height:1.45;color:#1b2437;margin:8px 0 4px}.pw-r{font-size:12px;color:#7d6a3e}.pw-s{background:#fbf6ea;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14.5px;line-height:1.5;color:#3d4352}.pw-s>b{display:block;font-size:11px;letter-spacing:.07em;color:#6a521d;margin-bottom:4px}.pw-s strong{color:#1b2437}.pw-l{background:#f4f1ea}.pw-a{display:block;margin-top:8px;background:none;border:0;padding:0;font-weight:700;font-size:14px;font-family:inherit;color:#13254a;cursor:pointer;text-align:left}.pw-dv{margin-top:14px;background:#fff;border:1px solid #eee3cb;border-radius:16px}.pw-at{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:#fff;border:1px solid #eee3cb;border-radius:18px;padding:14px 16px;margin-top:12px;font-family:inherit;cursor:pointer}.pw-aq{font-family:Georgia,serif;font-size:17px;line-height:1.45;color:#1b2437}.pw-ar{font-size:12px;color:#7d6a3e}.pw-go{font-weight:700;font-size:14px;color:#13254a;margin-top:2px}.pw-bk{background:none;border:0;font-weight:700;font-size:14px;font-family:inherit;color:#13254a;padding:0;margin-top:8px;cursor:pointer}.pw-it{background:#fff;border:1px solid #eee3cb;border-radius:18px;padding:14px 16px;margin-top:6px}.pw-it>span{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.07em;color:#8a4a24}.pw-it b{display:block;font-family:Georgia,serif;font-weight:400;font-size:20px;color:#1b2437;margin-top:6px}.pw-it p{font-size:14px;color:#5b6170;margin-top:4px;line-height:1.45}.sm-l{cursor:default}
 </style>
 </head>
 <body>
@@ -368,7 +369,7 @@ nav button.on{color:#6a521d;font-weight:700}
   </section>
 
   <div class="cards">
-    <div class="ttl" data-tab="devo">Devocional</div><div class="ttl" data-tab="jornada">Sua jornada</div><div class="ttl" data-tab="livro">O livro</div><div class="ttl" data-tab="invest">Investir</div>
+    <div class="ttl" data-tab="devo">Devocional</div><div class="ttl" data-tab="jornada">Sua jornada</div><div class="ttl" data-tab="livro">O livro</div><div class="ttl" data-tab="invest">Prosperidade</div><div class="ttl" data-tab="palavra">Palavra e livro</div>
     <div id="sec-home" data-tab="hoje" style="order:0"></div>
     <button class="respb" data-act="respirar" data-tab="nenhuma" style="order:3">Pausa para respirar · 1 minuto</button>
     <div class="card claro" id="sec-stats" data-tab="nenhuma" style="order:1;padding:10px"></div>
@@ -379,7 +380,8 @@ nav button.on{color:#6a521d;font-weight:700}
     <div class="card claro" id="sec-invH" data-tab="nenhuma"></div>
     <div class="card claro" id="sec-inicio" data-tab="nenhuma" style="display:none;order:60"></div>
     <div class="card claro" id="sec-des" data-tab="nenhuma" style="order:8"></div>
-    <div class="card claro" id="sec-videos" data-tab="jornada" style="order:5"></div>
+    <div id="sec-pl" data-tab="palavra" style="order:1"></div>
+    <div class="card claro" id="sec-videos" data-tab="palavra" style="order:3"></div>
     <div id="sec-semana" data-tab="jornada" style="order:0"></div>
 
     <div class="card" id="sec-palavra" data-tab="nenhuma" style="display:none">
@@ -455,6 +457,7 @@ nav button.on{color:#6a521d;font-weight:700}
       <div id="leituras"></div><div class="mini" style="margin:14px 0 4px;font-weight:700;color:#6a521d">Frases para compartilhar</div><div id="trechos"></div>
     </div>
 
+    <div id="sec-invTop" data-tab="invest" style="order:0"></div>
     <div class="card claro" id="sec-inv" data-tab="invest" style="order:1"></div>
     <div class="card claro" id="sec-din" data-tab="nenhuma" style="display:none">
       <div class="kick"><span>🎯 Dinâmicas</span><span class="mini">para fazer juntos</span></div>
@@ -477,10 +480,11 @@ nav button.on{color:#6a521d;font-weight:700}
 
 <nav id="nav">
   <button class="on" data-go="hoje"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Início</span></button>
+  <button data-go="palavra"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Palavra</span></button>
   <button data-go="devo" style="display:none"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg><span>Devocional</span></button>
   <button data-go="jornada"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Jornada</span></button>
   <button data-go="livro"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Livro</span></button>
-  <button data-go="invest"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.8-1.5-1.2-2.8-1.2-1.7 0-2.8.8-2.8 2s1.1 1.7 2.8 2 2.8.9 2.8 2.1-1.2 2-2.8 2c-1.4 0-2.4-.5-2.9-1.3M12 6.5v11"/></svg><span>Investir</span></button>
+
 </nav>
 
 <div class="flow" id="flow"></div>
@@ -711,20 +715,35 @@ function home(){const el=$('sec-home');if(!el)return;const h=new Date().getHours
  <div class="hd-k"><span>SEUS 4 PILARES HOJE</span><span>${feitos} de 4 hoje</span></div>${pil}
  <div class="hr"><span class="hr-tag2">MOMENTO GUIADO · OS 4 PILARES</span><div class="hr-bd"><b>${feitos>=4?'Você viveu os 4 pilares hoje':pend&&feitos?'Continue: '+pend.n:'Deus, Saúde, Família e Trabalho'}</b><small>${feitos>=4?'Pra frente e pra cima! Amanhã tem mais.':'Livro, palavra, pausa e uma ação em cada pilar'}</small><span class="hr-bar"><i style="width:${feitos*25}%"></i></span><div class="hr-b2"><button class="hr-go" id="hmGo">${feitos>=4?'Rever':'▶ '+(feitos?'Continuar':'Começar')}</button><button class="hr-go2" data-act="respirar">Pausa · 1 min</button></div></div></div>
  ${vid?`<button class="hd-vid" data-vid="como"><span class="vplay">▶</span><span><small>COMECE POR AQUI · VÍDEO · 1 MIN</small><b>Como o app ajuda você</b></span></button>`:''}
-<div class="hd-k"><span>PRINCÍPIO DE HOJE</span></div><div class="hd-ti"><span>${esc(fr)}</span><button class="hd-sh" id="hmFr" aria-label="Compartilhar">${'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8a6a1f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>'}</button></div>
+${plAtalho()}
 <div class="hd-wkb"><div class="hd-wk">${W.map(d=>`<span class="hd-d${d.on?' on':''}${d.f>=4?' chk':''}${d.hoje?' hj':''}${d.fut?' fut':''}">${d.f>=4?'✓':d.l}</span>`).join('')}</div>
  <button class="hd-wkl" data-go="jornada">${seq?`${seq} ${seq===1?'dia seguido':'dias seguidos'} · ver a jornada ›`:'Um pouco a cada dia · ver a jornada ›'}</button></div>
    <div class="hd-k">HOJE NO LIVRO</div>
  <div class="hd-bk"><div class="hd-bh"><span>📖 Capítulo ${prox} de ${CAPS.length} · ${esc(cp.parte)}</span></div><b class="hd-bt">${esc(cp.t)}</b><p>${esc(cp.e)}</p><div class="hd-b2"><button class="hd-bb" data-cap="${prox}">Ler</button><button class="hd-bb cl" data-go="livro">Ver o livro</button></div></div>
- <button class="hd-dv" data-act="devo"><span class="ic">🙏</span><span class="tx"><b>Devocional · ${esc(dv.t)}</b><small>${esc(dv.r)} · ARC${okDv?' · ✓ feito':''}</small></span></button>
  <div class="hd-k">PARA VOCÊ CRESCER</div>
  <div id="hmDg">${diagCard()}</div><div id="hmPr">${prCard()}</div>`;
  if($('hmPr0'))$('hmPr0').onclick=()=>meusPrincipios();if($('hmPrE'))$('hmPrE').onclick=()=>meusPrincipios();
  el.querySelectorAll('[data-pv2]').forEach(b=>b.onclick=()=>{const V=LS.get('prv_'+dk,{}),i=b.dataset.pv2;V[i]=!V[i];LS.set('prv_'+dk,V);home()});
- $('hmFr').onclick=()=>arte(fr,'Governança Existencial · Princípios de alta performance',false);
  $('hmGo').onclick=()=>{const p=P.find(x=>(momP()[x.k]||0)<4)||P[0];momento(p.k)};
  el.querySelectorAll('[data-ck]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.ck,i=acI(k),Mo=momP(),on=(Mo[k]||0)>=4,F=LS.get('acoes_'+dk,[]);if(!on){if(i>=0&&!F.includes(i))marcarAcao(i);Mo[k]=4}else{if(i>=0&&F.includes(i))marcarAcao(i);Mo[k]=Math.min(Mo[k]||0,3)}LS.set('mom_'+dk,Mo);home();if(!on&&P.every(p=>(momP()[p.k]||0)>=4))aviso('Você viveu os 4 pilares hoje. Pra frente e pra cima!')});
  el.querySelectorAll('[data-mom]').forEach(b=>{b.onclick=()=>momento(b.dataset.mom);b.onkeydown=e=>{if(e.key==='Enter')momento(b.dataset.mom)}})}
+
+
+/* Palavra e livro: mensagens para ler em sequência, cada uma com o que significa e a ligação com o livro */
+let plN=3;
+function plItens(){const ini=LS.get('deusIni',dk),n=Math.max(0,Math.round((new Date(dk+'T12:00:00')-new Date(ini+'T12:00:00'))/864e5)),i0=((n%30)+30)%30,dias=Math.min(n,29);
+ const D=[];for(let k=0;k<=dias;k++){const i=((i0-k)%30+30)%30;D.push(Object.assign({tipo:'d',k,n:i+1},DEUS30[i]))}
+ const st=((DIA%12)+12)%12,C=CAPS.map((c,j)=>CAPS[(st+j)%12]).map(c=>Object.assign({tipo:'c'},c));
+ const out=[];let a=0,b=0;while(a<D.length||b<C.length){if(a<D.length)out.push(D[a++]);for(let j=0;j<2&&b<C.length;j++)out.push(C[b++])}return out}
+const SHR='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8a6a1f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+function plCard(x,j){if(x.tipo==='d'){const c=CAPS.find(z=>z.fr===x.lv);return `<div class="pw-c"><div class="pw-k"><span>${x.k===0?'PALAVRA DE HOJE':'PALAVRA'} · CASA DE DAVI · DIA ${x.n}</span><button class="pw-sh" data-pls="${j}" aria-label="Compartilhar">${SHR}</button></div><p class="pw-q">“${esc(x.v)}”</p><div class="pw-r">${esc(x.r)} · Almeida Revista e Corrigida</div><div class="pw-s"><b>O QUE ISSO SIGNIFICA</b><strong>${esc(x.t)}.</strong> ${esc(x.h)}</div><div class="pw-s pw-l"><b>O LIVRO RECOMENDA</b>“${esc(x.lv)}”${c?`<button class="pw-a" data-cap="${c.n}">Capítulo ${c.n} · ${esc(c.t)} ›</button>`:''}</div></div>`}
+ const lib=capLib(x.n);return `<div class="pw-c"><div class="pw-k"><span>DO LIVRO · CAPÍTULO ${x.n} · ${esc(x.parte).toUpperCase()}</span><button class="pw-sh" data-pls="${j}" aria-label="Compartilhar">${SHR}</button></div><p class="pw-q">“${esc(x.fr)}”</p><div class="pw-r">Governança Existencial · Princípios de alta performance</div><div class="pw-s"><b>O QUE ISSO SIGNIFICA</b>${esc(x.e)}</div><div class="pw-s pw-l"><b>PARA PRATICAR</b>${esc(x.p)}<button class="pw-a" ${lib?`data-cap="${x.n}"`:'data-go="livro"'}>${lib?'Ler o capítulo '+x.n:'Capítulo '+x.n+' · abre na sua leitura'} ›</button></div></div>`}
+function plFeed(){const el=$('sec-pl');if(!el)return;const L=plItens(),V=L.slice(0,plN);
+ el.innerHTML=`<div class="pw-h"><p>Um versículo e uma frase do livro, com o que significam. Leia no seu ritmo.</p></div>${V.map(plCard).join('')}${plN<L.length?`<button class="btn claro" id="plMais" style="margin-top:12px">Mais mensagens (${L.length-plN})</button>`:'<p class="mini" style="text-align:center;margin-top:12px">Você leu todas as mensagens de hoje. Amanhã tem mais.</p>'}<button class="li pw-dv" data-act="devo"><span class="ic">🙏</span><span style="flex:1"><b>Devocional completo</b><small>Séries, dias anteriores e versículos salvos</small></span><span style="color:#c9b88f;font-size:20px">›</span></button>`;
+ if($('plMais'))$('plMais').onclick=()=>{plN+=3;plFeed()};
+ el.querySelectorAll('[data-pls]').forEach(b=>b.onclick=e=>{e.stopPropagation();const x=V[+b.dataset.pls];if(x.tipo==='d')arte(x.v,x.r+' · Almeida Revista e Corrigida',false);else arte(x.fr,'Governança Existencial · Princípios de alta performance',false)})}
+function plAtalho(){const d=deusDia();return `<button class="pw-at" data-go="palavra"><span class="pw-k" style="margin:0"><span>PALAVRA E LIVRO · PARA LER HOJE</span></span><span class="pw-aq">“${esc(d.v.length>110?d.v.slice(0,108).replace(/\s\S*$/,'')+'…':d.v)}”</span><span class="pw-ar">${esc(d.r)} · ARC</span><span class="pw-go">Ler as mensagens de hoje ›</span></button>`}
+function invTop(){const el=$('sec-invTop');if(!el)return;el.innerHTML=`<div class="pw-it"><span>${pSvg('trabalho',20,'#8a4a24',2)} TRABALHO · PROSPERIDADE</span><b>Fidelidade no pequeno</b><p>Guardar um pouco por vez também é fruto do trabalho. Cada quadrinho pintado conta o pilar Trabalho do dia.</p><button class="pw-bk" data-go="jornada">‹ Voltar à Jornada</button></div>`}
 
 /* PDF de 1 página A4 a partir de um canvas (imagem JPEG), feito no celular, sem biblioteca */
 function pdfDeCanvas(cv){const d=atob(cv.toDataURL('image/jpeg',0.92).split(',')[1]),img=new Uint8Array(d.length);for(let i=0;i<d.length;i++)img[i]=d.charCodeAt(i);
@@ -767,10 +786,11 @@ function faseHtml(){const H=LS.get('diagHist',[]),f=H.length?LS.get('fase','Fund
 function semana(){const el=$('sec-semana');if(!el)return;const ds=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}
  const cont=k=>ds.filter(d=>((LS.get('mom_'+d,{})||{})[k]||0)>=4).length,tot=P.reduce((s,p)=>s+cont(p.k),0),pct=Math.round(tot/28*100),r=34,c=2*Math.PI*r;
  const tt=pct>=85?'Semana completa':pct>=50?'Ritmo firme':'Constância em construção';
- if(!tot){el.innerHTML=faseHtml()+evolHtml()+`<div class="hm-dg sm-vz" style="margin-top:12px"><div class="kick" style="margin:0"><span>🔥 Sua constância</span></div><p style="font-size:15px;margin-top:6px">Ela aparece aqui depois do seu primeiro momento. Um pilar por vez, todo dia.</p><button class="btn ouro" data-mom="${P.find(p=>!((LS.get('mom_'+dk,{})||{})[p.k]>=4)).k||'deus'}">Fazer o primeiro momento</button></div>`;el.querySelectorAll('[data-mom]').forEach(b=>b.onclick=()=>momento(b.dataset.mom));return}
+ if(!tot){el.innerHTML=faseHtml()+evolHtml()+`<div class="hm-dg sm-vz" style="margin-top:12px"><div class="kick" style="margin:0"><span>🔥 Sua constância</span></div><p style="font-size:15px;margin-top:6px">Ela aparece aqui depois do seu primeiro momento. Um pilar por vez, todo dia.</p><button class="btn ouro" data-mom="${P.find(p=>!((LS.get('mom_'+dk,{})||{})[p.k]>=4)).k||'deus'}">Fazer o primeiro momento</button></div>`+prospHtml();el.querySelectorAll('[data-mom]').forEach(b=>b.onclick=()=>momento(b.dataset.mom));return}
  el.innerHTML=faseHtml()+evolHtml()+`<div class="sm-top" style="margin-top:12px"><svg viewBox="0 0 84 84" width="92" height="92"><circle cx="42" cy="42" r="${r}" fill="none" stroke="#efe8d8" stroke-width="8"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="#3f8a5c" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*pct/100} ${c}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#1b2437">${pct}%</text></svg><div><b>${tt}</b><p>${tot} de 28 momentos nos últimos 7 dias. Um pilar por vez, todo dia.</p></div></div>
- ${P.map(p=>{const n=cont(p.k),[bg]=PIL_TINT[p.k];return `<button class="sm-l" data-mom="${p.k}"><span class="pi" style="background:${bg}">${pSvg(p.k,22,p.t,2)}</span><span class="tx"><b>${p.n}</b><small>${n} de 7 dias esta semana</small></span><span class="pc2" style="color:${p.t}">${Math.round(n/7*100)}%</span><span class="pr"><i style="width:${n/7*100}%;background:${p.c}"></i></span></button>`}).join('')}`;
+ ${P.map(p=>{const n=cont(p.k),[bg]=PIL_TINT[p.k];return `<div class="sm-l"><span class="pi" style="background:${bg}">${pSvg(p.k,22,p.t,2)}</span><span class="tx"><b>${p.n}</b><small>${n} de 7 dias esta semana</small></span><span class="pc2" style="color:${p.t}">${Math.round(n/7*100)}%</span><span class="pr"><i style="width:${n/7*100}%;background:${p.c}"></i></span></div>`}).join('')}`+prospHtml();
  el.querySelectorAll('[data-mom]').forEach(b=>b.onclick=()=>momento(b.dataset.mom))}
+function prospHtml(){const R=resumoInv(),n=cofres().length;return `<div class="hm-dg pp-c" style="margin-top:12px"><div class="kick" style="margin:0"><span>${pSvg('trabalho',18,'#8a4a24',2)} Trabalho · Prosperidade</span></div><p style="font-size:15px;margin-top:6px"><b>Fidelidade no pequeno.</b> Guardar um pouco por vez também é fruto do trabalho. Dinheiro não é pilar: é consequência.</p><p class="mini" style="margin-top:4px">${n?'Desafio Investir: '+brl(R.tot)+' guardado'+(n>1?' em '+n+' desafios':''):'Crie um desafio e pinte um quadrinho a cada valor guardado.'}</p><button class="btn ouro" data-go="invest" style="margin-top:10px">${n?'Abrir o Desafio Investir':'Criar um desafio'}</button></div>`}
 function evolHtml(){const H=LS.get('diagHist',[]);if(!H.length)return `<div class="hm-dg" style="margin-top:12px"><div class="kick" style="margin:0"><span>📈 Evolução das suas notas</span></div><p style="font-size:14px;margin-top:6px">Faça o diagnóstico completo agora e refaça a cada 30 dias. Aqui você vai ver cada pilar subindo.</p><button class="btn ouro" data-act="teste">Fazer o diagnóstico · 4 minutos</button></div>`;
  const a=H[0],b=H[H.length-1];return `<div class="hm-dg" style="margin-top:12px"><div class="kick" style="margin:0"><span>📈 Evolução das suas notas</span><button class="lk" data-act="evolucao" style="color:#6a521d">Histórico ›</button></div>${P.map(p=>{const x=a.n[p.k],y=b.n[p.k],d=y-x;return `<div class="ev-r"><span class="ev-l">${p.n}</span><span class="ev-b"><i style="width:${x}%;background:${p.c};opacity:.35"></i><i style="width:${y}%;background:${p.c}"></i></span><span class="ev-v">${H.length>1?x+' → ':''}<b>${y}</b>${H.length>1?` <em class="${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${d}</em>`:''}</span></div>`}).join('')}<div class="mini" style="margin-top:8px">${H.length>1?'Do 1º diagnóstico ('+dtBR(a)+') ao último ('+dtBR(b)+'). Barra clara = antes.':'Primeiro diagnóstico em '+dtBR(b)+'. Refaça em 30 dias para comparar.'}</div><div class="row2" style="margin-top:10px"><button class="btn claro" data-act="teste" style="margin:0">Refazer</button><button class="btn claro" data-act="diagpdf" style="margin:0">📄 Baixar PDF</button></div></div>`}
 function momento(k,ini){const p=P.find(x=>x.k===k),L=PIL_DIA[k],dd=k==='deus'?deusDia():null,it=dd?[dd.t,dd.h,dd.r]:L[((DIA%L.length)+L.length)%L.length],vs=dd?dd.v:(PIL_VERS[it[2]]||''),ai=A.findIndex(a=>a[0]===k),Q=PIL_Q[k],q=dd?dd.o:Q[((DIA%Q.length)+Q.length)%Q.length],[bg]=PIL_TINT[k],el=$('mom'),fr=dd?dd.lv:it[0];
@@ -784,7 +804,7 @@ function momento(k,ini){const p=P.find(x=>x.k===k),L=PIL_DIA[k],dd=k==='deus'?de
   <section><div class="mm-k" style="color:${p.t}">PALAVRA</div><h2 class="mm-v">“${esc(vs)}”</h2><div class="mm-as">${esc(it[2])} · Almeida Revista e Corrigida</div><button class="btn claro" id="mmV" style="margin-top:22px;background:#fff">Compartilhar este versículo</button></section>
   <section><div class="mm-k" style="color:${p.t}">${dd?'RESPIRE E ORE':'RESPIRE E PENSE'}</div><div class="mm-br" style="border-color:${p.c}"><span id="mmBt">Inspire</span></div><p class="mm-q"${dd?' style="font-style:italic"':''}>${esc(q)}</p></section>
   <section><div class="mm-k" style="color:${p.t}">UMA AÇÃO PARA HOJE</div><div id="mmAw">${acaoHtml()}</div>
-   <button class="btn claro" id="mmS" style="background:#fff;margin-top:14px">Compartilhar a frase</button>${k==='deus'?'<button class="btn claro" id="mmD" style="background:#fff">Ler o devocional de hoje</button>':''}
+   <button class="btn claro" id="mmS" style="background:#fff;margin-top:14px">Compartilhar a frase</button>${k==='deus'?'<button class="btn claro" id="mmD" style="background:#fff">Ler o devocional de hoje</button>':''}${k==='trabalho'?'<button class="btn claro" id="mmI" style="background:#fff">Prosperidade · Desafio Investir</button>':''}
    <button class="btn ouro" id="mmP">Próximo pilar: ${prox.n} ›</button></section>
  </div><button class="btn ouro mm-nx" id="mmN">Continuar ›</button>`;
  el.classList.add('on');document.body.style.overflow='hidden';
@@ -793,7 +813,7 @@ function momento(k,ini){const p=P.find(x=>x.k===k),L=PIL_DIA[k],dd=k==='deus'?de
  let bt=null;const resp=()=>{if(bt)return;let n=0;const lb=$('mmBt');bt=setInterval(()=>{n++;if(!lb.isConnected){clearInterval(bt);return}lb.textContent=n>=6?'Pronto':n%2?'Solte':'Inspire';if(n>=6)clearInterval(bt)},4000)};
  let tm=null;sl.onscroll=()=>{clearTimeout(tm);tm=setTimeout(upd,80)};
  const fecha=()=>{el.classList.remove('on');document.body.style.overflow='';clearInterval(bt);tudo()};
- $('mmX').onclick=fecha;
+ $('mmX').onclick=fecha;if($('mmI'))$('mmI').onclick=()=>{fecha();aba('invest');investir()};
  $('mmN').onclick=()=>{sl.scrollTo({left:(pag()+1)*sl.clientWidth,behavior:'smooth'});setTimeout(upd,450)};
  $('mmV').onclick=()=>arte(vs,it[2]+' · Almeida Revista e Corrigida',false);
  $('mmS').onclick=()=>arte(fr,'Governança Existencial · Princípios de alta performance',false);
@@ -906,7 +926,7 @@ function trilha(){const okc=LS.get('capOk',[]),fase=LS.get('fase','Construção'
   const ok=okc.includes(c.n),ag=prox&&prox.n===c.n;h+=`<button class="tcap${ok?' ok':''}${ag?' ag':''}" data-cap="${c.n}"><span class="no">${ok?'✓':c.n}</span><span><b>${c.t}</b><small>Ferramenta: ${c.f}${ag?' · comece por aqui':''}</small></span><span style="color:#c9b88f;font-size:20px">›</span></button>`});
  $('trilha').innerHTML=h;$('tProg').textContent=okc.length+' de 12';$('tBar').style.width=(100*okc.length/12)+'%'}
 /* cap(): ver livro_videos */
-function aba(t,fica){t={pilares:'jornada',din:'invest',ler:'devo'}[t]||t;abaAt=t;document.body.classList.add('home');document.querySelectorAll('[data-tab]').forEach(e=>{e.style.display=e.dataset.tab===t&&e.dataset.int!=='fora'?'':'none'});if(t==='hoje')inicio();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));try{sessionStorage.setItem('ge_aba',t)}catch(e){}if(!fica)window.scrollTo(0,0);if(t==='pilares'){acoes()}}
+function aba(t,fica){t={pilares:'jornada',din:'invest',ler:'devo'}[t]||t;abaAt=t;document.body.classList.add('home');document.querySelectorAll('[data-tab]').forEach(e=>{e.style.display=e.dataset.tab===t&&e.dataset.int!=='fora'?'':'none'});if(t==='hoje')inicio();if(t==='palavra'){if(!fica)plN=3;plFeed()}if(t==='invest')invTop();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));try{sessionStorage.setItem('ge_aba',t)}catch(e){}if(!fica)window.scrollTo(0,0);if(t==='pilares'){acoes()}}
 function respirar(){abrir('Respire comigo','<div class="respira" id="rb"></div><p style="text-align:center" id="rt">Inspire…</p>',()=>{let n=0;const b=$('rb'),tx=$('rt');const ciclo=()=>{if(!$('rb'))return;const f=n%2===0;b.style.transform=f?'scale(1)':'scale(.6)';tx.textContent=f?'Inspire… 4 segundos':'Solte o ar devagar… 4 segundos';n++;if(n<16)setTimeout(ciclo,4000);else tx.textContent='Muito bem. Volte quando precisar.'};setTimeout(ciclo,100)});}
 function saudar(){const h=new Date().getHours(),n=LS.get('nome','');$('ola').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+(n?', '+n:'')}
 const HORAS=['05:00','06:30','07:00','08:00','12:30','21:00'],hTx=h=>h.replace(':00','h').replace(':','h');
@@ -951,7 +971,7 @@ function cofreNovo(id){const ed=id?cofreDe(id):null;let meta=ed?ed.meta:10000,t=
    const c={id:'c'+Date.now(),obj,meta,t,v:valores(meta,nAuto(meta),t),on:[],h:[],criado:dk};salvaCofre(c);tudoV2();cofre(c.id)}})}
 function cofre(id){const c=cofreDe(id);if(!c){cofreLista();return}const g=c.on.reduce((a,i)=>a+c.v[i],0);const keep=window.__cfAb===id&&window.__cfY!=null?window.__cfY:0;window.__cfAb=id;window.__cfY=null;
  abrir('',`<div class="stk"><h3>🪙 ${esc(c.obj)}</h3><div class="prog"><span>Investido <b style="color:var(--txt)">${brl(g)}</b> de ${brl(c.meta)}</span><span>${c.on.length} de ${c.v.length}</span></div><div class="bar"><i style="width:${100*g/c.meta}%"></i></div></div><p class="mini" style="margin-top:8px">Toque no quadrinho quando investir aquele valor. Não precisa ser em ordem.</p><div class="cofre" id="cg">${c.v.map((x,i)=>`<button class="q2${c.on.includes(i)?' on':''}" data-q="${i}">${x.toLocaleString('pt-BR')}</button>`).join('')}</div><div class="row3" style="grid-template-columns:1fr 1fr"><button class="btn claro" id="cP" style="margin:0">📄 Baixar em PDF</button><button class="btn claro" id="cE" style="margin:0">📤 Enviar a folha</button><button class="btn claro" id="cEd" style="margin:0">✎ Editar</button><button class="btn claro" id="cX" style="margin:0;color:#b5683a">Excluir</button></div><div class="mini" style="margin-top:14px;font-weight:700;color:#6a521d">Histórico · dia e hora de cada toque</div><div class="hist">${(c.h||[]).length?(c.h||[]).map((x,k)=>`<div class="li" style="cursor:default"><span style="flex:1"><b>${x.on?'+ ':'− '}${brl(x.v)}${x.on?'':' (desmarcado)'}</b><small>${dtHr(x.em)}</small></span>${k===(c.h||[]).findIndex(y=>y.i===x.i)?`<button class="lk" data-hx="${k}" style="color:${c.on.includes(x.i)?'#a4552d':'#6a521d'};font-weight:700">${c.on.includes(x.i)?'desfazer':'marcar de novo'}</button>`:''}</div>`).join(''):'<p class="mini">Cada toque num quadrinho fica guardado aqui, com dia e hora.</p>'}</div><button class="btn claro" id="cL">‹ Todos os desafios</button>`,()=>{
-  $('cg').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;window.__cfY=document.querySelector('#sheet .box').scrollTop;const i=+b.dataset.q,cc=cofreDe(id),on=!cc.on.includes(i);cofreMarca(cc,i,on);if(on&&cc.on.length===cc.v.length)setTimeout(()=>abrir('Desafio concluído! 🎉','<p>Você investiu '+brl(cc.meta)+'. Pra frente e pra cima!</p>'),200);salvaCofre(cc);tudoV2();cofre(id)};
+  $('cg').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;window.__cfY=document.querySelector('#sheet .box').scrollTop;const i=+b.dataset.q,cc=cofreDe(id),on=!cc.on.includes(i);cofreMarca(cc,i,on);if(on)trabPorCofre();if(on&&cc.on.length===cc.v.length)setTimeout(()=>abrir('Desafio concluído! 🎉','<p>Você investiu '+brl(cc.meta)+'. Pra frente e pra cima!</p>'),200);salvaCofre(cc);tudoV2();cofre(id)};
   document.querySelectorAll('[data-hx]').forEach(b=>b.onclick=()=>{window.__cfY=document.querySelector('#sheet .box').scrollTop;const cc=cofreDe(id),x=(cc.h||[])[+b.dataset.hx];if(!x)return;const on=!cc.on.includes(x.i);perguntar(on?'Marcar de novo?':'Desfazer esta marcação?',brl(x.v)+(on?' volta a contar como investido.':' deixa de contar como investido.'),on?'Sim, marcar':'Sim, desfazer',()=>{cofreMarca(cc,x.i,on);salvaCofre(cc);tudoV2();cofre(id)},()=>cofre(id))});
   $('cP').onclick=()=>{if(precisa('A folha A4')){const c=cofreDe(id);baixarPdf(folhaCanvas(c),'desafio-investir-'+(c.obj||'meta').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.pdf')}};$('cE').onclick=()=>{if(precisa('Enviar a folha'))enviarFolha(id)};$('cEd').onclick=()=>cofreNovo(id);$('cL').onclick=cofreLista;
   $('cX').onclick=()=>perguntar('Excluir o desafio?','“'+c.obj+'” some deste celular.','Sim, excluir',()=>{LS.set('cofres',cofres().filter(x=>x.id!==id));fin();tudoV2();cofreLista()},()=>cofre(id));const bx=document.querySelector('#sheet .box');if(bx)bx.scrollTop=keep})}
@@ -1038,7 +1058,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
   case 'respirar':respirar();break;
  }});
 
-const VERSAO='25/12/2026 19:59';
+const VERSAO='25/12/2026 20:20';
 if(/governancaexistencial\.com\.br$|netlify\.app$/.test(location.hostname)){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);const a=document.createElement('link');a.rel='apple-touch-icon';a.href='apple-touch-icon.png';document.head.appendChild(a);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}}
 /* Devocional · textos sugeridos, em aprovação · versículos na Almeida Revista e Corrigida (conferir antes de publicar)
    cada um: t tema, v versículo, r referência, x reflexão (2 frases), o oração, q pergunta para pensar, h para hoje (1 ação) */
@@ -1182,6 +1202,7 @@ function serAbrir(id){const s=SER.find(x=>x.id===id),S=LS.get('serie',{}),n=Math
 
 /* ---------- investir: até 10 desafios, resumo e histórico ---------- */
 const MAX_COFRES=10;
+function trabPorCofre(){const Mo=momP();if((Mo.trabalho||0)>=4)return;Mo.trabalho=4;LS.set('mom_'+dk,Mo);aviso('Guardou! O pilar Trabalho conta como feito hoje.')}
 function cofreMarca(c,i,on){c.h=c.h||[];c.h.unshift({i,v:c.v[i],on,em:agora()});const j=c.on.indexOf(i);if(on&&j<0)c.on.push(i);if(!on&&j>=0)c.on.splice(j,1)}
 function totalCofre(c){return c.on.reduce((a,i)=>a+c.v[i],0)}
 function resumoInv(){const L=cofres();const tot=L.reduce((a,c)=>a+totalCofre(c),0),meta=L.reduce((a,c)=>a+c.meta,0);
