@@ -285,7 +285,7 @@ nav button.on{color:#6a521d;font-weight:700}
   </section>
 
   <div class="cards">
-    <div class="ttl" data-tab="devo">Devocional</div><div class="ttl" data-tab="jornada">Pilares e jornada</div><div class="ttl" data-tab="livro">O livro</div><div class="ttl" data-tab="invest">Investir</div>
+    <div class="ttl" data-tab="devo">Devocional</div><div class="ttl" data-tab="jornada">Jornada · os 4 pilares</div><div class="ttl" data-tab="livro">O livro</div><div class="ttl" data-tab="invest">Investir</div>
     <div class="card claro" id="sec-stats" data-tab="hoje" style="order:1;padding:10px"></div>
     <div id="sec-assin" data-tab="hoje" style="order:2"></div>
     <div class="card" id="sec-devoH" data-tab="hoje"></div>
@@ -293,7 +293,7 @@ nav button.on{color:#6a521d;font-weight:700}
     <div class="card claro" id="sec-livroH" data-tab="hoje"></div>
     <div class="card claro" id="sec-invH" data-tab="hoje"></div>
     <div class="card claro" id="sec-inicio" data-tab="hoje" style="display:none;order:60"></div>
-    <div class="card claro" id="sec-des" data-tab="jornada" style="order:8"></div>
+    <div class="card claro" id="sec-des" data-tab="nenhuma" style="order:8"></div>
     <div class="card claro" id="sec-videos" data-tab="jornada" style="order:5"></div>
 
     <div class="card" id="sec-palavra" data-tab="nenhuma" style="display:none">
@@ -303,7 +303,7 @@ nav button.on{color:#6a521d;font-weight:700}
       <div class="row3"><button class="b2" data-act="full">Tela cheia</button><button class="b2" data-act="share">Compartilhar</button><button class="b2" data-act="story">Story</button></div>
     </div>
 
-    <div class="card claro" id="sec-acoes" data-tab="jornada" style="order:3">
+    <div class="card claro" id="sec-acoes" data-tab="nenhuma" style="order:3">
       <div class="kick"><span>✓ Ações de hoje · mudam todo dia</span><span id="ptsDia" class="mini"></span></div>
       <div class="sem7" id="sem7"></div>
       <div class="mini" id="ptsTxt" style="margin-top:8px"></div>
@@ -312,12 +312,14 @@ nav button.on{color:#6a521d;font-weight:700}
     </div>
 
     <div class="card claro" id="sec-pilares" data-tab="jornada" style="order:1">
-      <div class="kick"><span>◎ Seu diagnóstico</span><span class="mini" id="testeData"></span></div>
+      <div class="kick"><span>◎ Seus 4 pilares</span><span class="mini" id="testeData"></span></div>
+      <p class="mini" style="margin:-2px 0 10px">Toque em um pilar para ler hoje.</p>
       <div class="grid2" id="gauges"></div>
-      <button class="btn ouro" data-act="teste">Refazer o diagnóstico dos 4 pilares</button>
+      <p style="font-size:14px;margin-top:10px;color:#444b5c" id="pilSug"></p>
+      <button class="btn claro" data-act="teste" id="pilBt">Refazer o diagnóstico</button>
     </div>
 
-    <div class="card claro" id="sec-jornada" data-tab="jornada" style="order:2">
+    <div class="card claro" id="sec-jornada" data-tab="nenhuma" style="order:2">
       <div class="kick"><span>↗ A jornada em 4 fases</span></div>
       <div class="steps" id="fases"></div>
       <p style="font-size:14px;line-height:1.5;margin-top:10px;color:#444b5c" id="faseTxt"></p>
@@ -496,8 +498,54 @@ const dnv=n=>n<=50?'Precisa de atenção':n<=75?'Em construção':'Base firme';
 const notas=()=>LS.get('notas100',{deus:80,saude:50,familia:75,trabalho:70});
 const dtBR=x=>x.em.split('-').reverse().join('/')+(x.hr?' às '+x.hr:'');
 const ultCompleto=()=>{const H=LS.get('diagHist',[]);for(let i=H.length-1;i>=0;i--)if(H[i].tipo==='completo')return H[i];return null};
+const PIL_DIA={
+deus:[
+ ['Decisões grandes pedem orientação grande.','Antes de decidir algo importante, pare e ore. Não é perder tempo: é escolher a direção antes da velocidade. Quem consulta a Deus primeiro decide com mais paz.','Provérbios 3:5-6'],
+ ['A integridade não negocia atalhos.','O caminho certo às vezes demora mais. Mesmo assim, nada vale prosperar abrindo mão de um princípio. Hoje, escolha o certo mesmo quando ninguém estiver olhando.','Provérbios 16:3'],
+ ['No tempo de Deus.','A vida é maratona, não corrida de 100 metros. Acelerar demais cansa e faz errar. Entregue o seu caminho e siga no ritmo que você consegue manter.','Salmos 37:5'],
+ ['A inteligência te coloca na mesa; a sabedoria te mantém nela.','Sabedoria é saber o que fazer com o que você sabe. Ela se pede a Deus e se aprende com quem já passou pelo caminho. Peça hoje, com humildade.','Tiago 1:5'],
+ ['Davi construiu; Salomão ampliou com sabedoria.','Salomão não pediu riqueza: pediu um coração que soubesse discernir. O que você constrói hoje pode ser ampliado por quem vem depois, se a base for certa.','1 Reis 3:9'],
+ ['Uma luz para o próximo passo.','Você não precisa enxergar o caminho inteiro. Precisa de luz para o próximo passo. Leia um versículo pela manhã e leve uma frase dele para o dia.','Salmos 119:105'],
+ ['Espere sem parar de caminhar.','Esperar em Deus não é ficar parado. É fazer a sua parte com fé e confiar no tempo dele para o resultado. Ânimo: você não está sozinho.','Salmos 27:14']],
+saude:[
+ ['Sem saúde, não há governo; há apenas sobrevivência.','Sem saúde você não funciona e não produz. Corpo e mente cuidados são o que sustentam todo o resto. Hoje, faça uma escolha pequena a favor do seu corpo.','3 João 1:2'],
+ ['Respira. Você consegue.','Quando o dia aperta, parar alguns minutos não é fraqueza. É o que permite voltar com clareza. Uma pausa curta vale mais que horas no automático.','Marcos 6:31'],
+ ['Ritmo de maratona.','Ninguém corre uma maratona no ritmo de 100 metros. Durma, coma bem e se mova, todos os dias, um pouco. O que se mantém vale mais que o que se força.','Isaías 40:31'],
+ ['O check-up que você vem adiando.','Cuidar da saúde com orientação é sabedoria, não vaidade. Marque o exame, procure o profissional, siga o que ele recomendar. Prevenir custa menos que remediar.','Salmos 90:12'],
+ ['Um coração alegre cuida do corpo.','A mente pesa no corpo. Gratidão, uma conversa boa e uma risada também são cuidado. Procure hoje um motivo simples para agradecer.','Provérbios 17:22'],
+ ['Guarde o seu coração.','O que você deixa entrar na sua mente faz diferença: notícias, telas, conversas. Escolha com cuidado o que alimenta o seu dia.','Provérbios 4:23'],
+ ['Intensifica, volta e equilibra.','Há fases de mais trabalho, e tudo bem. O importante é voltar ao equilíbrio. Não somos máquinas: descanso também faz parte do plano.','Salmos 23:1']],
+familia:[
+ ['A família não quer o seu crachá; ela quer a sua essência.','Presença vale mais que presente. Dez minutos de atenção inteira, sem celular, dizem mais que muitas horas meio distraído. Hoje, esteja inteiro com quem você ama.','Josué 24:15'],
+ ['Decisões grandes passam primeiro pela família.','A família não é plateia das suas decisões, é parte delas. Converse antes, ouça com calma e, nas dúvidas, orem juntos. Quem decide junto segue mais forte.','Eclesiastes 4:9-10'],
+ ['Negocie tempo com quem você ama.','Com a mesma seriedade com que você negocia prazos no trabalho, combine tempo com a família. Coloque na agenda e cumpra como uma reunião importante.','Salmos 127:1'],
+ ['A mesa que você serve é a que te alimenta.','A mesa de casa é onde a energia se renova. Faça hoje uma refeição juntos, sem pressa, e pergunte como foi o dia de cada um.','Salmos 133:1'],
+ ['O mercado te tolera pelo que você entrega; a sua família te ama pelo que você é.','Em casa, você não precisa provar nada. Mas precisa estar. Diga a alguém da família o quanto ele é importante para você.','Efésios 4:32'],
+ ['Ensine pelo exemplo.','Os filhos aprendem mais com o que veem do que com o que ouvem. Seja correto e ajude os outros: é isso que eles vão levar para a vida.','Provérbios 22:6'],
+ ['A resposta branda desvia o furor.','No fim do dia o cansaço fala alto. Antes de responder, respire. Uma palavra calma evita uma briga e protege quem você ama.','Provérbios 15:1']],
+trabalho:[
+ ['O topo é a soma das entregas bem-feitas.','O resultado grande nasce de entregas pequenas feitas com cuidado, mesmo quando ninguém está aplaudindo. Termine bem uma tarefa hoje.','Lucas 16:10'],
+ ['Servir com excelência.','Quem te remunera e te ensina merece o seu melhor. O servir leal faz os dois lados avançarem. Faça o seu trabalho de todo o coração.','Colossenses 3:23'],
+ ['Nunca leve só o problema.','Chegue com o cenário e uma proposta de solução. Isso respeita o tempo de quem te apoia e mostra que você pensou antes de pedir ajuda.','Provérbios 21:5'],
+ ['Poste a poste.','Olhando só para o topo, a gente desiste no meio. Divida o seu maior desafio em partes e cuide da próxima. Com quem conhece o caminho ao lado, fica mais leve.','Provérbios 16:3'],
+ ['Cuidar do que não é seu como se fosse.','Antes de gastar o dinheiro da empresa, faça a pergunta: eu gastaria se saísse da minha conta? Integridade se vê nos detalhes.','1 Samuel 16:7'],
+ ['Organiza, acelera, faz.','Não tem problema errar; o que não pode é errar por não fazer. Escolha a tarefa mais importante e comece por ela.','Josué 1:9'],
+ ['Liderar é abrir caminho; crescer é multiplicar.','Ensinar o que você sabe não diminui você: multiplica o time. Dedique 15 minutos hoje para ajudar alguém a crescer.','Provérbios 11:25']]
+};
+
+const PIL_VERS={"1 Reis 3:9": "A teu servo, pois, dá um coração entendido para julgar a teu povo, para que prudentemente discirna entre o bem e o mal.", "1 Samuel 16:7": "Porque o SENHOR não vê como vê o homem, pois o homem vê o que está diante dos olhos, porém o SENHOR olha para o coração.", "3 João 1:2": "Amado, desejo que te vá bem em todas as coisas e que tenhas saúde, assim como bem vai a tua alma.", "Colossenses 3:23": "E, tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor e não aos homens.", "Eclesiastes 4:9-10": "Melhor é serem dois do que um, porque têm melhor paga do seu trabalho. Porque, se um cair, o outro levanta o seu companheiro.", "Efésios 4:32": "Antes, sede uns para com os outros benignos, misericordiosos, perdoando-vos uns aos outros, como também Deus vos perdoou em Cristo.", "Isaías 40:31": "Mas os que esperam no SENHOR renovarão as suas forças e subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão.", "Josué 1:9": "Não to mandei eu? Esforça-te e tem bom ânimo; não pasmes, nem te espantes, porque o SENHOR, teu Deus, é contigo por onde quer que andares.", "Josué 24:15": "Porém eu e a minha casa serviremos ao SENHOR.", "Lucas 16:10": "Quem é fiel no mínimo também é fiel no muito; quem é injusto no mínimo também é injusto no muito.", "Marcos 6:31": "Vinde vós, aqui à parte, a um lugar deserto, e repousai um pouco.", "Provérbios 11:25": "A alma generosa engordará, e o que regar também será regado.", "Provérbios 15:1": "A resposta branda desvia o furor, mas a palavra dura suscita a ira.", "Provérbios 16:3": "Confia ao SENHOR as tuas obras, e teus pensamentos serão estabelecidos.", "Provérbios 17:22": "O coração alegre serve de bom remédio, mas o espírito abatido virará os ossos.", "Provérbios 21:5": "Os pensamentos do diligente tendem só à abundância, porém os de todo apressado, tão somente à pobreza.", "Provérbios 22:6": "Instrui o menino no caminho em que deve andar, e, até quando envelhecer, não se desviará dele.", "Provérbios 3:5-6": "Confia no SENHOR de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.", "Provérbios 4:23": "Sobre tudo o que se deve guardar, guarda o teu coração, porque dele procedem as saídas da vida.", "Salmos 119:105": "Lâmpada para os meus pés é tua palavra e luz, para o meu caminho.", "Salmos 127:1": "Se o SENHOR não edificar a casa, em vão trabalham os que edificam; se o SENHOR não guardar a cidade, em vão vigia a sentinela.", "Salmos 133:1": "Oh! Quão bom e quão suave é que os irmãos vivam em união!", "Salmos 23:1": "O SENHOR é o meu pastor; nada me faltará.", "Salmos 27:14": "Espera no SENHOR, anima-te, e ele fortalecerá o teu coração; espera, pois, no SENHOR.", "Salmos 37:5": "Entrega o teu caminho ao SENHOR; confia nele, e ele tudo fará.", "Salmos 90:12": "Ensina-nos a contar os nossos dias, de tal maneira que alcancemos corações sábios.", "Tiago 1:5": "E, se algum de vós tem falta de sabedoria, peça-a a Deus, que a todos dá liberalmente e o não lança em rosto; e ser-lhe-á dada."};
+function pilarDia(k){const p=P.find(x=>x.k===k);if(!p)return;const L=PIL_DIA[k],it=L[((DIA%L.length)+L.length)%L.length],vs=PIL_VERS[it[2]]||'',ai=A.findIndex(a=>a[0]===k),vids=VID.filter(x=>x.pil===k),H=LS.get('diagHist',[]);
+ const desenha=()=>{const on=LS.get('acoes_'+dk,[]).includes(ai),a=A[ai];abrir(p.n,`<div class="mini" style="color:${p.t};font-weight:800;letter-spacing:.04em">${esc(p.s.toUpperCase())}${H.length?' · NOTA '+notas()[k]:''}</div>
+ <div class="mini" style="margin-top:16px;font-weight:700;color:#6a521d">PARA LER HOJE</div><div style="font-family:Georgia,serif;font-size:23px;line-height:1.3;margin-top:4px">${esc(it[0])}</div><p style="font-size:17px;line-height:1.6;margin-top:8px">${esc(it[1])}</p>
+ <div class="frcard"><div class="frase" style="color:var(--mar)">“${esc(vs)}”</div><div class="assina" style="color:#6a521d">${esc(it[2])} · Almeida Revista e Corrigida</div><button class="btn claro" id="pdArte">Compartilhar este versículo</button></div>
+ <div class="mini" style="margin-top:16px;font-weight:700;color:#6a521d">UMA AÇÃO PARA HOJE</div>${a?`<button class="ar${on?' feito':''}" id="pdA" style="border-top:0"><span class="ck">${on?'✓':''}</span><span class="tx"><span class="t">${a[1]}</span><span class="d">${a[2]}</span></span><span class="pts">+10</span></button>`:''}
+ ${vids.length?`<div class="mini" style="margin-top:16px;font-weight:700;color:#6a521d">VÍDEO DO PILAR</div>`+vids.map(v=>`<button class="li" data-pv="${v.id}"><span class="vplay">▶</span><span style="flex:1"><b>${esc(v.t)}</b><small>${Math.round(v.partes.reduce((s,x)=>s+x[1],0)/60)} min · pause e faça</small></span></button>`).join(''):''}`,()=>{
+  $('pdArte').onclick=()=>arte(vs,it[2]+' · Almeida Revista e Corrigida',false);
+  if($('pdA'))$('pdA').onclick=()=>{marcarAcao(ai);desenha()};
+  document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>videoAbrir(b.dataset.pv))})};
+ desenha()}
 function pilares(){const N=notas(),H=LS.get('diagHist',[]),u=H.length?H[H.length-1]:null;$('testeData').textContent=u?((u.tipo==='completo'?'Completo':'Rápido')+' · '+u.em.split('-').reverse().slice(0,2).join('/')+(u.hr?' '+u.hr:'')):'Exemplo · faça o seu';
- $('gauges').innerHTML=P.map(p=>{const v=N[p.k],r=36,c=2*Math.PI*r,a=c*.75,f=a*v/100;return `<button class="pc" data-pil="${p.k}"><svg class="g" viewBox="0 0 92 92"><circle cx="46" cy="46" r="${r}" fill="none" stroke="#efe6d1" stroke-width="8" stroke-dasharray="${a} ${c}" stroke-linecap="round" transform="rotate(135 46 46)"/><circle cx="46" cy="46" r="${r}" fill="none" stroke="${p.c}" stroke-width="8" stroke-dasharray="${f} ${c}" stroke-linecap="round" transform="rotate(135 46 46)"/><text x="46" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="#1b2437" font-family="Inter,system-ui,sans-serif">${v}</text></svg><div class="n">${ico(p.k,24)}${p.n}</div><div class="s">${dnv(v)}</div></button>`}).join('')}
+ {const S=$('pilSug');if(S){const N2=notas(),mn=P.slice().sort((a,b)=>N2[a.k]-N2[b.k])[0];const bt=$('pilBt');if(bt)bt.textContent=H.length?'Refazer o diagnóstico':'Fazer o diagnóstico · 1 minuto';S.innerHTML=H.length?`Comece por <b>${mn.n}</b>, a sua menor nota.`:'Faça o diagnóstico para saber por onde começar.'}}$('gauges').innerHTML=P.map(p=>{const v=N[p.k],r=36,c=2*Math.PI*r,a=c*.75,f=a*v/100;return `<button class="pc" data-pil="${p.k}"><svg class="g" viewBox="0 0 92 92"><circle cx="46" cy="46" r="${r}" fill="none" stroke="#efe6d1" stroke-width="8" stroke-dasharray="${a} ${c}" stroke-linecap="round" transform="rotate(135 46 46)"/><circle cx="46" cy="46" r="${r}" fill="none" stroke="${p.c}" stroke-width="8" stroke-dasharray="${f} ${c}" stroke-linecap="round" transform="rotate(135 46 46)"/><text x="46" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="#1b2437" font-family="Inter,system-ui,sans-serif">${v}</text></svg><div class="n">${ico(p.k,24)}${p.n}</div><div class="s">${dnv(v)}</div></button>`}).join('')}
 function teste(){const u=ultCompleto();abrir('Diagnóstico dos 4 pilares','<p>Veja onde está a sua base hoje e por onde começar. O resultado fica só no seu celular.</p>'+(u?`<div style="background:#fbf3df;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:1.45">✓ <b>Você fez o diagnóstico completo em ${dtBR(u)}.</b><br>${u.r?'As suas respostas estão guardadas neste celular. <button class="lk" id="tVer" style="color:#6a521d;font-weight:700;font-size:14px">Ver minhas respostas ›</button>':'Este foi feito numa versão anterior do app, que guardava só as notas. Refaça uma vez para guardar também as respostas.'}</div>`:'')+'<button class="btn ouro" id="tC">Diagnóstico completo · 20 perguntas · 4 min</button><button class="btn claro" id="tR">Teste rápido · 4 notas · 1 min</button>'+(LS.get('diagHist',[]).length?'<button class="btn claro" id="tH">Minha evolução</button>':''),()=>{$('tC').onclick=diagCompleto;$('tR').onclick=testeRapido;if($('tH'))$('tH').onclick=evolucao;if($('tVer'))$('tVer').onclick=()=>respostas(ultCompleto())})}
 function testeRapido(){const N=notas();
  const u=ultCompleto();abrir('Teste rápido','<p>Dê uma nota de 1 a 10 para cada pilar hoje.</p>'+(u?`<div style="background:#fbf3df;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:1.45">Você já tem o diagnóstico completo de ${dtBR(u)}. O teste rápido <b>não apaga</b> as suas respostas: ele só cria uma nota nova, e você pode desfazer depois.</div>`:'')+P.map(p=>`<label style="display:flex;align-items:center;gap:8px">${ico(p.k,24)} ${p.n} <span class="mini" style="font-weight:400">· ${p.s}</span></label><select id="t_${p.k}">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option${n===Math.round(N[p.k]/10)?' selected':''}>${n}</option>`).join('')}</select>`).join('')+'<button class="btn ouro" id="tOk">Ver meu resultado</button><p class="mini" style="margin-top:10px">Para um retrato mais certo, faça o diagnóstico completo.</p>',()=>{$('tOk').onclick=()=>{const n={};P.forEach(p=>n[p.k]=+$('t_'+p.k).value*10);if(!u){salvarDiag(n,'rápido');return}abrir('Atualizar as notas?',`<p>As notas do teste rápido vão aparecer nos seus pilares no lugar das notas do diagnóstico completo de ${dtBR(u)}. As respostas do completo continuam guardadas.</p><button class="btn ouro" id="qSim">Sim, atualizar as notas</button><button class="btn claro" id="qNao">Não, manter o diagnóstico completo</button>`,()=>{$('qSim').onclick=()=>salvarDiag(n,'rápido');$('qNao').onclick=()=>$('sheet').classList.remove('on')})}})}
@@ -690,7 +738,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
  if(d.acao){marcarAcao(+d.acao);return}
  if(d.fase){LS.set('fase',d.fase);jornada();return}
  if(d.fa){togFa(d.fa);return}
- if(d.pil){const p=P.find(x=>x.k===d.pil);abrir(p.n,`<p>${DIAG[p.k]}</p><p><b>Ações de hoje:</b></p>`+A.filter(a=>a[0]===p.k).map(a=>`<p>• ${a[1]}: ${a[2]}</p>`).join(''));return}
+ if(d.pil){pilarDia(d.pil);return}
  if(d.tr){const tr=T[+d.tr];cheia(tr[1],'Governança Existencial · Princípios de alta performance');return}
  if(d.tab2){aba(d.tab2);return}
  if(d.lv){ler(+d.lv);return}
