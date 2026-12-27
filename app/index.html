@@ -784,8 +784,8 @@ function semLer(){const n=Math.min(capProx(),CAPS.length),R=capReg(),fim=capProx
  return k+`<button class="hd-sl" data-go="livro"><small>✓ CAPÍTULO ${ult} LIDO</small><b>Próximo: ${esc(c.t)}</b><p>O capítulo ${n} abre ${emDias(capAbreEm(n))}. Enquanto isso, pratique o que leu.</p><span class="go">Rever no Livro ›</span></button>`}
 /* Mais da Governança Existencial: Instagram, LinkedIn, site e os melhores posts (pedido do André em 27/12/2026) */
 const IGM='https://raw.githubusercontent.com/governancaexistencial/governanca-site/main/insta-media/';
-/* destaques = mais salvos + enviados no Instagram (insights de 27/12/2026; refazer na revisão de quinta) */
-const POSTS=[{t:'Quem segura a sua mão',f:'agente-',n:7},{t:'7 princípios para chegar ao topo',f:'sete2-',n:9},{t:'5 comportamentos que fazem crescer',f:'cresc-',n:8},{t:'Os 5 versículos mais lidos',f:'top5b-',n:8},{t:'5 princípios de Davi',f:'davi5-',n:7},{t:'Todo dia, ao acordar',f:'s15-dom-ritual2',n:1}];
+/* destaques = mais salvos + enviados no Instagram (painel de 180 dias, print do André em 27/12/2026); refazer na revisão de quinta */
+const POSTS=[{t:'Dinheiro preocupa mais que saúde e família',f:'lm2-',n:10},{t:'7 princípios para chegar ao topo',f:'sete2-',n:9},{t:'5 princípios de Davi',f:'davi5-',n:7},{t:'5 comportamentos que fazem crescer',f:'cresc-',n:8},{t:'Os 5 versículos mais lidos',f:'top5b-',n:8},{t:'Quem segura a sua mão',f:'agente-',n:7}];
 const postImg=(x,i)=>IGM+(x.n>1?x.f+(i+1):x.f)+'.jpg';
 const GF_URL='https://essencial.governancaexistencial.com.br/gf/?o=ge';
 function gfCard(c){return `<a class="gf-c" href="${GF_URL}&c=${c}" target="_blank" rel="noopener" onclick="tk('ge_gf')"><span class="i">🛡️</span><span style="flex:1;min-width:0"><b>Organize as contas da casa</b><small>Essencial GF: contas do mês, plano e patrimônio. 30 dias do Completo grátis.</small></span><em>›</em></a>`}
