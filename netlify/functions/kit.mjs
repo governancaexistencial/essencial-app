@@ -3,17 +3,18 @@
 // GET ?comprar=1          -> cria o pagamento e devolve {url}
 // GET ?payment_id=123     -> confere o pagamento; com &baixar=1 devolve o PDF
 // GET ?email=x@y.z        -> acha a compra por e-mail e devolve {ok,pid}
-// POST ?up=1 (x-chave)    -> guarda o PDF (só quem tem a chave; o código guarda só o hash)
+// POST ?up=1 (x-chave)    -> guarda o PDF (só quem tem a chave; o código guarda só o hash); &v=fv = versão frente e verso
+const ARQ = (q) => q.get("v") === "fv" ? ["caderno-frente-e-verso.pdf", "caderno-da-base-2027-frente-e-verso.pdf"] : ["kit-2027-da-base.pdf", "caderno-da-base-2027.pdf"];
 import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 import { inc, rememberPayment, idsFor } from "../lib/count.mjs";
 
-const PRICE = 19.9, ITEM = "ge-kit-2027-da-base", TITLE = "Kit 2027 da Base · Governança Existencial";
+const PRICE = 19.9, ITEM = "ge-kit-2027-da-base", TITLE = "Caderno da Base · 90 dias · Governança Existencial";
 const KEY_HASH = "82a043d4d557a633844a4fceb23c4b59902e0b19b090fa60f91c71733c9afd45";
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const isKit = (p) => {
   const items = (p.additional_info && p.additional_info.items) || [];
-  return items.some((i) => i.id === ITEM) || /kit 2027 da base/i.test(String(p.description || ""));
+  return items.some((i) => i.id === ITEM) || /kit 2027 da base|caderno da base/i.test(String(p.description || ""));
 };
 const ok = (p) => !!p && p.status === "approved" && Number(p.transaction_amount) >= PRICE - 0.001 && isKit(p);
 
@@ -26,13 +27,48 @@ export default async (req) => {
     if (createHash("sha256").update(k).digest("hex") !== KEY_HASH) return json({ error: "chave" }, 403);
     const buf = await req.arrayBuffer();
     if (buf.byteLength < 1000) return json({ error: "vazio" }, 400);
-    await store.set("kit-2027-da-base.pdf", buf);
+    await store.set(ARQ(q)[0], buf);
     return json({ ok: true, bytes: buf.byteLength });
   }
 
   const tok = process.env.MP_ACCESS_TOKEN;
   if (!tok) return json({ error: "config" }, 500);
   const H = { headers: { Authorization: "Bearer " + tok } };
+
+  // E-mails semanais (12 semanas): lista do que falta enviar, marcar como enviado e sair da lista.
+  const LK = process.env.KIT_LISTA_CHAVE || "";
+  const hk = (x) => createHash("sha256").update(String(x)).digest("hex");
+  const chaveOk = () => LK && hk(req.headers.get("x-lista") || "") === hk(LK);
+  const tokSair = (pid) => hk(LK + ":sair:" + pid).slice(0, 24);
+  const mail = getStore({ name: "kitmail", consistency: "strong" });
+  if (q.get("sair")) {
+    const pid = q.get("sair").replace(/\D/g, "");
+    if (!LK || q.get("h") !== tokSair(pid)) return new Response("Link inválido.", { status: 400 });
+    const rec = (await mail.get(pid, { type: "json" })) || { sent: [] }; rec.off = true; await mail.setJSON(pid, rec);
+    return new Response("<meta charset=utf-8><meta name=viewport content='width=device-width'><p style='font-family:system-ui;padding:24px'>Pronto. Você não recebe mais os e-mails semanais do Caderno da Base.</p>", { headers: { "Content-Type": "text/html; charset=utf-8" } });
+  }
+  if (q.get("marcar")) {
+    if (!chaveOk()) return json({ error: "chave" }, 403);
+    const pid = q.get("marcar").replace(/\D/g, ""), w = Number(q.get("w") || 0);
+    const rec = (await mail.get(pid, { type: "json" })) || { sent: [] }; if (!rec.sent.includes(w)) rec.sent.push(w); await mail.setJSON(pid, rec);
+    return json({ ok: true });
+  }
+  if (q.get("semana")) {
+    if (!chaveOk()) return json({ error: "chave" }, 403);
+    const r = await fetch("https://api.mercadopago.com/v1/payments/search?status=approved&sort=date_approved&criteria=desc&range=date_approved&begin_date=NOW-100DAYS&end_date=NOW&limit=100", H);
+    if (!r.ok) return json({ error: "mp" }, 502);
+    const d = await r.json(), lista = [], visto = new Set();
+    for (const p of d.results || []) {
+      if (!ok(p)) continue;
+      const email = String((p.payer && p.payer.email) || "").toLowerCase();
+      if (!/^\S+@\S+\.\S+$/.test(email) || visto.has(email)) continue; visto.add(email);
+      const pid = String(p.id), rec = (await mail.get(pid, { type: "json" })) || { sent: [] };
+      if (rec.off) continue;
+      const week = Math.floor((Date.now() - Date.parse(p.date_approved || p.date_created)) / 864e5 / 7) + 1;
+      if (week >= 1 && week <= 12 && !rec.sent.includes(week)) lista.push({ pid, email, week, sair: u.origin + "/.netlify/functions/kit?sair=" + pid + "&h=" + tokSair(pid) });
+    }
+    return json({ lista });
+  }
 
   if (q.get("comprar")) {
     const origin = u.origin + "/kit";
@@ -62,10 +98,10 @@ export default async (req) => {
       const email = String((p.payer && p.payer.email) || "").toLowerCase() || null;
       if (await rememberPayment(p, [email])) await inc("kit_compra");
       if (!q.get("baixar")) return json({ ok: true, pid: p.id });
-      const pdf = await store.get("kit-2027-da-base.pdf", { type: "arrayBuffer" });
+      const pdf = await store.get(ARQ(q)[0], { type: "arrayBuffer" });
       if (!pdf) return json({ ok: false, status: "arquivo" }, 500);
       await inc("kit_baixou");
-      return new Response(pdf, { headers: { "Content-Type": "application/pdf", "Content-Disposition": 'attachment; filename="kit-2027-da-base.pdf"', "Cache-Control": "no-store" } });
+      return new Response(pdf, { headers: { "Content-Type": "application/pdf", "Content-Disposition": 'attachment; filename="' + ARQ(q)[1] + '"', "Cache-Control": "no-store" } });
     }
     const email = String(q.get("email") || "").trim().toLowerCase();
     if (/^\S+@\S+\.\S+$/.test(email)) {
