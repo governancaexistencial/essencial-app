@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Biblioteca da Base · Governança Existencial</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#faf6ec;color:#13254a;line-height:1.5}
+.w{max-width:560px;margin:0 auto;padding:18px 14px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top a{color:#13254a;font-size:.9rem;text-decoration:none;font-weight:600}
+.k{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a6a1f;margin-top:14px}
+h1{font-family:Georgia,serif;font-size:1.5rem;line-height:1.2;margin:4px 0 6px}
+p{color:#3d4252;font-size:.95rem}
+.bt{display:block;width:100%;border:0;border-radius:12px;background:#13254a;color:#fff;font-size:1rem;font-weight:700;padding:14px;margin-top:10px;text-align:center;text-decoration:none;cursor:pointer}
+.bt.o{background:#fff;color:#13254a;border:1.5px solid #13254a}
+.dica{display:none;background:#fff;border:1px solid #e3d6b4;border-radius:12px;padding:12px;margin-top:10px;font-size:.9rem;color:#3d4252}
+.pg{margin-top:14px}
+.pg img{display:block;width:100%;height:auto;background:#fff;border:1px solid #e3d6b4;border-radius:6px;box-shadow:0 2px 8px rgba(19,37,74,.08)}
+.pg small{display:block;text-align:center;font-size:.75rem;color:#6b6f7c;margin-top:4px}
+.fim{background:#fff;border:1px solid #e3d6b4;border-radius:12px;padding:14px;margin-top:20px}
+</style></head><body><div class="w">
+<div class="top"><a href="./?o=ver">‹ Biblioteca da Base</a></div>
+<div class="k" id="k">Biblioteca da Base · grátis</div>
+<h1 id="t">Material</h1>
+<p id="d">Leia aqui mesmo, página por página. Para imprimir, baixe o PDF.</p>
+<a class="bt" id="pdf" href="#">Baixar o PDF para imprimir</a>
+<div class="dica" id="dica"></div>
+<a class="bt o" id="wa" href="#">Mandar para o meu WhatsApp</a>
+<div id="pgs"></div>
+<div class="fim"><b>Gostou?</b><p style="margin-top:4px">Os outros materiais grátis e o Caderno da Base estão na Biblioteca.</p><a class="bt o" href="./?o=ver">Voltar para a Biblioteca</a></div>
+</div>
+<script>
+const M={kids:['O Tesouro da Lia e do Léo','kit-3-potes.pdf',29,'Para imprimir frente e verso. Na impressora, escolha "virar na borda longa".'],
+jov:['Tesouro Jovem','tesouro-jovem.pdf',25,''],
+apr:['Apresentação do livro','apresentacao-do-livro.pdf',5,''],
+apps:['Comece em 5 minutos','comece-em-5-minutos.pdf',6,''],
+dia:['Diagnóstico dos 4 pilares','diagnostico-4-pilares.pdf',5,''],
+des:['Kit Desafios','kit-desafios.pdf',13,'']};
+const q=new URLSearchParams(location.search),id=M[q.get('m')]?q.get('m'):'kids',[nome,arq,n,obs]=M[id];
+const tk=e=>{try{if(!navigator.webdriver)navigator.sendBeacon('/.netlify/functions/track?e='+e)}catch(x){}};
+document.title=nome+' · Biblioteca da Base';document.getElementById('t').textContent=nome;
+if(obs)document.getElementById('d').textContent='Leia aqui mesmo, página por página. Para imprimir, baixe o PDF. '+obs;
+const ua=navigator.userAgent,iab=/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(ua),and=/Android/i.test(ua);
+const abs='https://essencial.governancaexistencial.com.br/kit/'+arq,pdf=document.getElementById('pdf'),dica=document.getElementById('dica');
+if(!iab){pdf.href=arq;pdf.setAttribute('download','')}
+else if(and){pdf.href='intent://essencial.governancaexistencial.com.br/kit/'+arq+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(abs)+';end';pdf.textContent='Abrir no Chrome e baixar o PDF';dica.style.display='block';dica.textContent='O Instagram não baixa arquivos. O botão abre o PDF no Chrome: toque em "Continuar" no aviso.'}
+else{pdf.href='#';pdf.textContent='Como baixar o PDF';pdf.onclick=e=>{e.preventDefault();dica.style.display='block';dica.textContent='O Instagram não baixa arquivos. Toque em ⋯ (no canto de cima) e depois em "Abrir no navegador externo". Lá, toque em "Baixar o PDF".'}}
+pdf.addEventListener('click',()=>tk('ver_pdf'));
+const link='https://essencial.governancaexistencial.com.br/kit/ver.html?m='+id;
+const wa=document.getElementById('wa');wa.href='https://wa.me/?text='+encodeURIComponent(nome+' (grátis, Governança Existencial): '+link);wa.addEventListener('click',()=>tk('ver_wa'));
+let h='';for(let i=1;i<=n;i++)h+=`<div class="pg"><img src="ver/${id}/p${i}.jpg" alt="${nome}, página ${i}" loading="${i<3?'eager':'lazy'}" width="900" height="1273"><small>${i} de ${n}</small></div>`;
+document.getElementById('pgs').innerHTML=h;tk('ver_'+id);
+</script></body></html>

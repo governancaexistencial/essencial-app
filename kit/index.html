@@ -181,5 +181,6 @@ $('#fl').addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,v=
  fetch('https://governancaexistencial.com.br/apresentacao.html',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).catch(()=>{});
  SS('bib_ok','1');tk('bib_ok');lib();$('#liv').scrollIntoView({behavior:'smooth'})});
 document.querySelectorAll('[data-bi]').forEach(a=>a.addEventListener('click',()=>tk('bib_'+a.dataset.bi)));
+if(/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent))document.querySelectorAll('a[download][data-bi]').forEach(x=>{x.removeAttribute('download');x.href='ver.html?m='+x.dataset.bi;x.textContent='Ler e baixar'});
 const io=new IntersectionObserver(es=>{if(document.body.classList.contains('lib'))return;$('#bar').style.display=es.some(e=>e.isIntersecting)?'none':'block'});document.querySelectorAll('#liv,#pago,#pend,#falhou').forEach(x=>io.observe(x));
 </script></body></html>
