@@ -11,6 +11,14 @@ import { inc, rememberPayment, idsFor } from "../lib/count.mjs";
 
 const PRICE = 19.9, ITEM = "ge-kit-2027-da-base", TITLE = "Caderno da Base · 90 dias · Governança Existencial";
 const KEY_HASH = "82a043d4d557a633844a4fceb23c4b59902e0b19b090fa60f91c71733c9afd45";
+// Página amigável quando o download não dá certo: nunca mostrar erro técnico a quem comprou.
+const ajuda = (pid, st) => {
+  const pend = st === "pending" || st === "in_process";
+  const msg = pend ? "Seu pagamento ainda está em análise no Mercado Pago. No Pix costuma ser na hora; no cartão, alguns minutos. Tente de novo daqui a pouco." : "Não consegui liberar o download por este link. Não se preocupe: se o pagamento foi feito, o seu caderno está garantido.";
+  const mail = "mailto:contatogovernancaexistencial@gmail.com?subject=" + encodeURIComponent("Caderno da Base · ajuda") + "&body=" + encodeURIComponent("Olá! Comprei o Caderno da Base e não consegui baixar.\nNúmero do pagamento: " + (pid || "") + "\nE-mail usado no pagamento: ");
+  const b = "display:block;text-align:center;padding:14px;border-radius:10px;margin-top:10px;text-decoration:none;font-weight:700";
+  return new Response(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Caderno da Base · ajuda</title><body style="font-family:system-ui,sans-serif;background:#fbf6ea;color:#1f2a44;padding:24px;max-width:480px;margin:auto"><h2 style="margin-top:8px">${pend ? "Quase lá" : "Vamos resolver"}</h2><p style="line-height:1.5">${msg}</p><a style="${b};background:#1f2a44;color:#fff" href="/kit/#jc">Baixar pelo e-mail do pagamento</a><a style="${b};border:2px solid #b8913a;color:#1f2a44" href="${mail}">Escrever para a gente</a><a style="${b};border:2px solid #b8913a;color:#1f2a44" href="https://ig.me/m/governancaexistencial">Falar no direct</a><p style="font-size:.85rem;color:#6b6f7c;margin-top:18px">Respondemos e enviamos o seu caderno.<br>contatogovernancaexistencial@gmail.com</p></body>`, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+};
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const isKit = (p) => {
   const items = (p.additional_info && p.additional_info.items) || [];
@@ -92,14 +100,14 @@ export default async (req) => {
     const pid = (q.get("payment_id") || "").replace(/\D/g, "");
     if (pid) {
       const r = await fetch("https://api.mercadopago.com/v1/payments/" + pid, H);
-      if (!r.ok) return json({ ok: false, status: "nao_encontrado" });
+      if (!r.ok) return q.get("baixar") ? ajuda(pid) : json({ ok: false, status: "nao_encontrado" });
       const p = await r.json();
-      if (!ok(p)) return json({ ok: false, status: p.status || "desconhecido" });
+      if (!ok(p)) return q.get("baixar") ? ajuda(pid, p.status) : json({ ok: false, status: p.status || "desconhecido" });
       const email = String((p.payer && p.payer.email) || "").toLowerCase() || null;
       if (await rememberPayment(p, [email])) await inc("kit_compra");
       if (!q.get("baixar")) return json({ ok: true, pid: p.id });
       const pdf = await store.get(ARQ(q)[0], { type: "arrayBuffer" });
-      if (!pdf) return json({ ok: false, status: "arquivo" }, 500);
+      if (!pdf) return ajuda(pid, "arquivo");
       await inc("kit_baixou");
       return new Response(pdf, { headers: { "Content-Type": "application/pdf", "Content-Disposition": 'attachment; filename="' + ARQ(q)[1] + '"', "Cache-Control": "no-store" } });
     }

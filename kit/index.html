@@ -53,9 +53,11 @@ details{background:#fff;border:1px solid #e3d6b4;border-radius:10px;padding:10px
  <a id="baixar" class="bt" href="#">📥 Baixar para imprimir frente e verso (recomendado)</a>
  <a id="baixar1" class="bt o" href="#" style="margin-top:8px">Baixar versão só frente</a>
  <p class="nota">Frente e verso: as folhas para destacar já vêm com o verso em branco.</p>
- <p class="nota">Se precisar baixar de novo, volte aqui e use “Já comprei” com o e-mail do pagamento.</p>
+ <p class="nota">Se precisar baixar de novo, volte aqui e use “Já comprei” com o e-mail do pagamento. O link também vai nos e-mails semanais.</p>
+<p class="nota">Não baixou ou deu erro? <a data-aj href="mailto:contatogovernancaexistencial@gmail.com?subject=Caderno%20da%20Base%20%C2%B7%20ajuda">Escreva para a gente</a> ou <a href="https://ig.me/m/governancaexistencial">fale no direct</a>. Respondemos e enviamos o seu caderno.</p>
 </div>
-<div id="pend" class="box" hidden><p><b>Pagamento em análise.</b> Quando o Mercado Pago aprovar (no Pix costuma ser na hora), volte aqui e toque em “Já comprei” com o e-mail do pagamento.</p></div>
+<div id="pend" class="box" hidden><p><b>Pagamento em análise.</b> Quando o Mercado Pago aprovar (no Pix costuma ser na hora), volte aqui e toque em “Já comprei” com o e-mail do pagamento.</p><p class="nota">Não baixou ou deu erro? <a data-aj href="mailto:contatogovernancaexistencial@gmail.com?subject=Caderno%20da%20Base%20%C2%B7%20ajuda">Escreva para a gente</a> ou <a href="https://ig.me/m/governancaexistencial">fale no direct</a>. Respondemos e enviamos o seu caderno.</p></div>
+<div id="falhou" class="box" hidden><p><b>O pagamento não foi concluído.</b> Nada foi cobrado. Você pode tentar de novo, com Pix ou outro cartão.</p><button class="bt" data-comprar>Tentar de novo · R$ 19,90</button><p class="nota">Não baixou ou deu erro? <a data-aj href="mailto:contatogovernancaexistencial@gmail.com?subject=Caderno%20da%20Base%20%C2%B7%20ajuda">Escreva para a gente</a> ou <a href="https://ig.me/m/governancaexistencial">fale no direct</a>. Respondemos e enviamos o seu caderno.</p></div>
 
 <div class="hero">
  <img src="capa.jpg" alt="Capa do Caderno da Base">
@@ -122,8 +124,10 @@ document.querySelectorAll('[data-comprar]').forEach(b=>b.onclick=async()=>{b.dis
 const pid=(q.get('payment_id')||q.get('collection_id')||'').replace(/\D/g,'');
 if(pid)fetch(F+'kit?payment_id='+pid).then(r=>r.json()).then(d=>{if(d.ok)liberar(d.pid);else $('#pend').hidden=false}).catch(()=>{$('#pend').hidden=false});
 else if(q.get('mp')==='pendente')$('#pend').hidden=false;
+else if(q.get('mp')==='falhou')$('#falhou').hidden=false;
+document.querySelectorAll('[data-aj]').forEach(x=>{x.href='mailto:contatogovernancaexistencial@gmail.com?subject='+encodeURIComponent('Caderno da Base · ajuda')+'&body='+encodeURIComponent('Olá! Comprei o Caderno da Base e não consegui baixar.'+(pid?'\nNúmero do pagamento: '+pid:'')+'\nE-mail usado no pagamento: ')});
 $('#jc').onclick=async()=>{const e=$('#em').value.trim();$('#msg').textContent='';if(!/^\S+@\S+\.\S+$/.test(e)){$('#msg').textContent='Confira o e-mail.';return}
- $('#jc').textContent='Procurando…';try{const d=await(await fetch(F+'kit?email='+encodeURIComponent(e))).json();if(d.ok)liberar(d.pid);else $('#msg').textContent='Não achei compra aprovada com esse e-mail. Use o e-mail do Mercado Pago ou fale com a gente.'}catch(x){$('#msg').textContent='Sem conexão. Tente de novo.'}
+ $('#jc').textContent='Procurando…';try{const d=await(await fetch(F+'kit?email='+encodeURIComponent(e))).json();if(d.ok)liberar(d.pid);else $('#msg').innerHTML='Não achei compra aprovada com esse e-mail. Confira o e-mail da sua conta do Mercado Pago ou <a href="mailto:contatogovernancaexistencial@gmail.com?subject=Caderno%20da%20Base%20%C2%B7%20ajuda">escreva para a gente</a> (ou <a href="https://ig.me/m/governancaexistencial">direct</a>). A gente resolve.'}catch(x){$('#msg').textContent='Sem conexão. Tente de novo.'}
  $('#jc').textContent='Baixar de novo'};
 const io=new IntersectionObserver(es=>{$('#bar').style.display=es.some(e=>e.isIntersecting)?'none':'block'});document.querySelectorAll('.hero,.gal,#pago').forEach(x=>io.observe(x));
 </script></body></html>
