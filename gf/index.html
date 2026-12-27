@@ -463,7 +463,7 @@ window.gfLeitorLocal=gfLeitorLocal;window.gfComprasCartao=comprasCartao;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="27/12/2026 14:10";
+window.GF_WEB=true;window.GF_VERSAO="27/12/2026 19:35";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -588,7 +588,7 @@ const IC={chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 let IMP=null,S=null,tab='inicio',mes=curKey,db=null,me=null,store='local',saveT=null,saveFn=null,sample=null,downloads=null,ordem='juros',extra=0,pv='ano',locked=false,CATDB=null,ob=null;
 const novo=()=>({v:2,criado:Date.now(),perfil:{nome:'',casa:'',modo:'eu',renda:0,diaRenda:'05',operadora:'',plano:'',naoSei:false},familia:{pessoas:[],eu:''},ini:{valor:0,mes:curKey,por:'',em:0},itens:[],marcas:{},dividas:[],assinaturas:[],cartoes:[],bancos:[],bens:[],fechados:{},ops:{feitas:{},nao:{},taxa:{}},pin:null,rend:0,rendBase:null,livres:{}});
 
-const VERSAO_APP='27/12/2026 14:10';const versao=()=>window.GF_VERSAO||VERSAO_APP;
+const VERSAO_APP='27/12/2026 19:35';const versao=()=>window.GF_VERSAO||VERSAO_APP;
 let PF={lista:[]};
 async function pfLoad(){try{const l=localStorage.getItem('essencial2_perfis');if(l)PF=JSON.parse(l)}catch(e){}try{if(db&&me){const s=await db.doc('data/users/'+me+'/perfis').get();if(s.exists)PF=JSON.parse(s.data().json)}}catch(e){}}
 async function pfSave(){const b=JSON.stringify(PF);try{localStorage.setItem('essencial2_perfis',b)}catch(e){}try{if(db&&me&&store==='conta')await db.doc('data/users/'+me+'/perfis').set({json:b,em:Date.now()})}catch(e){toast('A cópia ficou salva só neste aparelho.')}}
@@ -1363,7 +1363,7 @@ function vMais(){/* 23/12 (pedido do André: "muitas opções"): Mais com o esse
   if(S.empresa||temPJ())h+=L('id="bEmp"','Empresa',esc(S.perfil.empresa||'Empresa')+' · nota, imposto, contador e lucro');
   if(!SIMP)h+=L('id="bRel"','Relatórios em PDF','Resumo em 1 página e o ano mês a mês');
   h+=(window.gfInstalado&&gfInstalado()?'':L('id="bInst"','Instalar no celular','Ícone na tela inicial, abre como app'));h+=L('data-go="fam"','Ajustes e segurança','Modo simples, família, senha, contatos e privacidade');
-  h+=`</div><p class="note" style="text-align:center;margin-top:10px"><button class="lnk" id="bComo">Como o app funciona</button> · Versão de ${versao()}</p><button id="bZeraH" hidden></button>`;
+  h+=`</div><a class="btn ghost" style="margin-top:12px;display:flex;justify-content:center;text-decoration:none" href="https://essencial.governancaexistencial.com.br/kit/?o=gf" target="_blank" rel="noopener">📘 Biblioteca da Base · materiais grátis</a><p class="note" style="text-align:center;margin-top:10px"><button class="lnk" id="bComo">Como o app funciona</button> · Versão de ${versao()}</p><button id="bZeraH" hidden></button>`;
   return h+'</div>'}
 function relSheet(){sheet(`<h2>Relatórios em PDF</h2><div class="card">`+[['bOne','Resumo em 1 página','Situação e o que fazer'],['bAno','O ano, mês a mês','Como a planilha: contas, saldo e investimentos']].map(([i,t,x])=>`<button class="lrow" id="${i}"><span class="t"><b style="font-weight:600">${t}</b><br><span class="mut" style="font-size:12.5px">${x}</span></span></button>`).join('')+`</div><div class="acts"><button class="btn" data-x>Fechar</button></div>`,w=>{w.querySelector('#bOne').onclick=()=>{w.remove();abrirOne()};w.querySelector('#bAno').onclick=()=>{w.remove();abrirAno()}})}
 function vInicio(){const r=resumo(curKey),dia=hoje.getDate();const pend=r.L.filter(i=>i.tipo==='saida'&&i.grupo!=='guardar'&&!marca(curKey,i.id)).sort((a,b)=>(+a.dia||40)-(+b.dia||40));const prox=pend.filter(i=>!+i.dia||+i.dia>=dia).concat(pend.filter(i=>+i.dia&&+i.dia<dia)).slice(0,3);
