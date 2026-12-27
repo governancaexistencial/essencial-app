@@ -8,12 +8,12 @@ import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 import { inc, rememberPayment, idsFor } from "../lib/count.mjs";
 
-const PRICE = 19.9, ITEM = "ge-kit-2027-da-base", TITLE = "Kit 2027 da Base · Governança Existencial";
+const PRICE = 19.9, ITEM = "ge-kit-2027-da-base", TITLE = "Caderno de Atividades 2027 · Governança Existencial";
 const KEY_HASH = "82a043d4d557a633844a4fceb23c4b59902e0b19b090fa60f91c71733c9afd45";
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const isKit = (p) => {
   const items = (p.additional_info && p.additional_info.items) || [];
-  return items.some((i) => i.id === ITEM) || /kit 2027 da base/i.test(String(p.description || ""));
+  return items.some((i) => i.id === ITEM) || /kit 2027 da base|caderno de atividades 2027/i.test(String(p.description || ""));
 };
 const ok = (p) => !!p && p.status === "approved" && Number(p.transaction_amount) >= PRICE - 0.001 && isKit(p);
 
