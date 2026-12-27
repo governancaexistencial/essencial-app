@@ -1,5 +1,5 @@
-"""Plano, resumo em 4 caixas (pedido do André em 27/12/2026): Atual, Atual com rendimento, Planejado investir (com rendimento)
-e Total. Família fictícia com conta feita à parte. Rodar com: node tools/gf/servidor_teste.mjs 8766"""
+"""Plano, resumo em 4 caixas (pedido do André em 27/12/2026): Atual, Planejado investir, Atual com rendimento e Total.
+Planejado investir = só o que a família coloca, sem rendimento; o rendimento fica em Atual com rendimento; saídas no rodapé; a conta fecha no Total. Família fictícia com conta feita à parte. Rodar com: node tools/gf/servidor_teste.mjs 8766"""
 import datetime as dt
 from playwright.sync_api import sync_playwright
 ok = falhas = 0
@@ -11,7 +11,7 @@ BASE = """S.itens=[{id:'sal',nome:'Salário',tipo:'entrada',grupo:'entradas',val
 S.assinaturas=[];S.dividas=[];S.marcas={};S.fechados={};S.gastosC=[];S.cartoes=[];S.eventos=[];S.familia.eu=S.familia.eu||'p1';
 S.bens=[{id:'inv1',nome:'Reserva',tipo:'investimento',valor:100000,destino:true,taxas:[{de:'',am:1}]}];
 S.ini={mes:'2026-12',valor:0};S.exemplo=false"""
-num = lambda s: float(s.replace('R$', '').replace('+', '').replace('.', '').replace(',', '.').strip())
+num = lambda s: float(''.join(s.split()).replace('R$', '').replace('+', '').replace('.', '').replace(',', '.').strip())
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 360, 'height': 800}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -22,23 +22,48 @@ with sync_playwright() as p:
     pg.evaluate("sessionStorage.clear()"); pg.reload(); pg.wait_for_timeout(1000)
     pg.click('.tab[data-t="plano"]'); pg.wait_for_timeout(300); pg.click('[data-pv="ano"]'); pg.wait_for_timeout(400)
     cx = pg.locator('.hz4 .card'); t('4 caixas', cx.count() == 4)
-    v = [num(cx.nth(i).locator('.big').inner_text()) for i in range(4)]
-    at, pl, acr, tot = v
+    val = lambda c, k: num(c.nth(k).locator('.big').inner_text().replace('−', '-'))
+    at, pl, acr, tot = [val(cx, i) for i in range(4)]
     ac = 100000 * 1.01 ** 12; fv = 1000 * ((1.01 ** 12 - 1) / 0.01)
-    t('atual = hoje', abs(at - 100000) < 1, v)
-    t('atual com rendimento = 100 mil a 1% por 12 meses', abs(acr - ac) < 1, (acr, ac))
-    t('planejado com rendimento = sobra de 1 mil por mês rendendo', abs(pl - fv) < 1, (pl, fv))
-    t('total = atual com rendimento + planejado', abs(tot - (acr + pl)) < 0.5, v)
+    t('atual = hoje', abs(at - 100000) < 1, at)
+    t('planejado = 12 meses de 1 mil, sem rendimento', abs(pl - 12000) < 1, pl)
+    t('atual com rendimento = 100 mil a 1% por 12 meses + rendimento da sobra', abs(acr - (ac + fv - 12000)) < 1, (acr, ac, fv))
+    ft = pg.inner_text('.hzs').replace('\xa0', ' ') if pg.locator('.hzs').count() else ''
+    t('rodapé: investimento médio de 1 mil por mês', 'Investimento: média de R$ 1.000 por mês (12 meses).' in ft, ft)
+    t('rodapé sem saídas', 'Saídas' not in ft, ft)
+    t('total = atual com rendimento + planejado', abs(tot - (acr + pl)) < 0.5, (acr, pl, tot))
     t('datas do período', 'dez/27' in pg.inner_text('.hz4') and 'dez/26' in pg.inner_text('.hz4'))
-    t('caixa do atual em cinza, as outras em branco', 'ja' in (cx.nth(0).get_attribute('class') or '') and all('ja' not in (cx.nth(i).get_attribute('class') or '') for i in (1, 2, 3)))
+    t('caixa do atual em cinza, as outras em branco', 'ja' in (cx.nth(0).get_attribute('class') or '') and all('ja' not in (cx.nth(i).get_attribute('class') or '') for i in range(1, 4)))
     hs = [cx.nth(i).bounding_box()['height'] for i in range(4)]
     t('caixas do mesmo tamanho', max(hs) - min(hs) < 1, hs)
+    t('sem quadro "Próximos 12 meses"', 'Próximos 12 meses' not in pg.inner_text('#app'))
     row = [l for l in pg.inner_text('.hzt').split('\n') if l.startswith('Patrimônio')][0].split('\t')
     t('total igual ao da tabela', abs(tot - num(row[-1])) < 1, row)
     pg.click('[data-pv="5"]'); pg.wait_for_timeout(400)
-    v5 = [num(pg.locator('.hz4 .card').nth(i).locator('.big').inner_text()) for i in range(4)]
-    t('5 anos: atual com rendimento', abs(v5[2] - 100000 * 1.01 ** 60) < 2, v5)
-    t('5 anos: planejado', abs(v5[1] - 1000 * ((1.01 ** 60 - 1) / 0.01)) < 2, v5)
+    v5 = [val(pg.locator('.hz4 .card'), i) for i in range(4)]
+    t('5 anos: planejado = 60 mil', abs(v5[1] - 60000) < 1, v5)
+    t('5 anos: atual com rendimento', abs(v5[2] - (100000 * 1.01 ** 60 + 1000 * ((1.01 ** 60 - 1) / 0.01) - 60000)) < 2, v5)
+    # salário acaba em dez/28: de jan/29 em diante saem 2 mil por mês dos investimentos
+    pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('essencial2'));S.itens.find(i=>i.id==='sal').fim='2028-12';localStorage.setItem('essencial2',JSON.stringify(S))})()")
+    pg.reload(); pg.wait_for_timeout(1000); pg.click('.tab[data-t="plano"]'); pg.wait_for_timeout(300)
+    pls = []
+    for pv in ('ano', '2', '3', '5', '10', '15', '20'):
+        pg.click(f'[data-pv="{pv}"]'); pg.wait_for_timeout(300)
+        c = pg.locator('.hz4 .card'); a, p_, r, tt = [val(c, i) for i in range(4)]
+        pls.append(p_); ft = nt.inner_text().replace('\xa0', ' ') if (nt := pg.locator('.hzs')).count() else ''
+        us = num(ft.split('meses, ')[-1].split(' no total')[0]) if 'Saídas' in ft else 0
+        t(f'{pv}: atual com rendimento + planejado − saídas = total', abs(r + p_ - us - tt) < 0.5, (r, p_, us, tt))
+        hs = [c.nth(i).bounding_box()['height'] for i in range(4)]
+        t(f'{pv}: caixas do mesmo tamanho', max(hs) - min(hs) < 1, hs)
+        nt = pg.locator('.hzs')
+        if pv in ('ano', '2'): t(f'{pv}: sem saídas ainda', 'Saídas' not in nt.inner_text(), nt.inner_text())
+        if pv == '5':
+            tx = nt.inner_text() if nt.count() else ''
+            t('5 anos: investimento de dez/26… até dez/28 e saídas a partir de jan/29', 'a dez/28 (24 meses).' in tx and 'a partir de jan/29' in tx, tx)
+            t('5 anos: planejado = 24 meses de 1 mil', abs(p_ - 24000) < 1, p_)
+            t('5 anos: saídas = 36 meses de 2 mil', abs(us - 72000) < 1, us)
+            t('5 anos: total = 36 meses de 2 mil e média de 2 mil por mês', 'média de R$ 2.000 por mês a partir de jan/29 (36 meses, R$ 72.000 no total)' in tx.replace('\xa0', ' '), tx)
+    t('planejado não baixa com as saídas', all(pls[i + 1] >= pls[i] for i in range(len(pls) - 1)), pls)
     t('sem erros na página', not errs, errs)
     b.close()
 print(f"resumo do plano: {ok} ok, {falhas} falhas")
