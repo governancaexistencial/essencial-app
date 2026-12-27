@@ -29,7 +29,7 @@ p{color:#3d4252;font-size:.95rem}
 <div class="fim"><b>Gostou?</b><p style="margin-top:4px">Os outros materiais grátis e o Caderno da Base estão na Biblioteca.</p><a class="bt o" href="./?o=ver">Voltar para a Biblioteca</a></div>
 </div>
 <script>
-const M={kids:['O Tesouro da Lia e do Léo','kit-3-potes.pdf',29,'Para imprimir frente e verso. Na impressora, escolha "virar na borda longa".'],
+const M={kids:['O Tesouro da Lia e do Léo','kit-3-potes.pdf',29,'Para imprimir, use frente e verso e escolha "virar na borda longa".'],
 jov:['Tesouro Jovem','tesouro-jovem.pdf',25,''],
 apr:['Apresentação do livro','apresentacao-do-livro.pdf',5,''],
 apps:['Comece em 5 minutos','comece-em-5-minutos.pdf',6,''],
@@ -38,7 +38,7 @@ des:['Kit Desafios','kit-desafios.pdf',13,'']};
 const q=new URLSearchParams(location.search),id=M[q.get('m')]?q.get('m'):'kids',[nome,arq,n,obs]=M[id];
 const tk=e=>{try{if(!navigator.webdriver)navigator.sendBeacon('/.netlify/functions/track?e='+e)}catch(x){}};
 document.title=nome+' · Biblioteca da Base';document.getElementById('t').textContent=nome;
-if(obs)document.getElementById('d').textContent='Leia aqui mesmo, página por página. Para imprimir, baixe o PDF. '+obs;
+if(obs)document.getElementById('d').textContent='Leia aqui mesmo, página por página. '+obs;
 const ua=navigator.userAgent,iab=/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(ua),and=/Android/i.test(ua);
 const abs='https://essencial.governancaexistencial.com.br/kit/'+arq,pdf=document.getElementById('pdf'),dica=document.getElementById('dica');
 if(!iab){pdf.href=arq;pdf.setAttribute('download','')}
