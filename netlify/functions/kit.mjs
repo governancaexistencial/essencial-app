@@ -61,6 +61,28 @@ export default async (req) => {
     const rec = (await mail.get(pid, { type: "json" })) || { sent: [] }; if (!rec.sent.includes(w)) rec.sent.push(w); await mail.setJSON(pid, rec);
     return json({ ok: true });
   }
+  // Boas-vindas na hora: compras aprovadas nos últimos 3 dias que ainda não receberam o e-mail "Seu Caderno chegou".
+  if (q.get("bvok")) {
+    if (!chaveOk()) return json({ error: "chave" }, 403);
+    const pid = q.get("bvok").replace(/\D/g, "");
+    const rec = (await mail.get(pid, { type: "json" })) || { sent: [] }; rec.bv = Date.now(); await mail.setJSON(pid, rec);
+    return json({ ok: true });
+  }
+  if (q.get("novas")) {
+    if (!chaveOk()) return json({ error: "chave" }, 403);
+    const r = await fetch("https://api.mercadopago.com/v1/payments/search?status=approved&sort=date_approved&criteria=desc&range=date_approved&begin_date=NOW-3DAYS&end_date=NOW&limit=50", H);
+    if (!r.ok) return json({ error: "mp" }, 502);
+    const d = await r.json(), lista = [];
+    for (const p of d.results || []) {
+      if (!ok(p)) continue;
+      const email = String((p.payer && p.payer.email) || "").toLowerCase();
+      if (!/^\S+@\S+\.\S+$/.test(email)) continue;
+      const pid = String(p.id), rec = (await mail.get(pid, { type: "json" })) || { sent: [] };
+      if (rec.bv) continue;
+      lista.push({ pid, email });
+    }
+    return json({ lista });
+  }
   if (q.get("semana")) {
     if (!chaveOk()) return json({ error: "chave" }, 403);
     const r = await fetch("https://api.mercadopago.com/v1/payments/search?status=approved&sort=date_approved&criteria=desc&range=date_approved&begin_date=NOW-100DAYS&end_date=NOW&limit=100", H);
