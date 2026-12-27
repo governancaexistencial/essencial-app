@@ -463,7 +463,7 @@ window.gfLeitorLocal=gfLeitorLocal;window.gfComprasCartao=comprasCartao;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="24/12/2026 09:12";
+window.GF_WEB=true;window.GF_VERSAO="27/12/2026 10:00";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -588,7 +588,7 @@ const IC={chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 let IMP=null,S=null,tab='inicio',mes=curKey,db=null,me=null,store='local',saveT=null,saveFn=null,sample=null,downloads=null,ordem='juros',extra=0,pv='ano',locked=false,CATDB=null,ob=null;
 const novo=()=>({v:2,criado:Date.now(),perfil:{nome:'',casa:'',modo:'eu',renda:0,diaRenda:'05',operadora:'',plano:'',naoSei:false},familia:{pessoas:[],eu:''},ini:{valor:0,mes:curKey,por:'',em:0},itens:[],marcas:{},dividas:[],assinaturas:[],cartoes:[],bancos:[],bens:[],fechados:{},ops:{feitas:{},nao:{},taxa:{}},pin:null,rend:0,rendBase:null,livres:{}});
 
-const VERSAO_APP='12/12/2026 16:40';const versao=()=>window.GF_VERSAO||VERSAO_APP;
+const VERSAO_APP='27/12/2026 10:00';const versao=()=>window.GF_VERSAO||VERSAO_APP;
 let PF={lista:[]};
 async function pfLoad(){try{const l=localStorage.getItem('essencial2_perfis');if(l)PF=JSON.parse(l)}catch(e){}try{if(db&&me){const s=await db.doc('data/users/'+me+'/perfis').get();if(s.exists)PF=JSON.parse(s.data().json)}}catch(e){}}
 async function pfSave(){const b=JSON.stringify(PF);try{localStorage.setItem('essencial2_perfis',b)}catch(e){}try{if(db&&me&&store==='conta')await db.doc('data/users/'+me+'/perfis').set({json:b,em:Date.now()})}catch(e){toast('A cópia ficou salva só neste aparelho.')}}
@@ -995,7 +995,7 @@ function etapa(){const caras=S.dividas.some(d=>(+d.juros>=6||d.atrasada)&&+d.sal
   if(caras)return 1;if(r<gasto)return 2;if(r<gasto*6)return 3;return 4}
 /* 23/12 (pedido do André): legenda das 4 etapas para quem é novo */
 /* 24/12 (decisão do André: "Trocar pelos 4 pilares"): sai a "Etapa da jornada" (sequência genérica de educação financeira); entram os 4 pilares da Governança Existencial */
-const PILARES='Deus · Família · Saúde · Trabalho',PIL_TXT='O dinheiro é consequência. A Governança Existencial cuida de 4 pilares: Deus, Família, Saúde e Trabalho.',PIL_URL='https://governancaexistencial.com.br/imersao';
+const PILARES='Deus · Saúde · Família · Trabalho',PIL_TXT='O dinheiro é consequência. A Governança Existencial cuida de 4 pilares: Deus, Saúde, Família e Trabalho.',PIL_URL='https://governancaexistencial.com.br/imersao';
 const ETAPAS=[['Sair do vermelho','Parar o rotativo e o cheque especial e trocar as dívidas caras por mais baratas'],['Colchão de um mês','Juntar o valor de um mês de contas'],['Reserva de 3 a 6 meses','Dinheiro com resgate no mesmo dia'],['Investir para objetivos','Casa, estudo dos filhos, aposentadoria']];
 
 /* ================= oportunidades ================= */
@@ -1358,6 +1358,8 @@ function vMais(){/* 23/12 (pedido do André: "muitas opções"): Mais com o esse
   const SIMP=modoSimples(),L=(at,t,sub)=>`<button class="lrow" ${at}><span class="t"><b style="font-weight:600">${t}</b><br><span class="mut" style="font-size:12.5px;white-space:normal">${sub}</span></span></button>`;
   let h=topo('Mais','Contas, relatórios e ajustes')+'<div class="wrap">'+gfCardPlano()+'<div class="card">';
   h+=L('data-go="gest"','Gestão de contas','Incluir, alterar ou excluir contas');
+  /* 27/12 (pedido do André: "achei difícil achar a opção para atualizar investimentos"): atalho direto no Mais */
+  if(!SIMP&&S.bens.filter(INVT).length)h+=L('data-go="inv"','Investimentos e FGTS','Atualizar o valor do mês · digitar ou subir o extrato');
   if(S.empresa||temPJ())h+=L('id="bEmp"','Empresa',esc(S.perfil.empresa||'Empresa')+' · nota, imposto, contador e lucro');
   if(!SIMP)h+=L('id="bRel"','Relatórios em PDF','Resumo em 1 página e o ano mês a mês');
   h+=(window.gfInstalado&&gfInstalado()?'':L('id="bInst"','Instalar no celular','Ícone na tela inicial, abre como app'));h+=L('data-go="fam"','Ajustes e segurança','Modo simples, família, senha, contatos e privacidade');
@@ -1919,6 +1921,9 @@ function lerExtratoInv(t){const ls=String(t||'').split(/\r?\n/).map(x=>x.replace
   const KW=/SALDO (BRUTO|TOTAL|LIQUIDO|ATUAL|DISPONIVEL)|TOTAL (INVESTIDO|APLICADO|DA CARTEIRA|BRUTO|LIQUIDO|GERAL|EM INVESTIMENTOS)|PATRIMONIO (TOTAL|LIQUIDO|BRUTO)|POSICAO (CONSOLIDADA|TOTAL)|VALOR (BRUTO|LIQUIDO|ATUAL)|SALDO PARA RESGATE|VALOR DE RESGATE/;const out=[];
   ls.forEach((x,j)=>{const u=N(x);const k=u.match(KW);if(!k)return;let am=[...u.matchAll(/\d{1,3}(?:\.\d{3})*,\d{2}/g)];if(!am.length)am=[...N(ls[j+1]||'').matchAll(/\d{1,3}(?:\.\d{3})*,\d{2}/g)];if(!am.length)return;const v=num(am[am.length-1][0]);if(!(v>0))return;const rot=(k[0].charAt(0)+k[0].slice(1).toLowerCase()).replace('liquido','líquido').replace('atrimonio','atrimônio').replace('osicao','osição').replace('disponivel','disponível');if(!out.some(o=>Math.abs(o.v-v)<0.01))out.push({rot,v})});
   out.sort((a,b)=>(/BRUTO|TOTAL|PATRIMONIO|POSICAO/.test(N(b.rot))-/BRUTO|TOTAL|PATRIMONIO|POSICAO/.test(N(a.rot)))||b.v-a.v);
+  /* 27/12 (FGTS da Caixa e extratos com coluna de saldo): sem palavra-chave, o saldo é o total da linha com a data mais recente */
+  if(!out.length){let best=null;ls.forEach((x,j)=>{const m=x.match(/^\s*(\d{2})\/(\d{2})\/(\d{4})\b/);if(!m)return;const am=[...x.matchAll(/\d{1,3}(?:\.\d{3})*,\d{2}/g)];if(am.length<2)return;const v=num(am[am.length-1][0]);if(!(v>0))return;const k=m[3]+m[2]+m[1];if(!best||k>=best.k)best={k,v,d:m[1]+'/'+m[2]+'/'+m[3],mes:m[3]+'-'+m[2]}});
+    if(best)return {v:[{rot:'Saldo do extrato em '+best.d,v:best.v}],data:best.d,mes:best.mes}}
   const U=N(ls.join('\n')),md=U.match(/(?:POSICAO|SALDO|REFERENCIA|DATA BASE|EM)\D{0,25}(\d{2})\/(\d{2})\/(\d{4})/);return {v:out,data:md?md[1]+'/'+md[2]+'/'+md[3]:'',mes:md?md[3]+'-'+md[2]:''}}
 function invAtualizar(id){const b=S.bens.find(x=>x.id===id);if(!b)return;const t0=(b.taxas||[]).filter(x=>!x.de||x.de<=curKey).sort((a,c)=>(a.de||'')<(c.de||'')?-1:1).pop();
   sheet(`<h2>${esc(b.nome)}</h2><p class="mut" style="margin-top:-6px">Digite o valor do extrato ou suba o extrato. Os próximos meses partem dele.</p><button class="gestb" id="ivUp" style="margin:0 0 8px"><span>📄 Subir o extrato</span><span class="mut">PDF ou texto, lido no celular ›</span></button><div id="ivAch"></div><div class="g2"><div><label for="ivV">Valor (R$)</label><input id="ivV" inputmode="decimal" placeholder="Digite"></div><div><label for="ivM">Fechamento de</label><select id="ivM">${[-1,0].map(j=>{const v=addM(curKey,j);return `<option value="${v}"${(hoje.getDate()<=15?j===-1:j===0)?' selected':''}>${curto(v)}</option>`}).join('')}</select></div></div><label for="ivT">Rendimento ao mês (%) · daqui para frente</label><input id="ivT" inputmode="decimal" value="${t0&&t0.am!=null?esc(fmtIn(t0.am)):''}"><p class="note">Hoje: ${esc(taxaTxt(b))}. Só mude se a taxa real for outra.</p><div class="acts"><button class="btn" data-x>Cancelar</button><button class="btn pri" id="ivOk">Salvar</button></div>`,w=>{w.querySelector('#ivUp').onclick=()=>{const inp=document.createElement('input');inp.type='file';inp.accept='application/pdf,.txt,.csv';inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const o=w.querySelector('#ivAch');o.innerHTML='<p class="mut">Lendo no celular, nada é enviado…</p>';

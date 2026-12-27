@@ -32,6 +32,12 @@ with sync_playwright() as p:
     t('virada do mês: lembra de atualizar os investimentos de novembro', pg.locator('#invChk').count() == 1 and 'novembro' in pg.inner_text('#invChk'))
     r = pg.evaluate("t=>lerExtratoInv(t)", EXT)
     t('extrato: saldo bruto primeiro e data da posição', r['v'][0]['v'] == 12345.67 and r['mes'] == '2026-11', r)
+    FG = "EMPREGADOR\nEMPRESA FICTICIA SA\nVALOR PARA FINS RECISORIOS R$ 99.999,99\nDATA LANCAMENTO VALOR TOTAL\nSALDO ANTERIOR 0,00 0,00\n18/11/2026 115-DEPOSITO OUTUBRO 2026 R$ 1.000,00 R$ 10.000,00\n21/11/2026 CREDITO DE JAM 0,004086 R$ 40,86 R$ 10.040,86\n09/11/2026 SAQUE DEP - COD 60 R$ - 100,00 R$ 9.900,00\nHistórico emitido em: 27/12/2026 - 09:03"
+    r2 = pg.evaluate("t=>lerExtratoInv(t)", FG)
+    t('extrato do FGTS (coluna de saldo): saldo da linha mais recente', r2['v'] and r2['v'][0]['v'] == 10040.86 and r2['mes'] == '2026-11', r2)
+    pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(300)
+    t('Mais tem o atalho Investimentos e FGTS', pg.locator('.lrow[data-go="inv"]').count() == 1)
+    pg.click('.tab[data-t="mes"]'); pg.wait_for_timeout(300)
     pg.click('#invChk [data-go="inv"]'); pg.wait_for_timeout(400)
     pg.click('[data-inv="inv1"]'); pg.wait_for_timeout(300)
     t('fechamento já vem no mês que passou', pg.locator('#ivM').input_value() == '2026-11')
