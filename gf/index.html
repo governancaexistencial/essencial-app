@@ -105,7 +105,7 @@ input,select,textarea{width:100%;min-height:50px;border:1.5px solid var(--line);
 textarea{min-height:110px}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.gb{align-items:end}.gb label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg5{gap:4px;flex-wrap:nowrap}.seg7{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.seg7 button{min-width:0;min-height:46px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.seg7 button b{font-size:15px;font-weight:700}.seg7 button small{font-size:10px;font-weight:500}.hzc .card{display:flex;flex-direction:column;min-height:104px}.hzc .big{white-space:nowrap;font-size:clamp(16px,5.2vw,24px)}.hzc .note,.hzc .mut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html,body{overflow-x:clip}.seg5 button{font-size:12px;padding:6px 1px;min-height:40px;white-space:nowrap}.seg button,.top .seg button,header .seg button{color:#13213f!important}
+.seg5{gap:4px;flex-wrap:nowrap}.seg7{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.seg7 button{min-width:0;min-height:46px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.seg7 button b{font-size:15px;font-weight:700}.seg7 button small{font-size:10px;font-weight:500}.hzc .card{display:flex;flex-direction:column;min-height:104px}.hz4{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px}.hz4 .card{margin:0;padding:10px 12px;background:#fff;display:flex;flex-direction:column;justify-content:space-between}.hz4 .card.ja{background:#eef0f3;border-color:#dde1e7}.hz4 .mut{font-size:12px;line-height:1.25;min-height:2.5em}.hz4 .big{font-size:clamp(15px,4.6vw,20px)!important;white-space:nowrap;margin-top:2px}.hz4 .big.in{color:#2f7a4f}.hz4 .note{font-size:11px;margin-top:2px}.hz3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.hz3 .card{padding:10px 6px;min-height:0}.hz3 .big{font-size:clamp(11.5px,3.6vw,17px)!important;letter-spacing:-.2px}.hz3 .big.in{color:#2f7a4f}.hz3 .mut,.hz3 .note{font-size:11.5px;white-space:normal!important;line-height:1.25}.hz3 .card>.mut:first-child{min-height:2.6em}.hzc .big{white-space:nowrap;font-size:clamp(16px,5.2vw,24px)}.hzc .note,.hzc .mut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html,body{overflow-x:clip}.seg5 button{font-size:12px;padding:6px 1px;min-height:40px;white-space:nowrap}.seg button,.top .seg button,header .seg button{color:#13213f!important}
 .tblh,.yr summary{display:grid;grid-template-columns:52px 1fr;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
 .tblh{font-size:12.5px;color:var(--soft);margin:10px 0 4px}.tblh span:not(:first-child),.yr summary span:not(:first-child){text-align:right}
 .yr summary{list-style:none;cursor:pointer;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.yr summary::-webkit-details-marker{display:none}.yr[open] summary{color:var(--gold)}.yrd{padding:0 0 8px}.yrd .row{font-size:13.5px}
@@ -463,7 +463,7 @@ window.gfLeitorLocal=gfLeitorLocal;window.gfComprasCartao=comprasCartao;
 </script>
 <script>
 /* Essencial · Governança Financeira (versão web) — gerado por build_gf.py. Não editar à mão. */
-window.GF_WEB=true;window.GF_VERSAO="27/12/2026 11:30";
+window.GF_WEB=true;window.GF_VERSAO="27/12/2026 12:10";
 async function gfImg(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,er)=>{im.onload=ok;im.onerror=er;im.src=url});
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85).split(',')[1]}finally{URL.revokeObjectURL(url)}}
@@ -588,7 +588,7 @@ const IC={chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 let IMP=null,S=null,tab='inicio',mes=curKey,db=null,me=null,store='local',saveT=null,saveFn=null,sample=null,downloads=null,ordem='juros',extra=0,pv='ano',locked=false,CATDB=null,ob=null;
 const novo=()=>({v:2,criado:Date.now(),perfil:{nome:'',casa:'',modo:'eu',renda:0,diaRenda:'05',operadora:'',plano:'',naoSei:false},familia:{pessoas:[],eu:''},ini:{valor:0,mes:curKey,por:'',em:0},itens:[],marcas:{},dividas:[],assinaturas:[],cartoes:[],bancos:[],bens:[],fechados:{},ops:{feitas:{},nao:{},taxa:{}},pin:null,rend:0,rendBase:null,livres:{}});
 
-const VERSAO_APP='27/12/2026 11:30';const versao=()=>window.GF_VERSAO||VERSAO_APP;
+const VERSAO_APP='27/12/2026 12:10';const versao=()=>window.GF_VERSAO||VERSAO_APP;
 let PF={lista:[]};
 async function pfLoad(){try{const l=localStorage.getItem('essencial2_perfis');if(l)PF=JSON.parse(l)}catch(e){}try{if(db&&me){const s=await db.doc('data/users/'+me+'/perfis').get();if(s.exists)PF=JSON.parse(s.data().json)}}catch(e){}}
 async function pfSave(){const b=JSON.stringify(PF);try{localStorage.setItem('essencial2_perfis',b)}catch(e){}try{if(db&&me&&store==='conta')await db.doc('data/users/'+me+'/perfis').set({json:b,em:Date.now()})}catch(e){toast('A cópia ficou salva só neste aparelho.')}}
@@ -1557,10 +1557,10 @@ function projetar(S0,ini,n){const S={...S0,bens:(S0.bens||[]).slice()};const PJU
   const dest=(S.bens||[]).find(b=>b.destino)||(S.bens||[]).find(b=>b.tipo==='investimento')||null;
   /* 18/12: o que foi guardado no mês de partida (marcado com o investimento escolhido) já entra nele, até o valor do mês ser atualizado */
   Object.entries(S0.marcas||{}).forEach(([k2,o])=>Object.entries(o||{}).forEach(([id,m])=>{if(!m)return;const it=k2===ini&&(S0.itens||[]).find(x=>x.id===id&&x.grupo==='guardar');if(!(it||m.gx===ini))return;invsDe(m).forEach(q=>{if(!q.bem||B[q.bem]==null)return;const bb=(S.bens||[]).find(x=>x.id===q.bem);if(bb&&bb.valorMes&&bb.valorMes>=ini)return;const x=+q.v||0;B[q.bem]+=x;base[q.bem]=(base[q.bem]||0)+x})}));
-  const out=[];let sobAc=0;/* 23/12 (pedido do André): a sobra prevista (ainda não investida) fica separada, rendendo como o destino */
-  for(let i=1;i<=n;i++){const k=addMp(ini,i),y=+k.slice(0,4);let ent=0,sai=0,rend=0,valz=0,saq=0;if(dest)sobAc*=1+taxaEm(dest,k);
+  const out=[];let sobAc=0,sobR=0;const RG={};/* 23/12 (pedido do André): a sobra prevista (ainda não investida) fica separada, rendendo como o destino */
+  for(let i=1;i<=n;i++){const k=addMp(ini,i),y=+k.slice(0,4);let ent=0,sai=0,rend=0,valz=0,saq=0;if(dest){const gs=sobAc*taxaEm(dest,k);sobAc+=gs;sobR+=gs}
     // 1) rendimento e valorização
-    (S.bens||[]).forEach(b=>{const t=taxaEm(b,k);const g=B[b.id]*t;B[b.id]+=g;if(['imovel','carro'].includes(b.tipo))valz+=g;else rend+=g});
+    (S.bens||[]).forEach(b=>{const t=taxaEm(b,k);const g=B[b.id]*t;B[b.id]+=g;RG[b.id]=(RG[b.id]||0)+g;if(['imovel','carro'].includes(b.tipo))valz+=g;else rend+=g});
     // teto (ex.: fundo da empresa): o excedente vai para o destino
     (S.bens||[]).forEach(b=>{if(+b.teto&&B[b.id]>+b.teto&&dest&&dest.id!==b.id){const x=B[b.id]-b.teto;B[b.id]-=x;base[b.id]=Math.min(base[b.id],B[b.id]);B[dest.id]+=x;base[dest.id]+=x}});
     // 2) aportes externos (não passam pela conta)
@@ -1598,7 +1598,7 @@ function projetar(S0,ini,n){const S={...S0,bens:(S0.bens||[]).slice()};const PJU
     /* empresa (conta PJ): o saldo da conta PJ (com o rendimento) entra no lugar dos bens da empresa; depois da última conta da PJ, a diferença fica parada */
     let pjx=0;if(PJU){if(k<=PJU){const emp=(S.bens||[]).filter(b=>b.emp||/fundo da empresa|a distribuir/i.test(b.nome||'')).reduce((a,b)=>a+(B[b.id]||0),0);const dev=k2=>itensTudo(k2).filter(i=>i.conta==='pj'&&i.tipo==='saida'&&/anterior/i.test(i.nome||'')).reduce((a,i)=>a+(+i.valor||0),0);const nx=addM(k,1);pjDel=resumoPJ(k).fimPrev-(nx<=PJU?dev(nx):dev(k))-emp}pjx=pjDel;cat.outros+=pjx}
     const tot=cat.livres+cat.prev+cat.imoveis+cat.carros+cat.outros+cat.dividas;
-    out.push({k,ent,sai,sobra,rend,valz,saq,pj:B.pj||0,pjx,...cat,tot,ir,liq:tot-ir,bens:Object.fromEntries((S.bens||[]).map(b=>[b.id,B[b.id]])),dd:Object.assign({},D),sob:sobAc,dest:dest?dest.id:null});
+    out.push({k,ent,sai,sobra,rend,valz,saq,pj:B.pj||0,pjx,...cat,tot,ir,liq:tot-ir,bens:Object.fromEntries((S.bens||[]).map(b=>[b.id,B[b.id]])),dd:Object.assign({},D),sob:sobAc,sobR,rg:Object.assign({},RG),dest:dest?dest.id:null});
   }
   return out}
 function anual(ser){const A={};ser.forEach(m=>{const y=m.k.slice(0,4);const a=A[y]=A[y]||{ano:y,ent:0,sai:0,sobra:0,rend:0};a.ent+=m.ent;a.saq=(a.saq||0)+m.saq;a.pj=m.pj;a.sai+=m.sai;a.sobra+=m.sobra;a.rend+=m.rend;Object.assign(a,{livres:m.livres,prev:m.prev,imoveis:m.imoveis,carros:m.carros,outros:m.outros,dividas:m.dividas,tot:m.tot,ir:m.ir,liq:m.liq})});return Object.values(A)}
@@ -1616,6 +1616,8 @@ function inflLinha(ano){const P=S.premissas||{},aa=+(P.inflLinha||0);if(!aa)retu
 /* 23/12 (pedido do André): no horizonte escolhido, cada investimento e bem com o valor estimado; a sobra prevista, que ainda não foi investida, numa linha à parte */
 const ehBemP=b=>b.tipo==='imovel'||b.tipo==='carro';
 function selDest(){const B=bensGuardar();if(!B.length)return '';const d=(B.find(b=>b.destino)||B[0]||{}).id;return `<label style="margin-top:12px;display:block">A sobra de cada mês vai para</label><select data-dest="1" aria-label="A sobra de cada mês vai para">${B.map(b=>`<option value="${esc(b.id)}"${b.id===d?' selected':''}>${esc(b.nome)}</option>`).join('')}</select>`}
+/* 27/12: o patrimônio de hoje só com o rendimento (sem contas, sobra, aportes, acontecimentos nem pagamento de dívidas) */
+function atualComRend(nm){const S0=gfS(),S2={...S0,itens:[],assinaturas:[],gastosC:[],eventos:[],marcas:{},bens:(S0.bens||[]).map(b=>({...b,aportes:[],saque:null})),dividas:(S0.dividas||[]).map(d=>({...d,juros:0,parcela:0,fim:null}))};const P=projetar(S2,curKey,nm);return P.length?P[P.length-1].tot:patHoje()}
 function invHorizonte(n){const pr=proj(n);if(!pr.length)return '';const Y=pr.filter(m=>m.k.slice(5)==='12');if(!Y.length)return '';const L=Y[Y.length-1],dI=L.dest;
   /* 23/12 (pedido do André): tabela com um ano por coluna (rola para a direita), já investido, sobra a investir, bens e o rendimento médio por mês de cada ano */
   const dvP=(m,b)=>S.dividas.filter(d=>d.bem===b.id).reduce((a,d)=>a+(m.dd[d.id]||0),0),vb=(m,b)=>(m.bens[b.id]||0)-(b.id===dI?(m.sob||0):0)-(ehBemP(b)?dvP(m,b):0),hj=b=>(+b.valor||0)-(ehBemP(b)?S.dividas.filter(d=>d.bem===b.id).reduce((a,d)=>a+(+d.saldo||0),0):0);
@@ -1640,7 +1642,9 @@ function vPlano(){if(!temCompleto())return gfTrava('Plano','Plano de 5, 10 e 15 
     h+=`<div class="sec">Próximos 12 meses</div><div class="card"><div class="row"><span>Entra nos 12 meses</span><b class="val in">${brl(s.reduce((a,x)=>a+x.ent,0))}</b></div><div class="row"><span>Sai nos 12 meses</span><b class="val">${brl(s.reduce((a,x)=>a+x.sai,0))}</b></div><div class="row"><span>Sobra investida</span><b class="val">${brl(s.reduce((a,x)=>a+x.ent-x.sai,0))}</b></div></div>`}
   if(HZ[pv]||pv==='ano'){const n=HZ[pv]||1,PR=proj(n),A=anual(PR),ult=A[A.length-1],fimM=PR[PR.length-1];
     /* 27/12 (pedido do André: "nada depois do IR… sempre Atual e daqui a 1 ano… conforme muda o mês vai ajustando"): patrimônio de hoje × daqui a N anos, contados a partir do mês atual */
-    h+=`<div class="sec">Patrimônio · atual e daqui a ${n} ano${n>1?'s':''}</div><div class="g2 hzc" style="margin-bottom:12px"><div class="card" style="margin:0"><div class="mut">Atual · ${curto(curKey)}</div><div class="big">${brl(patHoje())}</div><div class="note">valor de hoje</div></div><div class="card" style="margin:0"><div class="mut">Daqui a ${n} ano${n>1?'s':''} · ${curto(fimM.k)}</div><div class="big">${brl(fimM.tot)}</div><div class="note">estimado</div></div></div>`;
+    {/* 27/12 (pedido do André, print): 4 caixas menores; à esquerda Atual e, embaixo, Atual com rendimento; à direita Planejado investir e, embaixo, o Total (atual + planejado, com rendimento) */
+    const atP=patHoje(),acR=Math.round(atualComRend(PR.length)),invP=Math.round(fimM.tot)-acR,/* arredondado para a soma das caixas fechar no real */sg=x=>(x>0.5?'+':x<-0.5?'−':'')+brl(Math.abs(x));
+    h+=`<div class="sec">Patrimônio · atual e daqui a ${n} ano${n>1?'s':''}</div><div class="hz4" style="margin-bottom:12px"><div class="card ja"><div class="mut">Atual<br>${curto(curKey)} · já é seu</div><div class="big">${brl(atP)}</div></div><div class="card"><div class="mut">Planejado investir<br>com rendimento · até ${curto(fimM.k)}</div><div class="big">${sg(invP)}</div></div><div class="card"><div class="mut">Atual com rendimento<br>${curto(fimM.k)}</div><div class="big in">${brl(acR)}</div></div><div class="card"><div class="mut">Total · ${curto(fimM.k)}<br>atual + planejado</div><div class="big">${brl(fimM.tot)}</div></div></div>`}
     h+=invHorizonte(n);
     if(pv!=='ano')h+=`<div class="card"><div class="fig" id="fig" data-k="${n}"></div><p class="note">Linha: patrimônio total no fim de cada ano. ${esc(premissasTxt())} Valores nominais.${inflLinha(ult.ano)?' '+esc(inflLinha(ult.ano)):''}</p></div>`;
     h+=`<div class="card"><b>Ano a ano</b><div class="tblh"><span>Ano</span><span>Patrimônio</span></div>${A.map(a=>`<details class="yr"><summary><span>${a.ano}</span><span>${brl(a.tot)}</span></summary><div class="yrd">${[['Entradas no ano',a.ent],['Saídas no ano',a.sai],['Investido (entradas − saídas)',a.sobra],['Rendimento estimado',a.rend],['Investimentos livres',a.livres],['Previdências',a.prev],['Imóveis (valor − dívida)',a.imoveis],['Carros (valor − dívida)',a.carros],['Outros (FGTS e demais)',a.outros],['Outras dívidas',a.dividas]].filter(x=>Math.round(x[1])).map(([l,v])=>`<div class="row"><span>${l}</span><b class="val">${brl(v)}</b></div>`).join('')}</div></details>`).join('')}</div>`;
