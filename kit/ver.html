@@ -24,12 +24,13 @@ p{color:#3d4252;font-size:.95rem}
 <p id="d">Leia aqui mesmo, página por página. Para imprimir, baixe o PDF.</p>
 <a class="bt" id="pdf" href="#">Baixar o PDF para imprimir</a>
 <div class="dica" id="dica"></div>
+<p class="fv" id="fv" hidden style="text-align:center;font-size:14px;margin:10px 0 0">Sua impressora faz frente e verso? <a href="kit-3-potes-frente-e-verso.pdf" download>Baixe a versão frente e verso</a></p>
 <a class="bt o" id="wa" href="#">Mandar para o meu WhatsApp</a>
 <div id="pgs"></div>
 <div class="fim"><b>Gostou?</b><p style="margin-top:4px">Os outros materiais grátis e o planner Governe sua Vida estão na Biblioteca.</p><a class="bt o" href="./?o=ver">Voltar para a Biblioteca</a></div>
 </div>
 <script>
-const M={kids:['O Tesouro da Lia e do Léo','kit-3-potes.pdf',29,'Para imprimir, use frente e verso e escolha "virar na borda longa".'],
+const M={kids:['O Tesouro da Lia e do Léo','kit-3-potes.pdf',27,'Imprima em tamanho real (100%).'],
 jov:['Tesouro Jovem','tesouro-jovem.pdf',25,''],
 apr:['Apresentação do livro','apresentacao-do-livro.pdf',5,''],
 apps:['Comece em 5 minutos','comece-em-5-minutos.pdf',6,''],
@@ -45,6 +46,7 @@ if(!iab){pdf.href=arq;pdf.setAttribute('download','')}
 else if(and){pdf.href='intent://essencial.governancaexistencial.com.br/kit/'+arq+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(abs)+';end';pdf.textContent='Abrir no Chrome e baixar o PDF';dica.style.display='block';dica.textContent='O Instagram não baixa arquivos. O botão abre o PDF no Chrome: toque em "Continuar" no aviso.'}
 else{pdf.href='#';pdf.textContent='Como baixar o PDF';pdf.onclick=e=>{e.preventDefault();dica.style.display='block';dica.textContent='O Instagram não baixa arquivos. Toque em ⋯ (no canto de cima) e depois em "Abrir no navegador externo". Lá, toque em "Baixar o PDF".'}}
 pdf.addEventListener('click',()=>tk('ver_pdf'));
+if(id==='kids'&&!iab)document.getElementById('fv').hidden=false;
 const link='https://essencial.governancaexistencial.com.br/kit/ver.html?m='+id;
 const wa=document.getElementById('wa');wa.href='https://wa.me/?text='+encodeURIComponent(nome+' (grátis, Governança Existencial): '+link);wa.addEventListener('click',()=>tk('ver_wa'));
 let h='';for(let i=1;i<=n;i++)h+=`<div class="pg"><img src="ver/${id}/p${i}.jpg" alt="${nome}, página ${i}" loading="${i<3?'eager':'lazy'}" width="900" height="1273"><small>${i} de ${n}</small></div>`;
