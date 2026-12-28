@@ -4,25 +4,25 @@
 // GET ?payment_id=123     -> confere o pagamento; com &baixar=1 devolve o PDF
 // GET ?email=x@y.z        -> acha a compra por e-mail e devolve {ok,pid}
 // POST ?up=1 (x-chave)    -> guarda o PDF (só quem tem a chave; o código guarda só o hash); &v=fv = versão frente e verso
-const ARQ = (q) => q.get("v") === "fv" ? ["caderno-frente-e-verso.pdf", "caderno-da-base-2027-frente-e-verso.pdf"] : ["kit-2027-da-base.pdf", "caderno-da-base-2027.pdf"];
+const ARQ = (q) => q.get("v") === "fv" ? ["caderno-frente-e-verso.pdf", "governe-sua-vida-planner-90-dias-frente-e-verso.pdf"] : ["kit-2027-da-base.pdf", "governe-sua-vida-planner-90-dias.pdf"];
 import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 import { inc, rememberPayment, idsFor } from "../lib/count.mjs";
 
-const PRICE = 19.9, ITEM = "ge-kit-2027-da-base", TITLE = "Caderno da Base · 90 dias · Governança Existencial";
+const PRICE = 19.9, ITEM = "ge-kit-2027-da-base", TITLE = "Governe sua Vida · Planner de 90 dias · Governança Existencial";
 const KEY_HASH = "82a043d4d557a633844a4fceb23c4b59902e0b19b090fa60f91c71733c9afd45";
 // Página amigável quando o download não dá certo: nunca mostrar erro técnico a quem comprou.
 const ajuda = (pid, st) => {
   const pend = st === "pending" || st === "in_process";
   const msg = pend ? "Seu pagamento ainda está em análise no Mercado Pago. No Pix costuma ser na hora; no cartão, alguns minutos. Tente de novo daqui a pouco." : "Não consegui liberar o download por este link. Não se preocupe: se o pagamento foi feito, o seu caderno está garantido.";
-  const mail = "mailto:contatogovernancaexistencial@gmail.com?subject=" + encodeURIComponent("Caderno da Base · ajuda") + "&body=" + encodeURIComponent("Olá! Comprei o Caderno da Base e não consegui baixar.\nNúmero do pagamento: " + (pid || "") + "\nE-mail usado no pagamento: ");
+  const mail = "mailto:contatogovernancaexistencial@gmail.com?subject=" + encodeURIComponent("Governe sua Vida · ajuda") + "&body=" + encodeURIComponent("Olá! Comprei o planner Governe sua Vida e não consegui baixar.\nNúmero do pagamento: " + (pid || "") + "\nE-mail usado no pagamento: ");
   const b = "display:block;text-align:center;padding:14px;border-radius:10px;margin-top:10px;text-decoration:none;font-weight:700";
-  return new Response(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Caderno da Base · ajuda</title><body style="font-family:system-ui,sans-serif;background:#fbf6ea;color:#1f2a44;padding:24px;max-width:480px;margin:auto"><h2 style="margin-top:8px">${pend ? "Quase lá" : "Vamos resolver"}</h2><p style="line-height:1.5">${msg}</p><a style="${b};background:#1f2a44;color:#fff" href="/kit/#jc">Baixar pelo e-mail do pagamento</a><a style="${b};border:2px solid #b8913a;color:#1f2a44" href="${mail}">Escrever para a gente</a><a style="${b};border:2px solid #b8913a;color:#1f2a44" href="https://ig.me/m/governancaexistencial">Falar no direct</a><p style="font-size:.85rem;color:#6b6f7c;margin-top:18px">Respondemos e enviamos o seu caderno.<br>contatogovernancaexistencial@gmail.com</p></body>`, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  return new Response(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Governe sua Vida · ajuda</title><body style="font-family:system-ui,sans-serif;background:#fbf6ea;color:#1f2a44;padding:24px;max-width:480px;margin:auto"><h2 style="margin-top:8px">${pend ? "Quase lá" : "Vamos resolver"}</h2><p style="line-height:1.5">${msg}</p><a style="${b};background:#1f2a44;color:#fff" href="/kit/#jc">Baixar pelo e-mail do pagamento</a><a style="${b};border:2px solid #b8913a;color:#1f2a44" href="${mail}">Escrever para a gente</a><a style="${b};border:2px solid #b8913a;color:#1f2a44" href="https://ig.me/m/governancaexistencial">Falar no direct</a><p style="font-size:.85rem;color:#6b6f7c;margin-top:18px">Respondemos e enviamos o seu planner.<br>contatogovernancaexistencial@gmail.com</p></body>`, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 };
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const isKit = (p) => {
   const items = (p.additional_info && p.additional_info.items) || [];
-  return items.some((i) => i.id === ITEM) || /kit 2027 da base|caderno da base/i.test(String(p.description || ""));
+  return items.some((i) => i.id === ITEM) || /kit 2027 da base|caderno da base|governe sua vida/i.test(String(p.description || ""));
 };
 const ok = (p) => !!p && p.status === "approved" && Number(p.transaction_amount) >= PRICE - 0.001 && isKit(p);
 
@@ -53,7 +53,7 @@ export default async (req) => {
     const pid = q.get("sair").replace(/\D/g, "");
     if (!LK || q.get("h") !== tokSair(pid)) return new Response("Link inválido.", { status: 400 });
     const rec = (await mail.get(pid, { type: "json" })) || { sent: [] }; rec.off = true; await mail.setJSON(pid, rec);
-    return new Response("<meta charset=utf-8><meta name=viewport content='width=device-width'><p style='font-family:system-ui;padding:24px'>Pronto. Você não recebe mais os e-mails semanais do Caderno da Base.</p>", { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    return new Response("<meta charset=utf-8><meta name=viewport content='width=device-width'><p style='font-family:system-ui;padding:24px'>Pronto. Você não recebe mais os e-mails semanais do Governe sua Vida.</p>", { headers: { "Content-Type": "text/html; charset=utf-8" } });
   }
   if (q.get("marcar")) {
     if (!chaveOk()) return json({ error: "chave" }, 403);
@@ -61,7 +61,7 @@ export default async (req) => {
     const rec = (await mail.get(pid, { type: "json" })) || { sent: [] }; if (!rec.sent.includes(w)) rec.sent.push(w); await mail.setJSON(pid, rec);
     return json({ ok: true });
   }
-  // Boas-vindas na hora: compras aprovadas nos últimos 3 dias que ainda não receberam o e-mail "Seu Caderno chegou".
+  // Boas-vindas na hora: compras aprovadas nos últimos 3 dias que ainda não receberam o e-mail "Seu planner chegou".
   if (q.get("bvok")) {
     if (!chaveOk()) return json({ error: "chave" }, 403);
     const pid = q.get("bvok").replace(/\D/g, "");
