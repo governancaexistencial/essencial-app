@@ -138,6 +138,9 @@ export default async (req) => {
       if (rec.off) continue;
       const week = Math.floor((Date.now() - Date.parse(p.date_approved || p.date_created)) / 864e5 / 7) + 1;
       if (week >= 1 && week <= 12 && !rec.sent.includes(week)) lista.push({ pid, email, week, sair: u.origin + "/.netlify/functions/kit?sair=" + pid + "&h=" + tokSair(pid) });
+      // Dia 2 depois da compra (w=100): "comece por 1 folha".
+      const dias = (Date.now() - Date.parse(p.date_approved || p.date_created)) / 864e5;
+      if (dias >= 2 && dias < 5 && !rec.sent.includes(100)) lista.push({ pid, email, week: 100, sair: u.origin + "/.netlify/functions/kit?sair=" + pid + "&h=" + tokSair(pid) });
     }
     return json({ lista });
   }
