@@ -49,6 +49,48 @@ export default async (req) => {
   const chaveOk = () => LK && hk(req.headers.get("x-lista") || "") === hk(LK);
   const tokSair = (pid) => hk(LK + ":sair:" + pid).slice(0, 24);
   const mail = getStore({ name: "kitmail", consistency: "strong" });
+  // Sequência de e-mails da lista do livro (dias 1, 3 e 5 depois do cadastro com e-mail). Store "leads".
+  const leads = getStore({ name: "leads", consistency: "strong" });
+  const lkey = (e) => hk(String(e).toLowerCase()).slice(0, 32);
+  const tokLead = (k) => hk(LK + ":lead:" + k).slice(0, 24);
+  if (q.get("lead")) {
+    if (!chaveOk()) return json({ error: "chave" }, 403);
+    let b = {}; try { b = await req.json(); } catch (e) {}
+    const email = String(b.email || "").trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return json({ error: "email" }, 400);
+    const k = lkey(email), old = await leads.get(k, { type: "json" });
+    if (!old) await leads.setJSON(k, { email, o: String(b.o || "").slice(0, 40), em: Date.now(), sent: [] });
+    return json({ ok: true, novo: !old });
+  }
+  if (q.get("leadsair")) {
+    const k = q.get("leadsair").replace(/[^a-f0-9]/g, "");
+    if (!LK || q.get("h") !== tokLead(k)) return new Response("Link inválido.", { status: 400 });
+    const rec = await leads.get(k, { type: "json" }); if (rec) { rec.off = true; await leads.setJSON(k, rec); }
+    return new Response("<meta charset=utf-8><meta name=viewport content='width=device-width'><p style='font-family:system-ui;padding:24px'>Pronto. Você não recebe mais os e-mails da lista do livro. Quando o livro sair, quem está na lista é avisado primeiro só se quiser: é só voltar à Biblioteca.</p>", { headers: { "Content-Type": "text/html; charset=utf-8" } });
+  }
+  if (q.get("leadok")) {
+    if (!chaveOk()) return json({ error: "chave" }, 403);
+    const k = q.get("leadok").replace(/[^a-f0-9]/g, ""), st = Number(q.get("s") || 0);
+    const rec = await leads.get(k, { type: "json" }); if (rec && !rec.sent.includes(st)) { rec.sent.push(st); await leads.setJSON(k, rec); }
+    return json({ ok: true });
+  }
+  if (q.get("leads")) {
+    if (!chaveOk()) return json({ error: "chave" }, 403);
+    const comprou = new Set();
+    try { const r = await fetch("https://api.mercadopago.com/v1/payments/search?status=approved&sort=date_approved&criteria=desc&range=date_approved&begin_date=NOW-100DAYS&end_date=NOW&limit=100", H);
+      if (r.ok) for (const p of (await r.json()).results || []) if (ok(p) && p.payer && p.payer.email) comprou.add(String(p.payer.email).toLowerCase()); } catch (e) {}
+    const lista = []; const { blobs } = await leads.list();
+    for (const bl of blobs) {
+      const rec = await leads.get(bl.key, { type: "json" }); if (!rec || rec.off) continue;
+      const dias = Math.floor((Date.now() - rec.em) / 864e5);
+      for (const st of [1, 3, 5]) {
+        if (rec.sent.includes(st) || dias < st || dias > st + 2) continue;
+        if (st > 1 && comprou.has(rec.email)) continue;
+        lista.push({ k: bl.key, email: rec.email, s: st, sair: u.origin + "/.netlify/functions/kit?leadsair=" + bl.key + "&h=" + tokLead(bl.key) }); break;
+      }
+    }
+    return json({ lista, total: blobs.length });
+  }
   if (q.get("sair")) {
     const pid = q.get("sair").replace(/\D/g, "");
     if (!LK || q.get("h") !== tokSair(pid)) return new Response("Link inválido.", { status: 400 });
