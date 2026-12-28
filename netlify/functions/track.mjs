@@ -20,7 +20,8 @@ export default async (req) => {
     } catch (x) {}
     return new Response(null, { status: 204, headers: H });
   }
-  if (!OK.has(e)) return new Response(null, { status: 204, headers: H });
+  // origem da Biblioteca: kv_ visita, bo_ cadastro, kc_ clique no planner, kp_ compra (?o= da página)
+  if (!OK.has(e) && !/^(kv|bo|kc|kp)_[a-z0-9]{1,12}$/.test(e)) return new Response(null, { status: 204, headers: H });
   try {
     const dia = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10); // horário de Brasília
     const s = getStore({ name: "metricas", consistency: "strong" });

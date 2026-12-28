@@ -160,9 +160,10 @@ body:not(.lib) .it:not(.livre) a{display:none}body.lib .it em,.it.livre em{displ
 <script>
 const F='/.netlify/functions/', $=s=>document.querySelector(s), q=new URLSearchParams(location.search);
 const tk=e=>{try{if(!navigator.webdriver)navigator.sendBeacon(F+'track?e='+e)}catch(x){}};
-if(document.visibilityState==='visible')tk('kit_v');else document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tk('kit_v')},{once:true});
-function liberar(pid){$('#pago').hidden=false;$('#baixar').href=F+'kit?baixar=1&v=fv&payment_id='+pid;$('#baixar1').href=F+'kit?baixar=1&payment_id='+pid;$('#pago').scrollIntoView({behavior:'smooth'})}
-document.querySelectorAll('[data-comprar]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='Abrindo o pagamento…';
+const ORI=(()=>{let o=(q.get('o')||'').replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,12);try{if(o)localStorage.setItem('bib_o',o);else o=localStorage.getItem('bib_o')||''}catch(x){}return o||'direto'})();
+const vis=()=>{tk('kit_v');tk('kv_'+ORI)};if(document.visibilityState==='visible')vis();else document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')vis()},{once:true});
+function liberar(pid){try{if(!localStorage.getItem('kp_'+pid)){localStorage.setItem('kp_'+pid,'1');tk('kp_'+ORI)}}catch(x){}$('#pago').hidden=false;$('#baixar').href=F+'kit?baixar=1&v=fv&payment_id='+pid;$('#baixar1').href=F+'kit?baixar=1&payment_id='+pid;$('#pago').scrollIntoView({behavior:'smooth'})}
+document.querySelectorAll('[data-comprar]').forEach(b=>b.onclick=async()=>{tk('kc_'+ORI);b.disabled=true;b.textContent='Abrindo o pagamento…';
  try{const r=await fetch(F+'kit?comprar=1');const d=await r.json();if(d.url){location.href=d.url;return}}catch(x){}
  b.disabled=false;b.textContent='Quero o planner · R$ 19,90';alert('Não consegui abrir o pagamento agora. Tente de novo em instantes.')});
 const pid=(q.get('payment_id')||q.get('collection_id')||'').replace(/\D/g,'');
@@ -182,7 +183,7 @@ $('#fl').addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,v=
  if(f.empresa.value)return;
  const body=new URLSearchParams({'form-name':'lista-imersao',pilar:'biblioteca_'+orig,contato:v,aceite:'sim'}).toString();
  fetch('https://governancaexistencial.com.br/apresentacao.html',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).catch(()=>{});
- SS('bib_ok','1');tk('bib_ok');lib();$('#liv').scrollIntoView({behavior:'smooth'})});
+ SS('bib_ok','1');tk('bib_ok');tk('bo_'+ORI);lib();$('#liv').scrollIntoView({behavior:'smooth'})});
 document.querySelectorAll('[data-bi]').forEach(a=>a.addEventListener('click',()=>tk('bib_'+a.dataset.bi)));
 if(/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent))document.querySelectorAll('.cpg.iab').forEach(x=>x.hidden=false);if(/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent))document.querySelectorAll('.fvl').forEach(x=>x.style.display='none');if(/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent))document.querySelectorAll('a[download][data-bi]').forEach(x=>{x.removeAttribute('download');x.href='ver.html?m='+x.dataset.bi;if(!x.closest('.lbt'))x.textContent='Ler e baixar'});
 const io=new IntersectionObserver(es=>{if(document.body.classList.contains('lib'))return;$('#bar').style.display=es.some(e=>e.isIntersecting)?'none':'block'});document.querySelectorAll('#liv,#pago,#pend,#falhou').forEach(x=>io.observe(x));
