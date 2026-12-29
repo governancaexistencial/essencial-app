@@ -45,21 +45,21 @@ details{background:#fff;border:1px solid #e3d6b4;border-radius:12px;padding:11px
 
 <div class="cx" id="cx">
  <form class="nao" id="fm" novalidate>
-  <p><b>Deixe o seu e-mail para entrar.</b> As tarefas da semana chegam nele toda terça.</p>
   <input class="hp" name="empresa" tabindex="-1" autocomplete="off">
-  <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Seu melhor e-mail">
-  <div class="er" id="er">Confira o e-mail. Exemplo: nome@gmail.com</div>
-  <button class="bt" type="submit">Quero entrar na Turma 1</button>
-  <p class="ac">Ao entrar, você recebe os e-mails da Turma e do livro. Sem spam, e você sai quando quiser. <a href="https://governancaexistencial.com.br/privacidade.html">Privacidade</a></p>
+  <button class="bt" type="submit">Entrar na Turma 1</button>
+  <p style="margin:16px 0 6px;font-size:.92rem"><b>Quer receber também por e-mail?</b> (opcional) Toda terça, a tarefa da semana.</p>
+  <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail (opcional)">
+  <div class="er" id="er">Confira o e-mail. Exemplo: nome@gmail.com</div>
+  <p class="ac">Com e-mail, você recebe os e-mails da Turma e do livro. Sem spam, e você sai quando quiser. <a href="https://governancaexistencial.com.br/privacidade.html">Privacidade</a></p>
  </form>
  <div class="ok">
   <h3>Pronto, você está na Turma 1! 🎉</h3>
-  <p>Começamos na terça, 19/01. Confira o seu e-mail: a mensagem de boas-vindas já está chegando (se não achar, veja no spam ou em Promoções).</p>
-  <div class="pas"><b>Passo 1 · Abra o app grátis</b> e deixe na tela do celular. É nele que você faz as tarefas e vê o seu antes e depois.</div>
-  <a class="bt" href="/app/?o=turma" id="bapp">Abrir o app grátis</a>
+  <p>Começamos na terça, 19/01.<span id="oke"> Confira o seu e-mail: a mensagem de boas-vindas já está chegando (se não achar, veja no spam ou em Promoções).</span></p>
+  <div class="pas"><b>Passo 1 · Entre no canal Turma 1 · 30 dias</b> no Instagram. É por lá que a turma se comunica: avisos, lembretes e a tarefa de cada semana. No perfil, o canal fica logo abaixo da bio.</div>
+  <a class="bt" href="https://www.instagram.com/governancaexistencial/" id="bcanal">Abrir o perfil no Instagram</a>
+  <div class="pas" style="margin-top:20px"><b>Passo 2 · Baixe o app grátis</b> e deixe na tela do celular. É nele que você faz o diagnóstico, as tarefas do dia e vê o seu antes e depois.</div>
+  <a class="bt bt2" href="/app/?o=turma" id="bapp">Abrir o app grátis</a>
   <p class="peq">Já tem o app? Abra pelo ícone e toque em “Está na Turma 1? Toque aqui”.</p>
-  <div class="pas" style="margin-top:20px"><b>Passo 2 · Entre no canal Turma 1 · 30 dias</b> no Instagram. É lá que a turma se comunica, com os avisos da semana. No perfil, o canal fica logo abaixo da bio.</div>
-  <a class="bt bt2" href="https://www.instagram.com/governancaexistencial/" id="bcanal">Abrir o perfil no Instagram</a>
   <p class="peq"><a href="roteiro.html?o=turmaok" id="brot2">📋 Ver o roteiro dos 30 dias ›</a></p>
   <a class="up" href="planner.html?o=turma" id="bpl"><img src="capa.jpg" alt=""><span><small>Quer ir além dos 30 dias?</small><b>Governe sua Vida · Planner de 90 dias + app completo por 1 ano</b><em>R$ 19,90 · conhecer ›</em></span></a>
  </div>
@@ -67,7 +67,7 @@ details{background:#fff;border:1px solid #e3d6b4;border-radius:12px;padding:11px
 
 <h2>Como funciona</h2>
 <ol>
- <li><b>Terça: a tarefa chega</b>Uma tarefa por pilar no seu e-mail, para fazer quando der durante a semana.</li>
+ <li><b>Terça: a tarefa chega</b>Uma tarefa por pilar no canal da turma (e no e-mail, se você deixou), para fazer quando der durante a semana.</li>
  <li><b>No dia a dia: o app acompanha</b>Grátis, no celular: 4 tarefas simples e um espaço para anotar como foi o dia.</li>
  <li><b>Toda semana: a turma no canal</b>No canal Turma 1 · 30 dias do Instagram: avisos, lembretes e ânimo para seguir junto.</li>
  <li><b>Sábado: você conta como foi</b>Marca o que fez e envia pelo app em 10 segundos. Ninguém da turma vê o que você mandou.</li>
@@ -100,10 +100,11 @@ const vis=()=>{tk('tur_v');tk('kv_'+ORI)};if(document.visibilityState==='visible
 const ok=()=>{$('#cx').classList.add('feito')};
 if(LS('turma_ok'))ok();
 $('#fm').addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,v=$('#em').value.trim().toLowerCase();
- if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)){const zap=!v.includes('@')&&v.replace(/\D/g,'').length>=8;$('#er').innerHTML=zap?'As tarefas chegam por e-mail. Não usa e-mail? <a href="https://ig.me/m/governancaexistencial" style="color:#e8c770">Chame a gente no direct</a> que a gente te ajuda.':'Confira o e-mail. Exemplo: nome@gmail.com';$('#cx').classList.add('bad');$('#em').focus();return}$('#cx').classList.remove('bad');
+ if(v&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)){$('#er').textContent='Confira o e-mail ou deixe em branco. Exemplo: nome@gmail.com';$('#cx').classList.add('bad');$('#em').focus();return}$('#cx').classList.remove('bad');
  if(f.empresa.value)return;
- const body=new URLSearchParams({'form-name':'lista-imersao',pilar:'biblioteca_'+ORI+'_turma',contato:v,aceite:'sim'}).toString();
- fetch('https://governancaexistencial.com.br/apresentacao.html',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).catch(()=>{});
+ if(v){const body=new URLSearchParams({'form-name':'lista-imersao',pilar:'biblioteca_'+ORI+'_turma',contato:v,aceite:'sim'}).toString();
+ fetch('https://governancaexistencial.com.br/apresentacao.html',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).catch(()=>{})}else tk('tur_sem');
+ $('#oke').style.display=v?'':'none';
  SS('bib_ok','1');SS('turma_ok','1');tk('bib_turma');tk('bo_'+ORI);window.fbq&&fbq('track','Lead',{content_name:'Turma 1'});ok();$('#cx').scrollIntoView({behavior:'smooth',block:'start'})});
 $('#bapp').addEventListener('click',()=>tk('tur_app'));$('#bcanal').addEventListener('click',()=>tk('tur_canal'));$('#bpl').addEventListener('click',()=>tk('tur_pl'));$('#brot').addEventListener('click',()=>tk('tur_rot'));$('#brot2').addEventListener('click',()=>tk('tur_rot'));
 </script></body></html>
