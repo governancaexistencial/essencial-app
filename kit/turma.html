@@ -46,8 +46,8 @@ details{background:#fff;border:1px solid #e3d6b4;border-radius:12px;padding:11px
 <div class="cx" id="cx">
  <form class="nao" id="fm" novalidate>
   <input class="hp" name="empresa" tabindex="-1" autocomplete="off">
-  <button class="bt" type="submit">Entrar na Turma 1</button>
-  <p class="ac" style="margin-top:8px">Ao tocar, você entra na Turma 1 e autoriza receber os avisos dela no canal do Instagram. Pode sair quando quiser.</p>
+  <button class="bt" type="submit">Entrar na Turma 1 e no canal</button>
+  <p class="ac" style="margin-top:8px">Ao tocar, o Instagram abre no canal Turma 1 · 30 dias: toque em Participar. Você autoriza receber os avisos da Turma e pode sair quando quiser.</p>
   <p style="margin:16px 0 6px;font-size:.92rem"><b>Quer receber também por e-mail?</b> (opcional) Toda terça, a tarefa da semana.</p>
   <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail (opcional)">
   <div class="er" id="er">Confira o e-mail. Exemplo: nome@gmail.com</div>
@@ -55,8 +55,8 @@ details{background:#fff;border:1px solid #e3d6b4;border-radius:12px;padding:11px
  </form>
  <div class="cn">
   <h3>Falta só um passo para entrar</h3>
-  <div class="pas"><b>Entre no canal Turma 1 · 30 dias</b> no Instagram. A Turma acontece lá: avisos, lembretes e a tarefa de cada semana. No perfil, o canal fica logo abaixo da bio. Toque em Participar.</div>
-  <a class="bt" href="https://www.instagram.com/governancaexistencial/" id="bcanal">Abrir o perfil no Instagram</a>
+  <div class="pas"><b>Entre no canal Turma 1 · 30 dias</b>: toque no botão abaixo, o Instagram abre no canal, toque em <b>Participar</b>. Depois volte aqui e toque em “Já entrei no canal”.</div>
+  <a class="bt" href="https://www.instagram.com/channel/SnXnP1wb-Hd0mJwl/" id="bcanal">Abrir o canal no Instagram</a>
   <button class="bt bt2" type="button" id="bjaentrei">✓ Já entrei no canal</button>
   <p class="peq">Estar na Turma 1 é estar no canal. Sem o canal, você não recebe os avisos da turma.</p>
  </div>
@@ -104,6 +104,9 @@ const tk=e=>{try{if(!navigator.webdriver)navigator.sendBeacon(F+'track?e='+e)}ca
 const LS=k=>{try{return localStorage.getItem(k)}catch(x){return null}},SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(x){}};
 const ORI=((q.get('o')||'').replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,12))||(LS('bib_o')||'turma');
 const vis=()=>{tk('tur_v');tk('kv_'+ORI)};if(document.visibilityState==='visible')vis();else document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')vis()},{once:true});
+const CH='https://www.instagram.com/channel/SnXnP1wb-Hd0mJwl/',AND=/Android/i.test(navigator.userAgent);
+const chURL=()=>AND?'intent://www.instagram.com/channel/SnXnP1wb-Hd0mJwl/#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url='+encodeURIComponent('https://ig.me/m/governancaexistencial')+';end':CH;
+const abreCanal=()=>{tk('tur_canal');try{location.href=chURL()}catch(x){}};
 const ok=()=>{$('#cx').classList.remove('canal');$('#cx').classList.add('feito')};const canal=()=>{$('#cx').classList.add('canal')};
 if(LS('turma_ok')){ok();$('#okt').textContent='Você já está na Turma 1 ✓';$('#oke').style.display='none'}else if(LS('turma_ent'))canal();
 $('#bjaentrei').addEventListener('click',()=>{SS('turma_ok','1');tk('tur_jaent');ok();$('#cx').scrollIntoView({behavior:'smooth',block:'start'})});
@@ -114,6 +117,6 @@ $('#fm').addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,v=
  if(v){const body=new URLSearchParams({'form-name':'lista-imersao',pilar:'biblioteca_'+ORI+'_turma',contato:v,aceite:'sim'}).toString();
  fetch('https://governancaexistencial.com.br/apresentacao.html',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).catch(()=>{})}else tk('tur_sem');
  $('#oke').style.display=v?'':'none';
- SS('bib_ok','1');SS('turma_ent','1');tk('bib_turma');tk('bo_'+ORI);window.fbq&&fbq('track','Lead',{content_name:'Turma 1'});canal();$('#cx').scrollIntoView({behavior:'smooth',block:'start'})});
-$('#bapp').addEventListener('click',()=>tk('tur_app'));$('#bcanal').addEventListener('click',()=>tk('tur_canal'));$('#bpl').addEventListener('click',()=>tk('tur_pl'));$('#brot').addEventListener('click',()=>tk('tur_rot'));$('#brot2').addEventListener('click',()=>tk('tur_rot'));
+ SS('bib_ok','1');SS('turma_ent','1');tk('bib_turma');tk('bo_'+ORI);window.fbq&&fbq('track','Lead',{content_name:'Turma 1'});canal();setTimeout(abreCanal,350);$('#cx').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#bapp').addEventListener('click',()=>tk('tur_app'));$('#bcanal').addEventListener('click',e=>{e.preventDefault();abreCanal()});$('#bpl').addEventListener('click',()=>tk('tur_pl'));$('#brot').addEventListener('click',()=>tk('tur_rot'));$('#brot2').addEventListener('click',()=>tk('tur_rot'));
 </script></body></html>
