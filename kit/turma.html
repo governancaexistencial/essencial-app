@@ -47,13 +47,14 @@ details{background:#fff;border:1px solid #e3d6b4;border-radius:12px;padding:11px
  <form class="nao" id="fm" novalidate>
   <input class="hp" name="empresa" tabindex="-1" autocomplete="off">
   <button class="bt" type="submit">Entrar na Turma 1</button>
+  <p class="ac" style="margin-top:8px">Ao tocar, você entra na Turma 1 e autoriza receber os avisos dela no canal do Instagram. Pode sair quando quiser.</p>
   <p style="margin:16px 0 6px;font-size:.92rem"><b>Quer receber também por e-mail?</b> (opcional) Toda terça, a tarefa da semana.</p>
   <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail (opcional)">
   <div class="er" id="er">Confira o e-mail. Exemplo: nome@gmail.com</div>
   <p class="ac">Com e-mail, você recebe os e-mails da Turma e do livro. Sem spam, e você sai quando quiser. <a href="https://governancaexistencial.com.br/privacidade.html">Privacidade</a></p>
  </form>
  <div class="ok">
-  <h3>Pronto, você está na Turma 1! 🎉</h3>
+  <h3 id="okt">Pronto, você está na Turma 1! 🎉</h3>
   <p>Começamos na terça, 19/01.<span id="oke"> Confira o seu e-mail: a mensagem de boas-vindas já está chegando (se não achar, veja no spam ou em Promoções).</span></p>
   <div class="pas"><b>Passo 1 · Entre no canal Turma 1 · 30 dias</b> no Instagram. É por lá que a turma se comunica: avisos, lembretes e a tarefa de cada semana. No perfil, o canal fica logo abaixo da bio.</div>
   <a class="bt" href="https://www.instagram.com/governancaexistencial/" id="bcanal">Abrir o perfil no Instagram</a>
@@ -62,6 +63,7 @@ details{background:#fff;border:1px solid #e3d6b4;border-radius:12px;padding:11px
   <p class="peq">Já tem o app? Abra pelo ícone e toque em “Está na Turma 1? Toque aqui”.</p>
   <p class="peq"><a href="roteiro.html?o=turmaok" id="brot2">📋 Ver o roteiro dos 30 dias ›</a></p>
   <a class="up" href="planner.html?o=turma" id="bpl"><img src="capa.jpg" alt=""><span><small>Quer ir além dos 30 dias?</small><b>Governe sua Vida · Planner de 90 dias + app completo por 1 ano</b><em>R$ 19,90 · conhecer ›</em></span></a>
+  <p class="peq" style="text-align:center;margin-top:18px"><a href="#" id="bsair" style="color:#c9c3b3">Não quero mais participar da Turma</a></p>
  </div>
 </div>
 
@@ -98,7 +100,8 @@ const LS=k=>{try{return localStorage.getItem(k)}catch(x){return null}},SS=(k,v)=
 const ORI=((q.get('o')||'').replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,12))||(LS('bib_o')||'turma');
 const vis=()=>{tk('tur_v');tk('kv_'+ORI)};if(document.visibilityState==='visible')vis();else document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')vis()},{once:true});
 const ok=()=>{$('#cx').classList.add('feito')};
-if(LS('turma_ok'))ok();
+if(LS('turma_ok')){ok();$('#okt').textContent='Você já está na Turma 1 ✓';$('#oke').style.display='none'}
+document.addEventListener('click',e=>{if(e.target.id!=='bsair')return;e.preventDefault();if(!confirm('Sair da Turma 1? Você pode entrar de novo quando quiser.'))return;try{localStorage.removeItem('turma_ok')}catch(x){}tk('tur_sair');$('#cx').classList.remove('feito');$('#okt').textContent='Pronto, você está na Turma 1! 🎉';$('#oke').style.display='';$('#cx').scrollIntoView({block:'start'})});
 $('#fm').addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,v=$('#em').value.trim().toLowerCase();
  if(v&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)){$('#er').textContent='Confira o e-mail ou deixe em branco. Exemplo: nome@gmail.com';$('#cx').classList.add('bad');$('#em').focus();return}$('#cx').classList.remove('bad');
  if(f.empresa.value)return;
