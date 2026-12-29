@@ -22,7 +22,7 @@ input{width:100%;font-size:1.05rem;padding:14px;border:1px solid #c9bd9c;border-
 .er{display:none;color:#ffb4a8;font-size:.85rem;margin-top:6px}.bad .er{display:block}
 .ac{font-size:.75rem;margin-top:10px;color:#b9c1d3}.ac a{color:#e8c770}
 .hp{position:absolute;left:-9999px}
-.ok{display:none}.cn{display:none}.canal .cn{display:block}.canal .nao{display:none}.cn h3{color:#f6f1e7;margin:0 0 12px}.feito .ok{display:block}.feito .nao{display:none}
+.ok{display:none}.cn{display:none}.canal .cn{display:block}.canal .nao{display:none}.cn h3{color:#f6f1e7;margin:0 0 12px}.feito .ok{display:block}.feito .nao{display:none}.sa{display:none}.saiu .sa{display:block}.saiu .nao{display:none}.sa h3{color:#f6f1e7;margin:0 0 12px}
 .ok h3{font-family:Georgia,serif;font-size:1.35rem;color:#fff;margin-bottom:6px}
 .pas{background:#fff;color:#13254a;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.92rem}.pas b{color:#13254a}
 .peq{font-size:.82rem;margin-top:12px}.q4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.q4 div{background:#fff;border:1px solid #e3d6b4;border-radius:12px;padding:10px;font-size:.84rem;line-height:1.35;color:#3d4252}.q4 b{display:block;color:#13254a;font-size:.9rem;margin-bottom:2px}.rot{display:block;text-align:center;margin-top:12px;color:#8a6a1f;font-weight:700}.up{display:flex;gap:12px;align-items:center;text-decoration:none;border:1px solid #3a4c74;border-radius:12px;padding:10px;margin-top:16px}.up img{width:52px;border-radius:4px}.up small{display:block;color:#e8c770;font-size:.75rem;font-weight:700}.up b{display:block;color:#fff;font-size:.88rem;line-height:1.3}.up em{display:block;color:#dfe4ee;font-style:normal;font-size:.8rem;margin-top:2px}.peq a{color:#e8c770}
@@ -52,6 +52,13 @@ details{background:#fff;border:1px solid #e3d6b4;border-radius:12px;padding:11px
   <button class="bt" type="submit" style="margin-top:14px">Entrar na Turma 1 e no canal</button>
   <p class="ac" style="margin-top:8px">Ao tocar, o Instagram abre no canal Turma 1 · 30 dias: toque em Participar. Você autoriza receber os avisos da Turma (e os e-mails, se deixou o seu) e pode sair quando quiser. <a href="https://governancaexistencial.com.br/privacidade.html">Privacidade</a></p>
  </form>
+ <div class="sa">
+  <h3>Você saiu da Turma 1</h3>
+  <p style="margin:0 0 14px">Falta só sair do canal: toque no botão, o Instagram abre no canal Turma 1 · 30 dias; toque no nome do canal, no topo, e em <b>Sair do canal</b>.</p>
+  <a class="bt" href="https://www.instagram.com/channel/SnXnP1wb-Hd0mJwl/" id="bsaican">Abrir o canal para sair</a>
+  <p class="ac" id="saie" style="margin-top:10px">Para parar os e-mails, responda qualquer e-mail da Turma com a palavra "sair".</p>
+  <p class="peq" style="text-align:center;margin-top:16px"><a href="#" id="bvolta" style="color:#c9c3b3">Mudei de ideia: quero entrar de novo</a></p>
+ </div>
  <div class="cn">
   <h3>Falta só um passo para entrar</h3>
   <div class="pas"><b>Entre no canal Turma 1 · 30 dias</b>: toque no botão abaixo, o Instagram abre no canal, toque em <b>Participar</b>. Depois volte aqui e toque em “Já entrei no canal”.</div>
@@ -108,7 +115,7 @@ const abreCanal=()=>{tk('tur_canal');try{location.href=chURL()}catch(x){}};
 const ok=()=>{$('#cx').classList.remove('canal');$('#cx').classList.add('feito');$('#oke').style.display=LS('turma_em')?'':'none'};const canal=()=>{$('#cx').classList.add('canal')};
 if(LS('turma_ok')){ok();$('#okt').textContent='Você já está na Turma 1 ✓';$('#oke').style.display='none'}else if(LS('turma_ent'))canal();
 $('#bjaentrei').addEventListener('click',()=>{SS('turma_ok','1');tk('tur_jaent');ok();$('#cx').scrollIntoView({behavior:'smooth',block:'start'})});
-document.addEventListener('click',e=>{if(e.target.id!=='bsair')return;e.preventDefault();if(!confirm('Sair da Turma 1? Para sair de vez, saia também do canal no Instagram: abra o canal, toque no nome dele no topo e em Sair do canal.'))return;try{localStorage.removeItem('turma_ok');localStorage.removeItem('turma_ent');localStorage.removeItem('turma_em')}catch(x){}tk('tur_sair');$('#cx').classList.remove('feito','canal');$('#okt').textContent='Pronto, você está na Turma 1! 🎉';$('#oke').style.display='';$('#cx').scrollIntoView({block:'start'})});
+document.addEventListener('click',e=>{const id=e.target.id;if(id==='bsaican'){e.preventDefault();tk('tur_saican');abreCanal();return}if(id==='bvolta'){e.preventDefault();$('#cx').classList.remove('saiu');$('#cx').scrollIntoView({block:'start'});return}if(id!=='bsair')return;e.preventDefault();if(!confirm('Sair da Turma 1?'))return;const tinhaEm=!!LS('turma_em');try{localStorage.removeItem('turma_ok');localStorage.removeItem('turma_ent');localStorage.removeItem('turma_em')}catch(x){}tk('tur_sair');$('#cx').classList.remove('feito','canal');$('#cx').classList.add('saiu');$('#saie').style.display=tinhaEm?'':'none';$('#okt').textContent='Pronto, você está na Turma 1! 🎉';$('#oke').style.display='';$('#cx').scrollIntoView({block:'start'})});
 $('#fm').addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,v=$('#em').value.trim().toLowerCase();
  if(v&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)){$('#er').textContent='Confira o e-mail ou deixe em branco. Exemplo: nome@gmail.com';$('#cx').classList.add('bad');$('#em').focus();return}$('#cx').classList.remove('bad');
  if(f.empresa.value)return;
