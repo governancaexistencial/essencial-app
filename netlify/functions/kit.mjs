@@ -59,9 +59,10 @@ export default async (req) => {
     const email = String(b.email || "").trim().toLowerCase();
     if (!/^\S+@\S+\.\S+$/.test(email)) return json({ error: "email" }, 400);
     const k = lkey(email), old = await leads.get(k, { type: "json" });
-    const tu = /turma/.test(String(b.o || ""));
+    const saiu = /turmasaiu/.test(String(b.o || "")), tu = !saiu && /turma/.test(String(b.o || ""));
+    if (saiu) { if (old) { old.turma = 0; old.tsaiu = Date.now(); await leads.setJSON(k, old); } return json({ ok: true, saiu: true }); }
     if (!old) await leads.setJSON(k, { email, o: String(b.o || "").slice(0, 40), em: Date.now(), sent: [], ...(tu ? { turma: 1, tem: Date.now() } : {}) });
-    else if (tu && !old.turma) { old.turma = 1; old.tem = Date.now(); await leads.setJSON(k, old); }
+    else if (tu && !old.turma) { old.turma = 1; old.tem = Date.now(); delete old.tsaiu; await leads.setJSON(k, old); }
     return json({ ok: true, novo: !old });
   }
   if (q.get("leadsair")) {
@@ -83,7 +84,7 @@ export default async (req) => {
       if (r.ok) for (const p of (await r.json()).results || []) if (ok(p) && p.payer && p.payer.email) comprou.add(String(p.payer.email).toLowerCase()); } catch (e) {}
     const lista = []; const { blobs } = await leads.list();
     for (const bl of blobs) {
-      const rec = await leads.get(bl.key, { type: "json" }); if (!rec || rec.off || rec.turma) continue; // Turma 1: recebe os e-mails da turma, não a sequência de venda
+      const rec = await leads.get(bl.key, { type: "json" }); if (!rec || rec.off || rec.turma || rec.tsaiu) continue; // Turma 1: recebe os e-mails da turma, não a sequência de venda
       const dias = Math.floor((Date.now() - rec.em) / 864e5);
       for (const st of [1, 3, 5]) {
         if (rec.sent.includes(st) || dias < st || dias > st + 2) continue;
