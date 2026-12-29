@@ -365,6 +365,8 @@ nav button.on{color:#6a521d;font-weight:700}
 </style>
 </head>
 <body>
+<div id="ldr" style="position:fixed;inset:0;z-index:99999;background:#f6f1e7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:Georgia,serif;color:#14213d"><div style="width:64px;height:64px;border-radius:50%;background:#14213d;color:#e9c46a;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold">GE</div><div style="font-size:18px">Governança Existencial</div><div style="font:14px Arial,sans-serif;color:#5a6274">Abrindo o app…</div></div>
+<script>setTimeout(function(){var l=document.getElementById("ldr");if(l)l.remove()},20000)</script>
 <div class="app">
   <div class="sky"><div class="sun"></div></div>
   <div class="top"><span class="pill" id="hoje"></span><span style="display:flex;gap:6px"><button class="selo" id="selo" data-act="plano">Teste</button><button class="selo" data-act="ajustes" aria-label="Ajustes">⚙</button></span></div>
@@ -1230,7 +1232,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
   case 'respirar':respirar();break;
  }});
 
-const VERSAO='29/12/2026 12:50';
+const VERSAO='29/12/2026 13:50';
 if(/governancaexistencial\.com\.br$|netlify\.app$/.test(location.hostname)){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);const a=document.createElement('link');a.rel='apple-touch-icon';a.href='apple-touch-icon.png';document.head.appendChild(a);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}}
 /* Devocional · textos sugeridos, em aprovação · versículos na Almeida Revista e Corrigida (conferir antes de publicar)
    cada um: t tema, v versículo, r referência, x reflexão (2 frases), o oração, q pergunta para pensar, h para hoje (1 ação) */
@@ -1519,6 +1521,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
   case 'resps':{const R=LS.get('resp',{}),K=Object.keys(R).sort((a,b)=>(R[b].em||'').localeCompare(R[a].em||''));abrir('Minhas respostas',K.length?K.map(k=>`<div class="li" style="display:block;cursor:default"><small>${dtHr(R[k].em)} · ${esc(R[k].t||'')}</small><b style="font-weight:600;font-size:14px;display:block;margin-top:4px">${esc(R[k].q)}</b><p style="margin:6px 0 0;font-size:15px">${esc(R[k].txt)}</p></div>`).join(''):'<p>Ainda não há respostas. No último passo do devocional, escreva o que pensou.</p>')}break;
  }});
 consertaHist();try{recalcPts()}catch(e){}try{const R=LS.get('capReg',{}),L=LS.get('capOk',[]);let m=0;L.sort((x,y)=>x-y).forEach(n=>{if(!R[n]&&n<=Object.keys(R).length+1+m){R[n]={txt:'Marcado como praticado na versão anterior do app.',em:agora()};m++}});if(m)LS.set('capReg',R)}catch(e){}$('acoes').addEventListener('scroll',()=>{clearTimeout(window.__ad);window.__ad=setTimeout(acDots,60)},{passive:true});moods();palavras();acoes();pilares();jornada();princ();mand();trechos();leituras();inicio();saudar();(()=>{const F=LS.get('acoes_'+dk,[]);if(F.length&&!diaFeitos().length)F.forEach(i=>marcaDia('a'+i,true))})();desafio();minBtn();trilha();fin();if(!LS.get('bv',0)&&!navigator.webdriver)setTimeout(boasVindas,300);let a0='hoje';try{a0=sessionStorage.getItem('ge_aba')||'hoje'}catch(e){}d1();aba(a0);leituraDia();tudoV2();voltaPagamento();try{cupomLink()}catch(e){}tk('ge_open');usoDias();setTimeout(()=>{try{navVoltar()}catch(e){}},0);if(LS.get('d1',dk)<dk)tk('ge_volta');try{const q=new URLSearchParams(location.search).get('o'),O={ig:'ge_o_ig',st:'ge_o_st',am:'ge_o_am',dm:'ge_o_dm',ge:'ge_o_ge',pl:'ge_o_pl',turma:'ge_o_tu'};if(q==='turma'){LS.set('turma',1);try{home()}catch(e){}}if(q&&O[q]&&!LS.get('origem','')){LS.set('origem',q);tk(O[q])}if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)tk('ge_app')}catch(e){}window.addEventListener('appinstalled',()=>tk('ge_inst'));if($('verTxt'))$('verTxt').textContent='versão '+VERSAO;
+;try{document.getElementById("ldr").remove()}catch(e){}
 </script>
 <form name="turma-semana" data-netlify="true" netlify-honeypot="bot" hidden><input name="semana"><input name="dias_feitos"><textarea name="dias"></textarea><textarea name="notas"></textarea><textarea name="extra"></textarea><textarea name="depoimento"></textarea><input name="autoriza"><input name="turma"><input name="nome"><input name="versao"><input name="bot"></form>
 <form name="ge-feedback" data-netlify="true" netlify-honeypot="bot" hidden><input name="tipo"><textarea name="texto"></textarea><input name="contato"><textarea name="tecnico"></textarea><input name="bot"></form>
