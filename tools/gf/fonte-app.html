@@ -317,7 +317,7 @@ const IC={chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 let IMP=null,S=null,tab='inicio',mes=curKey,db=null,me=null,store='local',saveT=null,saveFn=null,sample=null,downloads=null,ordem='juros',extra=0,pv='ano',locked=false,CATDB=null,ob=null;
 const novo=()=>({v:2,criado:Date.now(),perfil:{nome:'',casa:'',modo:'eu',renda:0,diaRenda:'05',operadora:'',plano:'',naoSei:false},familia:{pessoas:[],eu:''},ini:{valor:0,mes:curKey,por:'',em:0},itens:[],marcas:{},dividas:[],assinaturas:[],cartoes:[],bancos:[],bens:[],fechados:{},ops:{feitas:{},nao:{},taxa:{}},pin:null,rend:0,rendBase:null,livres:{}});
 
-const VERSAO_APP='31/12/2026 19:20';const versao=()=>window.GF_VERSAO||VERSAO_APP;
+const VERSAO_APP='31/12/2026 20:10';const versao=()=>window.GF_VERSAO||VERSAO_APP;
 let PF={lista:[]};
 async function pfLoad(){try{const l=localStorage.getItem('essencial2_perfis');if(l)PF=JSON.parse(l)}catch(e){}try{if(db&&me){const s=await db.doc('data/users/'+me+'/perfis').get();if(s.exists)PF=JSON.parse(s.data().json)}}catch(e){}}
 async function pfSave(){const b=JSON.stringify(PF);try{localStorage.setItem('essencial2_perfis',b)}catch(e){}try{if(db&&me&&store==='conta')await db.doc('data/users/'+me+'/perfis').set({json:b,em:Date.now()})}catch(e){toast('A cópia ficou salva só neste aparelho.')}}
