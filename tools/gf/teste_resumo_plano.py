@@ -35,11 +35,14 @@ with sync_playwright() as p:
     ac = 100000 * 1.01 ** 12; fv = 1000 * ((1.01 ** 12 - 1) / 0.01)
     t('atual = hoje', abs(at - 100000) < 1, at)
     t('planejado = 12 meses de 1 mil, sem rendimento', abs(pl - 12000) < 1, pl)
-    t('atual com rendimento = 100 mil a 1% por 12 meses + rendimento da sobra', abs(acr - (ac + fv - 12000)) < 1, (acr, ac, fv))
+    t('atual com rendimento = só os 100 mil a 1% por 12 meses (sem colocar mais nada)', abs(acr - ac) < 1, (acr, ac))
     ft = pg.inner_text('.hzs').replace('\xa0', ' ') if pg.locator('.hzs').count() else ''
     t('rodapé: investimento médio de 1 mil por mês', 'Investimento: média de R$ 1.000 por mês (12 meses).' in ft, ft)
     t('rodapé sem saídas', 'Saídas' not in ft, ft)
-    t('total = atual com rendimento + planejado', abs(tot - (acr + pl)) < 0.5, (acr, pl, tot))
+    t('total = atual com rendimento + planejado + rendimento do planejado', abs(tot - (acr + pl + (fv - 12000))) < 1.5, (acr, pl, tot))
+    t('rodapé explica a soma', 'rende' in ft and '= R$' in ft, ft)
+    tb = {l.split('\t')[0]: l.split('\t') for l in pg.inner_text('.hzt').split('\n')}
+    t('atual com rendimento = já investido da tabela', abs(acr - num(tb['Já investido'][-1])) < 1.5, tb.get('Já investido'))
     t('datas do período', 'dez/27' in pg.inner_text('.hz4') and 'dez/26' in pg.inner_text('.hz4'))
     t('caixa do atual em cinza, as outras em branco', 'ja' in (cx.nth(0).get_attribute('class') or '') and all('ja' not in (cx.nth(i).get_attribute('class') or '') for i in range(1, 4)))
     hs = [cx.nth(i).bounding_box()['height'] for i in range(4)]
@@ -50,7 +53,7 @@ with sync_playwright() as p:
     go(pg, '5')
     v5 = [val(pg.locator('.hz4 .card'), i) for i in range(4)]
     t('5 anos: planejado = 60 mil', abs(v5[1] - 60000) < 1, v5)
-    t('5 anos: atual com rendimento', abs(v5[2] - (100000 * 1.01 ** 60 + 1000 * ((1.01 ** 60 - 1) / 0.01) - 60000)) < 2, v5)
+    t('5 anos: atual com rendimento', abs(v5[2] - 100000 * 1.01 ** 60) < 2, v5)
     # salário acaba em dez/28: de jan/29 em diante saem 2 mil por mês dos investimentos
     pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('essencial2'));S.itens.find(i=>i.id==='sal').fim='2028-12';localStorage.setItem('essencial2',JSON.stringify(S))})()")
     pg.reload(); pg.wait_for_timeout(1000); pg.click('.tab[data-t="plano"]'); pg.wait_for_timeout(300)
@@ -60,7 +63,10 @@ with sync_playwright() as p:
         c = pg.locator('.hz4 .card'); a, p_, r, tt = [val(c, i) for i in range(4)]
         pls.append(p_); ft = nt.inner_text().replace('\xa0', ' ') if (nt := pg.locator('.hzs')).count() else ''
         us = num(ft.split('meses, ')[-1].split(' no total')[0]) if 'Saídas' in ft else 0
-        t(f'{pv}: atual com rendimento (já sem as saídas) + planejado = total', abs(r + p_ - tt) < 0.5, (r, p_, us, tt))
+        tb = {l.split('\t')[0]: l.split('\t') for l in pg.inner_text('.hzt').split('\n')}
+        sob = num(tb['Sobra a investir'][-1].replace('−', '-'))
+        t(f'{pv}: atual com rendimento (menos as saídas) + sobra da tabela = total', abs(r + sob - tt) < 1.5, (r, sob, tt))
+        t(f'{pv}: linha de saídas na tabela quando há saídas', (not us) or ('Saídas (tiradas)' in tb), list(tb))
         t(f'{pv}: atual com rendimento nunca maior que o total quando há saídas', not us or r <= tt, (r, tt))
         hs = [c.nth(i).bounding_box()['height'] for i in range(4)]
         t(f'{pv}: caixas do mesmo tamanho', max(hs) - min(hs) < 1, hs)
@@ -80,7 +86,7 @@ with sync_playwright() as p:
     t('meses: ‹ apagado no 1 e › no 12', pg.locator('[data-hzs="1"]').is_enabled())
     c = pg.locator('.hz4 .card'); a, p_, r, tt = [val(c, i) for i in range(4)]
     t('meses: planejado = 3 meses de 1 mil', abs(p_ - 3000) < 1, p_)
-    t('meses: atual com rendimento + planejado = total', abs(r + p_ - tt) < 0.5, (r, p_, tt))
+    t('meses: atual com rendimento = 100 mil a 1% por 3 meses', abs(r - 100000 * 1.01 ** 3) < 1, (r, p_, tt))
     t('planejado não baixa com as saídas', all(pls[i + 1] >= pls[i] for i in range(len(pls) - 1)), pls)
     t('sem erros na página', not errs, errs)
     b.close()
