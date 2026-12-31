@@ -8,7 +8,7 @@ def t(n, c, x=""):
     global ok, falhas
     if c: ok += 1
     else: falhas += 1; print("FALHOU:", n, x)
-BASE = """S.itens=[{id:'sal',nome:'Salário',tipo:'entrada',grupo:'entradas',valor:12000,dia:'05',inicio:'2026-12'},
+BASE = """S.itens=[{id:'sal',nome:'Salário',tipo:'entrada',grupo:'entradas',valor:12000,dia:'05',inicio:'2026-12',auto:false},
 {id:'merc',nome:'Supermercado',tipo:'saida',grupo:'mercado',valor:3000,dia:'21',inicio:'2026-12',cartao:'c1'},
 {id:'pet',nome:'Pet',tipo:'saida',grupo:'outros',valor:400,dia:'21',inicio:'2026-12',cartao:'c1'}];
 S.assinaturas=[];S.dividas=[];S.marcas={};S.fechados={};S.familia.eu=S.familia.eu||'p1';

@@ -12,8 +12,8 @@ def t(n, c, e=""):
 S = {"v": 2, "criado": 0, "perfil": {"nome": "Teste", "casa": "", "modo": "eu", "renda": 10000, "diaRenda": "05"},
      "familia": {"pessoas": [{"id": "p1", "nome": "Teste"}], "eu": "p1"}, "ini": {"valor": 5000, "mes": "2026-12", "por": "p1", "em": 0},
      "itens": [
-        {"id": "sal", "nome": "Salário", "tipo": "entrada", "grupo": "entradas", "valor": 10000, "dia": "5", "inicio": "2026-12", "fim": None},
-        {"id": "alu", "nome": "Aluguel", "tipo": "saida", "grupo": "casa", "valor": 3000, "dia": "5", "inicio": "2026-12", "fim": None},
+        {"id": "sal", "nome": "Salário", "tipo": "entrada", "grupo": "entradas", "valor": 10000, "dia": "5", "inicio": "2026-12", "fim": None, "auto": False},
+        {"id": "alu", "nome": "Aluguel", "tipo": "saida", "grupo": "casa", "valor": 3000, "dia": "5", "inicio": "2026-12", "fim": None, "auto": False},
         {"id": "gs", "nome": "Guardar a sobra", "tipo": "saida", "grupo": "guardar", "valor": 0, "dia": "20", "inicio": "2026-12", "fim": None, "sobra": True}],
      "marcas": {}, "dividas": [], "assinaturas": [], "cartoes": [], "bancos": [], "bens": [], "fechados": {},
      "ops": {"feitas": {}, "nao": {}, "taxa": {}}, "pin": None, "rend": 0, "rendBase": None, "livres": {}}

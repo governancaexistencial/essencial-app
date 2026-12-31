@@ -13,8 +13,8 @@ def t(n, c, e=""):
 S = {"v": 2, "criado": 0, "perfil": {"nome": "Teste", "casa": "", "modo": "eu", "renda": 6000, "diaRenda": "05"},
      "familia": {"pessoas": [{"id": "p1", "nome": "Teste"}], "eu": "p1"}, "ini": {"valor": 5000, "mes": "2026-12", "por": "p1", "em": 0},
      "itens": [
-        {"id": "sal", "nome": "Salário", "tipo": "entrada", "grupo": "entradas", "valor": 6000, "dia": "5", "inicio": "2026-12", "fim": None},
-        {"id": "alu", "nome": "Aluguel", "tipo": "saida", "grupo": "casa", "valor": 2000, "dia": "5", "inicio": "2026-12", "fim": None},
+        {"id": "sal", "nome": "Salário", "tipo": "entrada", "grupo": "entradas", "valor": 6000, "dia": "5", "inicio": "2026-12", "fim": None, "auto": False},
+        {"id": "alu", "nome": "Aluguel", "tipo": "saida", "grupo": "casa", "valor": 2000, "dia": "5", "inicio": "2026-12", "fim": None, "auto": False},
         {"id": "luz", "nome": "Luz", "tipo": "saida", "grupo": "casa", "valor": 300, "dia": "15", "inicio": "2026-12", "fim": None},
         {"id": "esc", "nome": "Escola", "tipo": "saida", "grupo": "filhos", "valor": 1000, "dia": "20", "inicio": "2026-12", "fim": None},
         {"id": "net", "nome": "Internet", "tipo": "saida", "grupo": "casa", "valor": 150, "dia": "10", "inicio": "2026-12", "fim": None},
