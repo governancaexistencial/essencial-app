@@ -56,7 +56,7 @@ with sync_playwright() as p:
         # botão PDF do ano em Mais
         pg.click('.tab[data-t="mais"]'); pg.wait_for_timeout(200)
         pg.click("#bRel"); pg.wait_for_timeout(200); pg.click(".sheet #bAno"); pg.wait_for_selector("#anoOk")
-        t(f"{w} PDF do ano: explica como salvar", "Salvar como PDF" in pg.inner_text(".sheet"))
+        t(f"{w} PDF do ano: diz que sai deitado", "folha deitada" in pg.inner_text(".sheet"))
         pg.click("#anoOk"); pg.wait_for_timeout(800)
         t(f"{w} PDF do ano: abre para imprimir", pg.locator("#gfPrint").count() == 1 and "mês a mês" in pg.evaluate("document.getElementById('gfPrint').contentDocument.body.innerText"))
         # usuário sem investimentos: nada inventado (sem patrimônio nem página 2) e nomes como cadastrados
