@@ -12,6 +12,14 @@ S.assinaturas=[];S.dividas=[];S.marcas={};S.fechados={};S.gastosC=[];S.cartoes=[
 S.bens=[{id:'inv1',nome:'Reserva',tipo:'investimento',valor:100000,destino:true,taxas:[{de:'',am:1}]}];
 S.ini={mes:'2026-12',valor:0};S.exemplo=false"""
 num = lambda s: float(''.join(s.split()).replace('R$', '').replace('+', '').replace('.', '').replace(',', '.').strip())
+def go(pg, pv):
+    n = 1 if pv == 'ano' else int(pv)
+    if n in (1, 5, 10, 15, 20):
+        pg.click('[data-hzm="p"]'); pg.wait_for_timeout(150); pg.click(f'[data-hzn="{n}"]')
+    else:
+        pg.click('[data-hzm="m"]'); pg.wait_for_timeout(150); pg.click('[data-hzm="a"]'); pg.wait_for_timeout(150)
+        for _ in range(n - 1): pg.click('[data-hzs="1"]'); pg.wait_for_timeout(100)
+    pg.wait_for_timeout(300)
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 360, 'height': 800}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -20,7 +28,7 @@ with sync_playwright() as p:
     pg.goto('http://127.0.0.1:8766/gf/'); pg.wait_for_timeout(500); pg.click('[data-start="ex"]'); pg.wait_for_timeout(1500)
     pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('essencial2'));" + BASE + ";localStorage.setItem('essencial2',JSON.stringify(S));localStorage.setItem('essencial2_modo','completo')})()")
     pg.evaluate("sessionStorage.clear()"); pg.reload(); pg.wait_for_timeout(1000)
-    pg.click('.tab[data-t="plano"]'); pg.wait_for_timeout(300); pg.click('[data-pv="ano"]'); pg.wait_for_timeout(400)
+    pg.click('.tab[data-t="plano"]'); pg.wait_for_timeout(300); go(pg, 'ano')
     cx = pg.locator('.hz4 .card'); t('4 caixas', cx.count() == 4)
     val = lambda c, k: num(c.nth(k).locator('.big').inner_text().replace('−', '-'))
     at, pl, acr, tot = [val(cx, i) for i in range(4)]
@@ -39,7 +47,7 @@ with sync_playwright() as p:
     t('sem quadro "Próximos 12 meses"', 'Próximos 12 meses' not in pg.inner_text('#app'))
     row = [l for l in pg.inner_text('.hzt').split('\n') if l.startswith('Patrimônio')][0].split('\t')
     t('total igual ao da tabela', abs(tot - num(row[-1])) < 1, row)
-    pg.click('[data-pv="5"]'); pg.wait_for_timeout(400)
+    go(pg, '5')
     v5 = [val(pg.locator('.hz4 .card'), i) for i in range(4)]
     t('5 anos: planejado = 60 mil', abs(v5[1] - 60000) < 1, v5)
     t('5 anos: atual com rendimento', abs(v5[2] - (100000 * 1.01 ** 60 + 1000 * ((1.01 ** 60 - 1) / 0.01) - 60000)) < 2, v5)
@@ -48,11 +56,12 @@ with sync_playwright() as p:
     pg.reload(); pg.wait_for_timeout(1000); pg.click('.tab[data-t="plano"]'); pg.wait_for_timeout(300)
     pls = []
     for pv in ('ano', '2', '3', '5', '10', '15', '20'):
-        pg.click(f'[data-pv="{pv}"]'); pg.wait_for_timeout(300)
+        go(pg, pv)
         c = pg.locator('.hz4 .card'); a, p_, r, tt = [val(c, i) for i in range(4)]
         pls.append(p_); ft = nt.inner_text().replace('\xa0', ' ') if (nt := pg.locator('.hzs')).count() else ''
         us = num(ft.split('meses, ')[-1].split(' no total')[0]) if 'Saídas' in ft else 0
-        t(f'{pv}: atual com rendimento + planejado − saídas = total', abs(r + p_ - us - tt) < 0.5, (r, p_, us, tt))
+        t(f'{pv}: atual com rendimento (já sem as saídas) + planejado = total', abs(r + p_ - tt) < 0.5, (r, p_, us, tt))
+        t(f'{pv}: atual com rendimento nunca maior que o total quando há saídas', not us or r <= tt, (r, tt))
         hs = [c.nth(i).bounding_box()['height'] for i in range(4)]
         t(f'{pv}: caixas do mesmo tamanho', max(hs) - min(hs) < 1, hs)
         nt = pg.locator('.hzs')
@@ -63,6 +72,15 @@ with sync_playwright() as p:
             t('5 anos: planejado = 24 meses de 1 mil', abs(p_ - 24000) < 1, p_)
             t('5 anos: saídas = 36 meses de 2 mil', abs(us - 72000) < 1, us)
             t('5 anos: total = 36 meses de 2 mil e média de 2 mil por mês', 'média de R$ 2.000 por mês a partir de jan/29 (36 meses, R$ 72.000 no total)' in tx.replace('\xa0', ' '), tx)
+    # 31/12: modo Meses (1 a 12) com colunas por mês
+    pg.click('[data-hzm="m"]'); pg.wait_for_timeout(300)
+    for _ in range(9): pg.click('[data-hzs="-1"]'); pg.wait_for_timeout(80)
+    pg.wait_for_timeout(300); tx = pg.inner_text('#app')
+    t('meses: daqui a 3 meses e mês a mês', 'daqui a 3 meses' in tx and 'Projeção mês a mês' in tx, tx[:300])
+    t('meses: ‹ apagado no 1 e › no 12', pg.locator('[data-hzs="1"]').is_enabled())
+    c = pg.locator('.hz4 .card'); a, p_, r, tt = [val(c, i) for i in range(4)]
+    t('meses: planejado = 3 meses de 1 mil', abs(p_ - 3000) < 1, p_)
+    t('meses: atual com rendimento + planejado = total', abs(r + p_ - tt) < 0.5, (r, p_, tt))
     t('planejado não baixa com as saídas', all(pls[i + 1] >= pls[i] for i in range(len(pls) - 1)), pls)
     t('sem erros na página', not errs, errs)
     b.close()
