@@ -77,6 +77,19 @@ export default async (req) => {
     const rec = await leads.get(k, { type: "json" }); if (rec && !rec.sent.includes(st)) { rec.sent.push(st); await leads.setJSON(k, rec); }
     return json({ ok: true });
   }
+  if (q.get("todos")) { // campanhas pontuais aprovadas pelo André: todos os contatos com e-mail que não saíram
+    if (!chaveOk()) return json({ error: "chave" }, 403);
+    const lista = []; const { blobs } = await leads.list();
+    for (const bl of blobs) { const rec = await leads.get(bl.key, { type: "json" }); if (!rec || rec.off) continue;
+      lista.push({ k: bl.key, email: rec.email, turma: rec.turma ? 1 : 0, saiu: rec.tsaiu ? 1 : 0, camp: rec.camp || [], sair: u.origin + "/.netlify/functions/kit?leadsair=" + bl.key + "&h=" + tokLead(bl.key) }); }
+    return json({ lista, total: blobs.length });
+  }
+  if (q.get("campok")) { // marca campanha enviada (não manda 2 vezes)
+    if (!chaveOk()) return json({ error: "chave" }, 403);
+    const k = q.get("campok").replace(/[^a-f0-9]/g, ""), c = String(q.get("c") || "").slice(0, 20);
+    const rec = await leads.get(k, { type: "json" }); if (rec) { rec.camp = rec.camp || []; if (!rec.camp.includes(c)) rec.camp.push(c); await leads.setJSON(k, rec); }
+    return json({ ok: true });
+  }
   if (q.get("leads")) {
     if (!chaveOk()) return json({ error: "chave" }, 403);
     const comprou = new Set();
