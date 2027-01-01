@@ -81,6 +81,14 @@ export default async (req) => {
     if (!old || !old.gratis) await inc("kit_gratis");
     return json({ ok: true, g: k, h: tokG(k) });
   }
+  if (q.get("uso")) { // quem pegou o planner grátis: abriu o app (1º dia) e em quantos dias usou; nada do que a pessoa escreve vem junto
+    const k = String(q.get("g") || "").replace(/[^a-f0-9]/g, "");
+    if (!LK || q.get("h") !== tokG(k)) return json({ ok: false }, 400);
+    const rec = await leads.get(k, { type: "json" }); if (!rec) return json({ ok: false }, 404);
+    const dia = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    if (rec.appd !== dia) { rec.app = rec.app || Date.now(); rec.appd = dia; rec.dias = (rec.dias || 0) + 1; await leads.setJSON(k, rec); await inc("pl_guso"); }
+    return json({ ok: true });
+  }
   if (q.get("g")) {
     const k = q.get("g").replace(/[^a-f0-9]/g, "");
     if (!LK || q.get("h") !== tokG(k)) return ajuda("", "link");
@@ -89,14 +97,6 @@ export default async (req) => {
     await inc("kit_gratis_bx");
     try { const rec = await leads.get(k, { type: "json" }); if (rec) { rec.bx = rec.bx || Date.now(); rec.bxn = (rec.bxn || 0) + 1; await leads.setJSON(k, rec); } } catch (e) {}
     return new Response(pdf, { headers: { "Content-Type": "application/pdf", "Content-Disposition": 'attachment; filename="' + ARQ(q)[1] + '"', "Cache-Control": "no-store" } });
-  }
-  if (q.get("uso")) { // quem pegou o planner grátis: abriu o app (1º dia) e em quantos dias usou; nada do que a pessoa escreve vem junto
-    const k = String(q.get("g") || "").replace(/[^a-f0-9]/g, "");
-    if (!LK || q.get("h") !== tokG(k)) return json({ ok: false }, 400);
-    const rec = await leads.get(k, { type: "json" }); if (!rec) return json({ ok: false }, 404);
-    const dia = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
-    if (rec.appd !== dia) { rec.app = rec.app || Date.now(); rec.appd = dia; rec.dias = (rec.dias || 0) + 1; await leads.setJSON(k, rec); await inc("pl_guso"); }
-    return json({ ok: true });
   }
   if (q.get("leadsair")) {
     const k = q.get("leadsair").replace(/[^a-f0-9]/g, "");
