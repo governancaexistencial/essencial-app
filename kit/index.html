@@ -170,7 +170,7 @@ const orig=(q.get('o')||'').replace(/[^a-z0-9]/gi,'').slice(0,12)||'kit';(()=>{c
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){er.textContent='Confira o e-mail. Exemplo: nome@gmail.com';return}
   b.disabled=true;b.textContent='Liberando…';
   try{const d=await(await fetch(F+'kit?gratis=1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,o:ORI})})).json();
-   if(d.ok){SS('pl_g',d.g+':'+d.h);SS('bib_ok','1');
+   if(d.ok){SS('pl_g',d.g+':'+d.h);SS('bib_ok','1');SS('pl_email',e);
     const body=new URLSearchParams({'form-name':'lista-imersao',contato:e,aceite:'sim',pilar:'plannerjan_'+ORI.replace(/turma/g,'tu')}).toString();
     fetch('https://governancaexistencial.com.br/apresentacao.html',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).catch(()=>{});
     tk('pl_gr');tk('bo_'+ORI);tk('bib_pl');window.fbq&&fbq('track','Lead',{content_name:'Planner janeiro'});lib();pronto();setTimeout(()=>{location.href='planner.html?o='+orig},350);return}

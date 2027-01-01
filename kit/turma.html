@@ -31,7 +31,7 @@ a{color:#13254a}
 <meta property="og:image" content="https://essencial.governancaexistencial.com.br/kit/capa-guia.jpg">
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2095359821006422');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2095359821006422&ev=PageView&noscript=1"/></noscript>
-</head><body><div class="w">
+<style>.pr{display:block;text-align:center;margin-top:14px;padding:13px 10px;border:1.5px dashed #c9a24e;border-radius:12px;color:#13254a;font-weight:700;text-decoration:none;background:#fdf8ea}.pr[hidden]{display:none}</style></head><body><div class="w">
 <div class="k">Grátis · online · no seu tempo</div>
 <h1>2027 não precisa ser <i>igual a 2026.</i></h1>
 <p class="sub">30 dias para colocar a vida em ordem: fé, saúde, família e trabalho. Poucos minutos por dia, quando você puder.</p>
@@ -55,6 +55,7 @@ a{color:#13254a}
 <a class="bt" id="bapp" href="/app/?o=turma">Abrir o app</a>
 <div class="ps">2 · O CANAL DA TURMA NO INSTAGRAM</div>
 <a class="bt o" id="bcan" href="#">Entrar no canal</a>
+<a class="pr" id="bpl" href="planner.html?o=turma" hidden>🎁 Seu presente: planner&nbsp;+&nbsp;app&nbsp;grátis&nbsp;›</a>
 <p class="nt"><a href="roteiro.html?o=turma">Ver as 4 semanas ›</a> · <a href="#" id="sair">Quero sair</a></p>
 </div>
 <div class="au"><img src="andre.jpg" alt="Andre Ocana"><span><b>Com Andre Ocana.</b> 30 anos no varejo, da base à diretoria. Casado há mais de 20 anos, pai da Sophia e escrevendo o livro da Governança Existencial.</span></div>
@@ -69,6 +70,13 @@ const CH='https://www.instagram.com/channel/SnXnP1wb-Hd0mJwl/',AND=/Android/i.te
 const chURL=()=>AND?'intent://www.instagram.com/channel/SnXnP1wb-Hd0mJwl/#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url='+encodeURIComponent('https://ig.me/m/governancaexistencial')+';end':CH;
 const ok=()=>{$('#ent').hidden=true;$('#ok').hidden=false};
 if(LS('turma_ok')&&LS('turma_em'))ok();
+try{const pe=LS('turma_email')||LS('pl_email');if(pe&&!$('#em').value)$('#em').value=pe}catch(x){}
+(()=>{const B=$('#bpl');if(Date.now()>=Date.parse('2027-02-01T03:00:00Z'))return;B.hidden=false;
+ B.onclick=async ev=>{tk('tur_pl');const e=LS('turma_email')||'';if((LS('pl_g')||'').split(':').length===2||!e)return;ev.preventDefault();B.textContent='Liberando…';
+  try{const d=await(await fetch(F+'kit?gratis=1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,o:'tu'+ORI.replace(/turma/g,'')})})).json();
+   if(d.ok){LS('pl_g',d.g+':'+d.h);LS('pl_email',e);const body=new URLSearchParams({'form-name':'lista-imersao',contato:e,aceite:'sim',pilar:'plannerjan_tu'+ORI.replace(/turma/g,'')}).toString();
+    fetch('https://governancaexistencial.com.br/apresentacao.html',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).catch(()=>{});tk('pl_gr')}}catch(x){}
+  location.href='planner.html?o=turma'}})();
 $('#bcan').onclick=e=>{e.preventDefault();tk('tur_canal');location.href=chURL()};
 $('#bapp').onclick=()=>tk('tur_app');
 $('#f').onsubmit=ev=>{ev.preventDefault();const e=$('#em').value.trim().toLowerCase();$('#er').textContent='';
