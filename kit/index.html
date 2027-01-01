@@ -84,7 +84,12 @@ details{background:#fff;border:1px solid #e3d6b4;border-radius:10px;padding:10px
 <!-- Meta Pixel (GE) -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2095359821006422');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2095359821006422&ev=PageView&noscript=1"/></noscript>
-<style>body{text-wrap:balance}</style></head><body><div class="w">
+<style>.jan{background:#fff;border:1.5px solid #c9a24e;border-radius:14px;padding:12px 14px;margin:0 0 16px;text-align:left}.jan .r{display:flex;gap:12px;align-items:center}.jan .r img{width:62px;border-radius:4px;border:1px solid #d9c9a3;flex:none}.jan .k{color:#8a6a1c}.jan b.t{display:block;font-family:Georgia,serif;font-size:1.18rem;color:#13254a;line-height:1.2;margin-top:2px}.jan small{display:block;font-size:.86rem;color:#555;margin-top:3px}.jan input{margin-top:10px}.jan .bt{margin-top:8px}.jan .ga{font-size:.78rem;color:#666;margin-top:6px;text-align:center}.jan .msg:empty{display:none}.jan.ok form{display:none}.jan .okb{display:none}.jan.ok .okb{display:block}</style><style>body{text-wrap:balance}</style></head><body><div class="w">
+<div class="jan" id="jan" hidden>
+<div class="r"><img src="capa.jpg" alt="Capa do planner Governe sua Vida"><div><div class="k">Presente de janeiro</div><b class="t">Planner&nbsp;2027 +&nbsp;App, grátis</b><small>Até 31/01. 90 dias para governar a sua vida e melhorar os seus&nbsp;resultados.</small></div></div>
+<form id="jf" novalidate><input id="jem" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail" aria-label="Seu e-mail"><div class="msg" id="jer"></div><button class="bt g" id="jbt">Quero o planner + app grátis</button><p class="ga">Você baixa na hora e recebe o link também no e-mail. Sem&nbsp;spam (<a href="https://governancaexistencial.com.br/privacidade.html">privacidade</a>).</p></form>
+<a class="bt g okb" id="jok" href="planner.html">✓ Seu planner está liberado · baixar&nbsp;›</a>
+</div>
 <div class="hd0"><div class="k">O livro do método · em produção · 2027</div>
 <h1>Chegar ao topo<br>sem quebrar a base</h1>
 <p class="sb1">Estou escrevendo <b>Governança Existencial · Princípios de Alta Performance</b>, para ajudar você a crescer no trabalho sem perder o que mais importa.</p>
@@ -157,6 +162,21 @@ const LS=k=>{try{return localStorage.getItem(k)}catch(x){return null}},SS=(k,v)=
 const lib=()=>{document.body.classList.add('lib')};const turOk=()=>{const t=document.getElementById('tur');if(t){t.classList.add('feito');t.scrollIntoView({behavior:'smooth',block:'center'})}};
 if(LS('bib_ok'))lib();if(LS('turma_ok'))document.getElementById('tur').classList.add('feito');
 const orig=(q.get('o')||'').replace(/[^a-z0-9]/gi,'').slice(0,12)||'kit';(()=>{const t=document.getElementById('tur');t.href=LS('turma_ok')?'/app/?o=turma':'/kit/turma.html?o='+orig;document.getElementById('plk').href='planner.html?o='+orig})();if(Date.now()<Date.parse('2027-02-01T03:00:00Z')){const t=document.querySelector('.it.dest .tg');if(t)t.textContent='Grátis em janeiro'}
+(()=>{const J=$('#jan');if(!J||Date.now()>=Date.parse('2027-02-01T03:00:00Z')||pid||q.get('mp'))return;J.hidden=false;$('#jok').href='planner.html?o='+orig;
+ const pronto=()=>{J.classList.add('ok')};if((LS('pl_g')||'').split(':').length===2)pronto();
+ else{const B=$('#bar');B.innerHTML='<a class="bt g" href="#jan">🎁 Planner 2027 + App grátis&nbsp;›</a>';B.firstChild.onclick=ev=>{ev.preventDefault();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#jem').focus({preventScroll:true}),450)}}
+ $('#jem').addEventListener('focus',()=>tk('pl_c'),{once:true});
+ $('#jf').onsubmit=async ev=>{ev.preventDefault();const e=$('#jem').value.trim().toLowerCase(),er=$('#jer'),b=$('#jbt');er.textContent='';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){er.textContent='Confira o e-mail. Exemplo: nome@gmail.com';return}
+  b.disabled=true;b.textContent='Liberando…';
+  try{const d=await(await fetch(F+'kit?gratis=1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,o:ORI})})).json();
+   if(d.ok){SS('pl_g',d.g+':'+d.h);SS('bib_ok','1');
+    const body=new URLSearchParams({'form-name':'lista-imersao',contato:e,aceite:'sim',pilar:'plannerjan_'+ORI.replace(/turma/g,'tu')}).toString();
+    fetch('https://governancaexistencial.com.br/apresentacao.html',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).catch(()=>{});
+    tk('pl_gr');tk('bo_'+ORI);tk('bib_pl');window.fbq&&fbq('track','Lead',{content_name:'Planner janeiro'});lib();pronto();setTimeout(()=>{location.href='planner.html?o='+orig},350);return}
+   er.textContent=d.status==='email'?'Confira o e-mail. Exemplo: nome@gmail.com':'Não consegui liberar agora. Tente de novo em instantes.'}
+  catch(x){er.textContent='Sem conexão. Tente de novo.'}
+  b.disabled=false;b.textContent='Quero o planner + app grátis'}})();
 const IAB=/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent);
 if(IAB){document.querySelectorAll('.cpg.iab').forEach(x=>x.hidden=false);document.querySelectorAll('.fvl').forEach(x=>x.style.display='none')}
 const INFO={apr:['Apresentação do livro','capa-apresentacao.jpg'],gui:['Guia 2027','capa-guia.jpg'],des:['Kit Desafios','capa-desafios.jpg'],jov:['Tesouro Jovem','capa-jovem.jpg'],apps:['Comece em 5 minutos','capa-apps.jpg'],kids:['O Tesouro da Lia e do Léo','capa-3-potes.jpg'],turma:['Turma 1 · 30 dias · grátis','capa-guia.jpg']};
@@ -175,5 +195,5 @@ $('#fl').addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,v=
  const body=new URLSearchParams({'form-name':'lista-imersao',pilar:'biblioteca_'+orig+'_'+item,contato:v,aceite:'sim'}).toString();
  fetch('https://governancaexistencial.com.br/apresentacao.html',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).catch(()=>{});
  SS('bib_ok','1');tk('bib_ok');tk('bo_'+ORI);window.fbq&&fbq('track','Lead',{content_name:'Biblioteca'});lib();fechar();if(item==='turma'){SS('turma_ok','1');tk('bib_turma');turOk();return}if(alvo)setTimeout(()=>abrir(alvo),150)});
-const io=new IntersectionObserver(es=>{if(document.body.classList.contains('lib'))return;$('#bar').style.display=es.some(e=>e.isIntersecting)?'none':'block'});document.querySelectorAll('.bib .it:first-child,#pago,#pend,#falhou').forEach(x=>io.observe(x));
+const io=new IntersectionObserver(es=>{if(document.body.classList.contains('lib'))return;$('#bar').style.display=es.some(e=>e.isIntersecting)?'none':'block'});document.querySelectorAll('.bib .it:first-child,#pago,#pend,#falhou,#jan').forEach(x=>io.observe(x));
 </script></body></html>
