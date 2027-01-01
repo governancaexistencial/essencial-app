@@ -66,7 +66,7 @@ with sync_playwright() as p:
         tb = {l.split('\t')[0]: l.split('\t') for l in pg.evaluate("()=>[...document.querySelector('.hzt').querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.innerText.replace(/\\s+/g,' ').trim()).join('\\t'))")}
         sob = num(tb['Sobra a investir'][-1].replace('−', '-'))
         t(f'{pv}: atual com rendimento (menos as saídas) + sobra da tabela = total', abs(r + sob - tt) < 1.5, (r, sob, tt))
-        t(f'{pv}: linha de saídas na tabela quando há saídas', (not us) or ('Saídas (tiradas)' in tb), list(tb))
+        t(f'{pv}: linha de saídas na tabela quando há saídas', (not us) or ('Saídas' in tb), list(tb))
         t(f'{pv}: atual com rendimento nunca maior que o total quando há saídas', not us or r <= tt, (r, tt))
         hs = [c.nth(i).bounding_box()['height'] for i in range(4)]
         t(f'{pv}: caixas do mesmo tamanho', max(hs) - min(hs) < 1, hs)
