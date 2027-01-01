@@ -87,7 +87,16 @@ export default async (req) => {
     const pdf = await store.get(ARQ(q)[0], { type: "arrayBuffer" });
     if (!pdf) return ajuda("", "arquivo");
     await inc("kit_gratis_bx");
+    try { const rec = await leads.get(k, { type: "json" }); if (rec) { rec.bx = rec.bx || Date.now(); rec.bxn = (rec.bxn || 0) + 1; await leads.setJSON(k, rec); } } catch (e) {}
     return new Response(pdf, { headers: { "Content-Type": "application/pdf", "Content-Disposition": 'attachment; filename="' + ARQ(q)[1] + '"', "Cache-Control": "no-store" } });
+  }
+  if (q.get("uso")) { // quem pegou o planner grátis: abriu o app (1º dia) e em quantos dias usou; nada do que a pessoa escreve vem junto
+    const k = String(q.get("g") || "").replace(/[^a-f0-9]/g, "");
+    if (!LK || q.get("h") !== tokG(k)) return json({ ok: false }, 400);
+    const rec = await leads.get(k, { type: "json" }); if (!rec) return json({ ok: false }, 404);
+    const dia = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    if (rec.appd !== dia) { rec.app = rec.app || Date.now(); rec.appd = dia; rec.dias = (rec.dias || 0) + 1; await leads.setJSON(k, rec); await inc("pl_guso"); }
+    return json({ ok: true });
   }
   if (q.get("leadsair")) {
     const k = q.get("leadsair").replace(/[^a-f0-9]/g, "");
@@ -105,7 +114,7 @@ export default async (req) => {
     if (!chaveOk()) return json({ error: "chave" }, 403);
     const lista = []; const { blobs } = await leads.list();
     for (const bl of blobs) { const rec = await leads.get(bl.key, { type: "json" }); if (!rec || rec.off) continue;
-      lista.push({ k: bl.key, email: rec.email, gratis: rec.gratis ? 1 : 0, turma: rec.turma ? 1 : 0, saiu: rec.tsaiu ? 1 : 0, camp: rec.camp || [], sair: u.origin + "/.netlify/functions/kit?leadsair=" + bl.key + "&h=" + tokLead(bl.key) }); }
+      lista.push({ k: bl.key, email: rec.email, gratis: rec.gratis ? 1 : 0, bx: rec.bx || 0, app: rec.app || 0, dias: rec.dias || 0, appd: rec.appd || "", turma: rec.turma ? 1 : 0, saiu: rec.tsaiu ? 1 : 0, camp: rec.camp || [], sair: u.origin + "/.netlify/functions/kit?leadsair=" + bl.key + "&h=" + tokLead(bl.key) }); }
     return json({ lista, total: blobs.length });
   }
   if (q.get("campok")) { // marca campanha enviada (não manda 2 vezes)

@@ -161,7 +161,7 @@ const vis=()=>{tk('pl_v');tk('kv_'+ORI)};if(document.visibilityState==='visible'
 if(/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent))document.querySelectorAll('.cpg.iab').forEach(x=>x.hidden=Date.now()<Date.parse('2027-02-01T03:00:00Z'));
 const GR=Date.now()<Date.parse('2027-02-01T03:00:00Z');
 if(GR){document.querySelectorAll('.pg,.pgi').forEach(x=>{x.hidden=true;x.classList.remove('iab')});document.querySelectorAll('.gr').forEach(x=>x.hidden=false)}
-function liberarG(g,h,novo){$('#pgk').textContent='Pronto, é seu';$('#pgt').textContent='Que bom ter você aqui.';$('#pago').hidden=false;$('#gf').hidden=true;const b=F+'kit?baixar=1&g='+g+'&h='+h;$('#baixar').href=b+'&v=fv';$('#baixar1').href=b;if(novo)$('#pago').scrollIntoView({behavior:'smooth'})}
+function liberarG(g,h,novo){$('#pgk').textContent='Pronto, é seu';$('#pgt').textContent='Que bom ter você aqui.';$('#pago').hidden=false;$('#gf').hidden=true;const b=F+'kit?baixar=1&g='+g+'&h='+h;$('#baixar').href=b+'&v=fv';$('#baixar1').href=b;try{document.querySelectorAll('a[href*="convite=GOVERNE27"]').forEach(x=>{if(!/[?&]u=/.test(x.href))x.href+='&u='+g+'.'+h})}catch(x){}if(novo)$('#pago').scrollIntoView({behavior:'smooth'})}
 document.querySelectorAll('#baixar,#baixar1').forEach(a=>a.addEventListener('click',()=>{if(GR)tk('pl_gbx')}));
 document.querySelector('#pago a[href^="/app/"]').addEventListener('click',()=>{if(GR)tk('pl_gapp')});
 if(GR){try{const v=(localStorage.getItem('pl_g')||'').split(':');if(v.length===2&&v[0])liberarG(v[0],v[1],false)}catch(x){}
