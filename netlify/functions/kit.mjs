@@ -14,6 +14,7 @@ const KEY_HASH = "82a043d4d557a633844a4fceb23c4b59902e0b19b090fa60f91c71733c9afd
 // Página amigável quando o download não dá certo: nunca mostrar erro técnico a quem comprou.
 const ajuda = (pid, st) => {
   const pend = st === "pending" || st === "in_process";
+  if (st === "link") return new Response(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Governe sua Vida</title><body style="font-family:system-ui,sans-serif;background:#fbf6ea;color:#1f2a44;padding:24px;max-width:480px;margin:auto"><h2>Vamos resolver</h2><p style="line-height:1.5">Este link não abriu. Volte à página do planner e coloque o seu e-mail de novo: o download aparece na hora.</p><a style="display:block;text-align:center;padding:14px;border-radius:10px;background:#1f2a44;color:#fff;text-decoration:none;font-weight:700" href="/kit/planner.html">Abrir a página do planner</a></body>`, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
   const msg = pend ? "Seu pagamento ainda está em análise no Mercado Pago. No Pix costuma ser na hora; no cartão, alguns minutos. Tente de novo daqui a pouco." : "Não consegui liberar o download por este link. Não se preocupe: se o pagamento foi feito, o seu caderno está garantido.";
   const mail = "mailto:contatogovernancaexistencial@gmail.com?subject=" + encodeURIComponent("Governe sua Vida · ajuda") + "&body=" + encodeURIComponent("Olá! Comprei o planner Governe sua Vida e não consegui baixar.\nNúmero do pagamento: " + (pid || "") + "\nE-mail usado no pagamento: ");
   const b = "display:block;text-align:center;padding:14px;border-radius:10px;margin-top:10px;text-decoration:none;font-weight:700";
@@ -65,6 +66,29 @@ export default async (req) => {
     else if (tu && !old.turma) { old.turma = 1; old.tem = Date.now(); delete old.tsaiu; await leads.setJSON(k, old); }
     return json({ ok: true, novo: !old });
   }
+  // Janeiro/2027: planner + app grátis, sempre com e-mail (pedido do André em 01/01/2027). Depois de 31/01 volta a venda.
+  const GRATIS_ATE = Date.parse("2027-02-01T03:00:00Z");
+  const tokG = (k) => hk(LK + ":gratis:" + k).slice(0, 24);
+  if (req.method === "POST" && q.get("gratis")) {
+    if (!LK) return json({ ok: false, status: "config" }, 500);
+    if (Date.now() >= GRATIS_ATE) return json({ ok: false, status: "fim" });
+    let b = {}; try { b = await req.json(); } catch (e) {}
+    const email = String(b.email || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 120) return json({ ok: false, status: "email" }, 400);
+    const k = lkey(email), old = await leads.get(k, { type: "json" });
+    if (!old) await leads.setJSON(k, { email, o: ("plannerjan_" + String(b.o || "")).slice(0, 40), em: Date.now(), sent: [], gratis: Date.now() });
+    else if (!old.gratis) { old.gratis = Date.now(); await leads.setJSON(k, old); }
+    if (!old || !old.gratis) await inc("kit_gratis");
+    return json({ ok: true, g: k, h: tokG(k) });
+  }
+  if (q.get("g")) {
+    const k = q.get("g").replace(/[^a-f0-9]/g, "");
+    if (!LK || q.get("h") !== tokG(k)) return ajuda("", "link");
+    const pdf = await store.get(ARQ(q)[0], { type: "arrayBuffer" });
+    if (!pdf) return ajuda("", "arquivo");
+    await inc("kit_gratis_bx");
+    return new Response(pdf, { headers: { "Content-Type": "application/pdf", "Content-Disposition": 'attachment; filename="' + ARQ(q)[1] + '"', "Cache-Control": "no-store" } });
+  }
   if (q.get("leadsair")) {
     const k = q.get("leadsair").replace(/[^a-f0-9]/g, "");
     if (!LK || q.get("h") !== tokLead(k)) return new Response("Link inválido.", { status: 400 });
@@ -81,7 +105,7 @@ export default async (req) => {
     if (!chaveOk()) return json({ error: "chave" }, 403);
     const lista = []; const { blobs } = await leads.list();
     for (const bl of blobs) { const rec = await leads.get(bl.key, { type: "json" }); if (!rec || rec.off) continue;
-      lista.push({ k: bl.key, email: rec.email, turma: rec.turma ? 1 : 0, saiu: rec.tsaiu ? 1 : 0, camp: rec.camp || [], sair: u.origin + "/.netlify/functions/kit?leadsair=" + bl.key + "&h=" + tokLead(bl.key) }); }
+      lista.push({ k: bl.key, email: rec.email, gratis: rec.gratis ? 1 : 0, turma: rec.turma ? 1 : 0, saiu: rec.tsaiu ? 1 : 0, camp: rec.camp || [], sair: u.origin + "/.netlify/functions/kit?leadsair=" + bl.key + "&h=" + tokLead(bl.key) }); }
     return json({ lista, total: blobs.length });
   }
   if (q.get("campok")) { // marca campanha enviada (não manda 2 vezes)
@@ -107,15 +131,16 @@ export default async (req) => {
     }
     return json({ lista, total: blobs.length });
   }
+  const idm = (x) => /^g[a-f0-9]{32}$/.test(String(x)) ? String(x) : String(x).replace(/\D/g, ""); // "g"+chave = quem pegou o planner grátis em janeiro
   if (q.get("sair")) {
-    const pid = q.get("sair").replace(/\D/g, "");
+    const pid = idm(q.get("sair"));
     if (!LK || q.get("h") !== tokSair(pid)) return new Response("Link inválido.", { status: 400 });
     const rec = (await mail.get(pid, { type: "json" })) || { sent: [] }; rec.off = true; await mail.setJSON(pid, rec);
     return new Response("<meta charset=utf-8><meta name=viewport content='width=device-width'><p style='font-family:system-ui;padding:24px'>Pronto. Você não recebe mais os e-mails semanais do Governe sua Vida.</p>", { headers: { "Content-Type": "text/html; charset=utf-8" } });
   }
   if (q.get("marcar")) {
     if (!chaveOk()) return json({ error: "chave" }, 403);
-    const pid = q.get("marcar").replace(/\D/g, ""), w = Number(q.get("w") || 0);
+    const pid = idm(q.get("marcar")), w = Number(q.get("w") || 0);
     const rec = (await mail.get(pid, { type: "json" })) || { sent: [] }; if (!rec.sent.includes(w)) rec.sent.push(w); await mail.setJSON(pid, rec);
     return json({ ok: true });
   }
@@ -158,6 +183,16 @@ export default async (req) => {
       const dias = (Date.now() - Date.parse(p.date_approved || p.date_created)) / 864e5;
       if (dias >= 2 && dias < 5 && !rec.sent.includes(100)) lista.push({ pid, email, week: 100, sair: u.origin + "/.netlify/functions/kit?sair=" + pid + "&h=" + tokSair(pid) });
     }
+    // Quem pegou o planner grátis em janeiro recebe os mesmos e-mails semanais (semana contada do dia em que pegou).
+    try { const { blobs } = await leads.list();
+      for (const bl of blobs) {
+        const lr = await leads.get(bl.key, { type: "json" }); if (!lr || !lr.gratis || lr.off || visto.has(lr.email)) continue; visto.add(lr.email);
+        const pid = "g" + bl.key, rec = (await mail.get(pid, { type: "json" })) || { sent: [] }; if (rec.off) continue;
+        const dias = (Date.now() - lr.gratis) / 864e5, week = Math.floor(dias / 7) + 1;
+        const base = { pid, email: lr.email, gratis: 1, bx: u.origin + "/.netlify/functions/kit?baixar=1&v=fv&g=" + bl.key + "&h=" + tokG(bl.key), sair: u.origin + "/.netlify/functions/kit?sair=" + pid + "&h=" + tokSair(pid) };
+        if (week >= 1 && week <= 12 && !rec.sent.includes(week)) lista.push({ ...base, week });
+        if (dias >= 2 && dias < 5 && !rec.sent.includes(100)) lista.push({ ...base, week: 100 });
+      } } catch (e) {}
     return json({ lista });
   }
 

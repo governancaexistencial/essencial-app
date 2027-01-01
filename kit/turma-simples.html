@@ -1,0 +1,74 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>30 dias para colocar a vida em ordem · grátis</title>
+<meta name="description" content="Grátis e online, no seu tempo. 30 dias para colocar fé, saúde, família e trabalho em ordem. Começa em 19/01/2027.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#faf6ec;color:#13254a;line-height:1.5;text-wrap:balance}
+[hidden]{display:none!important}
+.w{max-width:480px;margin:0 auto;padding:22px 18px 40px}
+.k{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a6a1f}
+h1{font-family:Georgia,serif;font-size:2rem;line-height:1.12;margin:8px 0 10px}
+h1 i{color:#a8822f}
+.sub{font-size:1.06rem;color:#3d4252}
+ul{list-style:none;margin:14px 0 0}
+li{position:relative;padding:5px 0 5px 28px;font-size:1rem}
+li:before{content:"✓";position:absolute;left:2px;color:#2f7d4f;font-weight:700}
+.cx{background:#fff;border:1px solid #e3d6b4;border-radius:16px;padding:16px;margin:18px 0 0}
+input{width:100%;font-size:1.05rem;padding:14px;border:1px solid #cbbd98;border-radius:10px;min-height:52px}
+.bt{display:block;width:100%;text-align:center;font-size:1.08rem;font-weight:700;padding:15px 12px;border-radius:12px;border:0;background:#13254a;color:#fff;margin-top:10px;text-decoration:none;cursor:pointer}
+.bt.o{background:#fff;color:#13254a;border:2px solid #c9a24a}
+.nt{font-size:.86rem;color:#6b6f7c;margin-top:10px;text-align:center}
+.er{font-size:.9rem;color:#a33;margin-top:6px}
+.au{display:flex;gap:12px;align-items:center;margin:18px 0 0;font-size:.92rem;color:#3d4252}
+.au img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:0 0 52px}
+.ok h2{font-family:Georgia,serif;font-size:1.45rem;line-height:1.2;margin-bottom:6px}
+.ps{font-size:.8rem;font-weight:700;letter-spacing:.1em;color:#8a6a1f;margin-top:16px}
+a{color:#13254a}
+</style></head><body><div class="w">
+<div class="k">Grátis · online · no seu tempo</div>
+<h1>2027 não precisa ser <i>igual a 2026.</i></h1>
+<p class="sub">30 dias para colocar a vida em ordem: fé, saúde, família e trabalho. Poucos minutos por dia, quando você puder.</p>
+<div id="ent">
+<ul>
+<li>Você descobre qual área está pesando mais</li>
+<li>Recebe um passo simples por semana</li>
+<li>No fim, vê o seu antes e depois</li>
+</ul>
+<form class="cx" id="f" novalidate>
+<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail" aria-label="Seu e-mail">
+<div class="er" id="er"></div>
+<button class="bt" id="bt">Quero participar</button>
+<p class="nt">Começa terça, 19/01. Sem horário marcado, sem encontro ao vivo. Você sai quando quiser. <a href="https://governancaexistencial.com.br/privacidade.html">Privacidade</a></p>
+</form>
+</div>
+<div class="cx ok" id="ok" hidden>
+<h2>Pronto, você está dentro ✓</h2>
+<p>O primeiro passo chega no seu e-mail na terça, 19/01. Até lá, dois toques deixam tudo pronto:</p>
+<div class="ps">1 · O APP, GRÁTIS</div>
+<a class="bt" id="bapp" href="/app/?o=turma">Abrir o app</a>
+<div class="ps">2 · O CANAL DA TURMA NO INSTAGRAM</div>
+<a class="bt o" id="bcan" href="#">Entrar no canal</a>
+<p class="nt"><a href="roteiro.html?o=turma">Ver as 4 semanas ›</a></p>
+</div>
+<div class="au"><img src="andre.jpg" alt="Andre Ocana"><span><b>Com Andre Ocana.</b> 30 anos no varejo, da base à diretoria. Casado há mais de 20 anos, pai da Sophia e escrevendo o livro da Governança Existencial.</span></div>
+</div>
+<script>
+const F='/.netlify/functions/',$=s=>document.querySelector(s),q=new URLSearchParams(location.search);
+const tk=e=>{try{if(!navigator.webdriver)navigator.sendBeacon(F+'track?e='+e)}catch(x){}};
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(x){return null}};
+const ORI=(()=>{let o=(q.get('o')||'').replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,12);if(o)LS('bib_o',o);else o=LS('bib_o')||'';return o||'direto'})();
+const vis=()=>{tk('tur_v');tk('kv_'+ORI)};if(document.visibilityState==='visible')vis();else document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')vis()},{once:true});
+const CH='https://www.instagram.com/channel/SnXnP1wb-Hd0mJwl/',AND=/Android/i.test(navigator.userAgent);
+const chURL=()=>AND?'intent://www.instagram.com/channel/SnXnP1wb-Hd0mJwl/#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url='+encodeURIComponent('https://ig.me/m/governancaexistencial')+';end':CH;
+const ok=()=>{$('#ent').hidden=true;$('#ok').hidden=false};
+if(LS('turma_ok')&&LS('turma_em'))ok();
+$('#bcan').onclick=e=>{e.preventDefault();tk('tur_canal');location.href=chURL()};
+$('#bapp').onclick=()=>tk('tur_app');
+$('#f').onsubmit=ev=>{ev.preventDefault();const e=$('#em').value.trim().toLowerCase();$('#er').textContent='';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){$('#er').textContent='Confira o e-mail. Exemplo: nome@gmail.com';return}
+ const body=new URLSearchParams({'form-name':'lista-imersao',contato:e,aceite:'sim',pilar:'biblioteca_'+ORI+'_turma'}).toString();
+ fetch('https://governancaexistencial.com.br/apresentacao.html',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).catch(()=>{});
+ LS('turma_ok','1');LS('turma_em','1');LS('turma_email',e);LS('bib_ok','1');tk('bo_'+ORI);tk('tur_jaent');ok();window.scrollTo(0,0)};
+</script></body></html>

@@ -156,7 +156,7 @@ $('#jc').onclick=async()=>{const e=$('#em').value.trim();$('#msg').textContent='
 const LS=k=>{try{return localStorage.getItem(k)}catch(x){return null}},SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(x){}};
 const lib=()=>{document.body.classList.add('lib')};const turOk=()=>{const t=document.getElementById('tur');if(t){t.classList.add('feito');t.scrollIntoView({behavior:'smooth',block:'center'})}};
 if(LS('bib_ok'))lib();if(LS('turma_ok'))document.getElementById('tur').classList.add('feito');
-const orig=(q.get('o')||'').replace(/[^a-z0-9]/gi,'').slice(0,12)||'kit';(()=>{const t=document.getElementById('tur');t.href=LS('turma_ok')?'/app/?o=turma':'/kit/turma.html?o='+orig;document.getElementById('plk').href='planner.html?o='+orig})();
+const orig=(q.get('o')||'').replace(/[^a-z0-9]/gi,'').slice(0,12)||'kit';(()=>{const t=document.getElementById('tur');t.href=LS('turma_ok')?'/app/?o=turma':'/kit/turma.html?o='+orig;document.getElementById('plk').href='planner.html?o='+orig})();if(Date.now()<Date.parse('2027-02-01T03:00:00Z')){const t=document.querySelector('.it.dest .tg');if(t)t.textContent='Grátis em janeiro'}
 const IAB=/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent);
 if(IAB){document.querySelectorAll('.cpg.iab').forEach(x=>x.hidden=false);document.querySelectorAll('.fvl').forEach(x=>x.style.display='none')}
 const INFO={apr:['Apresentação do livro','capa-apresentacao.jpg'],gui:['Guia 2027','capa-guia.jpg'],des:['Kit Desafios','capa-desafios.jpg'],jov:['Tesouro Jovem','capa-jovem.jpg'],apps:['Comece em 5 minutos','capa-apps.jpg'],kids:['O Tesouro da Lia e do Léo','capa-3-potes.jpg'],turma:['Turma 1 · 30 dias · grátis','capa-guia.jpg']};
