@@ -41,14 +41,14 @@ with sync_playwright() as p:
     t('rodapé sem saídas', 'Saídas' not in ft, ft)
     t('total = atual com rendimento + planejado + rendimento do planejado', abs(tot - (acr + pl + (fv - 12000))) < 1.5, (acr, pl, tot))
     t('rodapé explica a soma', 'rende' in ft and '= R$' in ft, ft)
-    tb = {l.split('\t')[0]: l.split('\t') for l in pg.inner_text('.hzt').split('\n')}
+    tb = {l.split('\t')[0]: l.split('\t') for l in pg.evaluate("()=>[...document.querySelector('.hzt').querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.innerText.replace(/\\s+/g,' ').trim()).join('\\t'))")}
     t('atual com rendimento = já investido da tabela', abs(acr - num(tb['Já investido'][-1])) < 1.5, tb.get('Já investido'))
     t('datas do período', 'dez/27' in pg.inner_text('.hz4') and 'dez/26' in pg.inner_text('.hz4'))
     t('caixa do atual em cinza, as outras em branco', 'ja' in (cx.nth(0).get_attribute('class') or '') and all('ja' not in (cx.nth(i).get_attribute('class') or '') for i in range(1, 4)))
     hs = [cx.nth(i).bounding_box()['height'] for i in range(4)]
     t('caixas do mesmo tamanho', max(hs) - min(hs) < 1, hs)
     t('sem quadro "Próximos 12 meses"', 'Próximos 12 meses' not in pg.inner_text('#app'))
-    row = [l for l in pg.inner_text('.hzt').split('\n') if l.startswith('Patrimônio')][0].split('\t')
+    row = [l for l in pg.evaluate("()=>[...document.querySelector('.hzt').querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.innerText.replace(/\\s+/g,' ').trim()).join('\\t'))") if l.startswith('Patrimônio')][0].split('\t')
     t('total igual ao da tabela', abs(tot - num(row[-1])) < 1, row)
     go(pg, '5')
     v5 = [val(pg.locator('.hz4 .card'), i) for i in range(4)]
@@ -63,7 +63,7 @@ with sync_playwright() as p:
         c = pg.locator('.hz4 .card'); a, p_, r, tt = [val(c, i) for i in range(4)]
         pls.append(p_); ft = nt.inner_text().replace('\xa0', ' ') if (nt := pg.locator('.hzs')).count() else ''
         us = num(ft.split('meses, ')[-1].split(' no total')[0]) if 'Saídas' in ft else 0
-        tb = {l.split('\t')[0]: l.split('\t') for l in pg.inner_text('.hzt').split('\n')}
+        tb = {l.split('\t')[0]: l.split('\t') for l in pg.evaluate("()=>[...document.querySelector('.hzt').querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.innerText.replace(/\\s+/g,' ').trim()).join('\\t'))")}
         sob = num(tb['Sobra a investir'][-1].replace('−', '-'))
         t(f'{pv}: atual com rendimento (menos as saídas) + sobra da tabela = total', abs(r + sob - tt) < 1.5, (r, sob, tt))
         t(f'{pv}: linha de saídas na tabela quando há saídas', (not us) or ('Saídas (tiradas)' in tb), list(tb))
